@@ -1,15 +1,5 @@
-import { makeStyles } from "@saleor/macaw-ui";
-import { Text, type TextProps } from "@saleor/macaw-ui-next";
+import { sprinkles, Text, type TextProps } from "@saleor/macaw-ui-next";
 import { type HTMLAttributes } from "react";
-
-const useStyles = makeStyles(
-  {
-    link: {
-      textDecoration: "none",
-    },
-  },
-  { name: "ExternalLink" },
-);
 
 interface ExternalLinkProps extends React.HTMLProps<HTMLAnchorElement> {
   href: string;
@@ -21,13 +11,12 @@ interface ExternalLinkProps extends React.HTMLProps<HTMLAnchorElement> {
  */
 const ExternalLink = (props: ExternalLinkProps) => {
   const { className, children, href, target, rel, ...rest } = props;
-  const classes = useStyles(props);
   const opensNewTab = target === "_blank";
 
   return (
     <a
       href={href}
-      className={classes.link}
+      className={sprinkles({ textDecoration: "none" })}
       target={target}
       rel={(rel ?? opensNewTab) ? "noopener noreferrer" : ""}
       {...rest}

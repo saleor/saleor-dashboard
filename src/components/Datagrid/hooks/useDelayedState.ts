@@ -1,14 +1,13 @@
-import { useTheme } from "@saleor/macaw-ui";
 import { useEffect, useState } from "react";
 
+// Matches the legacy Material-UI `transitions.duration.standard`.
+const FULL_SCREEN_TRANSITION_MS = 300;
+
 export const useDelayedState = (state: boolean) => {
-  const {
-    transitions: { duration },
-  } = useTheme();
   const [delayedState, setDelayedState] = useState(state);
 
   useEffect(() => {
-    const delay = state ? 0 : duration.standard;
+    const delay = state ? 0 : FULL_SCREEN_TRANSITION_MS;
     const timeout = setTimeout(() => {
       setDelayedState(state);
     }, delay);
@@ -18,5 +17,5 @@ export const useDelayedState = (state: boolean) => {
     };
   }, [state]);
 
-  return { delayedState, duration: duration.standard };
+  return { delayedState, duration: FULL_SCREEN_TRANSITION_MS };
 };
