@@ -1,4 +1,3 @@
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Skeleton, Text } from "@saleor/macaw-ui-next";
 
 interface ShippingMethodDetailsTitleProps {
@@ -7,49 +6,22 @@ interface ShippingMethodDetailsTitleProps {
   loading?: boolean;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(1),
-      minWidth: 0,
-    },
-    zoneName: {
-      flexShrink: 1,
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-    methodName: {
-      flexShrink: 0,
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-  }),
-  { name: "ShippingMethodDetailsTitle" },
-);
-
 export const ShippingMethodDetailsTitle = ({
   shippingZoneName,
   rateName,
   loading,
 }: ShippingMethodDetailsTitleProps) => {
-  const classes = useStyles();
   const isHeaderLoading = loading && !rateName;
 
   if (isHeaderLoading) {
     return (
-      <div className={classes.container}>
+      <Box display="flex" alignItems="center" gap={1.5} minWidth={0}>
         <Skeleton __width="8em" data-test-id="shipping-method-zone-title-skeleton" />
         <Text size={6} color="default2">
           /
         </Text>
         <Skeleton __width="12em" data-test-id="shipping-method-details-title-skeleton" />
-      </div>
+      </Box>
     );
   }
 
@@ -58,10 +30,17 @@ export const ShippingMethodDetailsTitle = ({
   }
 
   return (
-    <div className={classes.container}>
+    <Box display="flex" alignItems="center" gap={1.5} minWidth={0}>
       {shippingZoneName && (
         <>
-          <Box className={classes.zoneName} title={shippingZoneName}>
+          <Box
+            flexShrink="1"
+            minWidth={0}
+            overflow="hidden"
+            textOverflow="ellipsis"
+            whiteSpace="nowrap"
+            title={shippingZoneName}
+          >
             <Text size={6} color="default2">
               {shippingZoneName}
             </Text>
@@ -71,9 +50,16 @@ export const ShippingMethodDetailsTitle = ({
           </Text>
         </>
       )}
-      <Box className={classes.methodName} title={rateName}>
+      <Box
+        flexShrink="0"
+        minWidth={0}
+        overflow="hidden"
+        textOverflow="ellipsis"
+        whiteSpace="nowrap"
+        title={rateName}
+      >
         <Text size={6}>{rateName}</Text>
       </Box>
-    </div>
+    </Box>
   );
 };

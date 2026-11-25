@@ -5,7 +5,6 @@ import { type OrderDetailsFragment, OrderStatus } from "@dashboard/graphql";
 import { transformOrderStatus } from "@dashboard/misc";
 import { rippleOrderChannelInHeader } from "@dashboard/orders/ripples/orderChannelInHeader";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { useIntl } from "react-intl";
 
@@ -13,30 +12,16 @@ interface TitleProps {
   order?: OrderDetailsFragment;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(2),
-    },
-    statusContainer: {
-      marginLeft: theme.spacing(2),
-    },
-  }),
-  { name: "OrderDetailsTitle" },
-);
 const Title = (props: TitleProps) => {
   const intl = useIntl();
-  const classes = useStyles(props);
   const { order } = props;
 
   if (!order) {
     return (
-      <div className={classes.container}>
+      <Box display="flex" alignItems="center" gap={3}>
         <Skeleton __width="8em" />
         <Skeleton __width="10em" />
-      </div>
+      </Box>
     );
   }
 
@@ -44,15 +29,15 @@ const Title = (props: TitleProps) => {
   const dateKind = order.status === OrderStatus.UNCONFIRMED ? "created" : "placed";
 
   return (
-    <div className={classes.container}>
+    <Box display="flex" alignItems="center" gap={3}>
       <Box display="flex" justifyContent="center" alignItems="center">
         {intl.formatMessage(
           { id: "AqXzM2", defaultMessage: "Order #{orderNumber}" },
           { orderNumber: order?.number },
         )}
-        <div className={classes.statusContainer}>
+        <Box marginLeft={3}>
           <Pill data-test-id="status-info" label={localized} color={status} />
-        </div>
+        </Box>
       </Box>
 
       <Box display="flex" alignItems="center" gap={1.5}>
@@ -92,7 +77,7 @@ const Title = (props: TitleProps) => {
           </Box>
         )}
       </Box>
-    </div>
+    </Box>
   );
 };
 
