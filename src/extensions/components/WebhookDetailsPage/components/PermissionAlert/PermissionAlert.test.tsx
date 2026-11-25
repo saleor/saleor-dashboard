@@ -11,12 +11,6 @@ jest.mock("@graphiql/toolkit", () => ({
   createGraphiQLFetcher: jest.fn(_x => jest.fn() as Fetcher),
 }));
 
-jest.mock("@saleor/macaw-ui", () => ({
-  useTheme: jest.fn(() => () => ({})),
-  useStyles: jest.fn(() => () => ({})),
-  makeStyles: jest.fn(() => () => ({})),
-  DialogHeader: jest.fn(() => () => <></>),
-}));
 beforeEach(() => {
   window.localStorage.clear();
 });

@@ -1,5 +1,5 @@
 // @ts-strict-ignore
-import { ThemeProvider } from "@saleor/macaw-ui";
+import { ThemeProvider } from "@saleor/macaw-ui-next";
 import { render, screen } from "@testing-library/react";
 
 import { TimezoneProvider } from "../Timezone/Timezone";
@@ -12,7 +12,6 @@ describe("Date", () => {
   it("Render plain date with timezone GMT-11", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="Pacific/Midway">
           <Date date={testDate} plain />
@@ -25,7 +24,6 @@ describe("Date", () => {
   it("Render plain date with timezone GMT+13", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="Pacific/Tongatapu">
           <Date date={testDate} plain />
@@ -38,7 +36,6 @@ describe("Date", () => {
   it("Render humanized date with timezone GMT-11", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="Pacific/Midway">
           <Date date={testDate} />
@@ -51,7 +48,6 @@ describe("Date", () => {
   it("Render humanized date with timezone GMT+13", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="Pacific/Tongatapu">
           <Date date={testDate} />
