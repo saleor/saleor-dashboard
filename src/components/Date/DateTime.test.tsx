@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@saleor/macaw-ui";
+import { ThemeProvider } from "@saleor/macaw-ui-next";
 import { render, screen } from "@testing-library/react";
 
 import { TimezoneProvider } from "../Timezone/Timezone";
@@ -10,7 +10,6 @@ describe("DateTime", () => {
   it("renders formatted datetime string in plain mode", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="UTC">
           <DateTime date={testDateTime} plain />
@@ -25,7 +24,6 @@ describe("DateTime", () => {
   it("renders formatted datetime with timezone in plain mode", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="America/New_York">
           <DateTime date={testDateTime} plain />
@@ -40,7 +38,6 @@ describe("DateTime", () => {
   it("renders relative time element in non-plain mode", () => {
     // Arrange & Act
     render(
-      // @ts-expect-error - legacy types
       <ThemeProvider>
         <TimezoneProvider value="UTC">
           <DateTime date={testDateTime} />

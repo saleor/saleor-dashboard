@@ -1,7 +1,6 @@
 import { ClickableProductType } from "@dashboard/components/ProductType/ProductType";
 import { rippleProductTypeInHeader } from "@dashboard/products/ripples/productTypeInHeader";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Skeleton } from "@saleor/macaw-ui-next";
 
 interface ProductDetailsHeaderProduct {
@@ -18,34 +17,15 @@ interface ProductDetailsTitleProps {
   loading?: boolean;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(2),
-    },
-    name: {
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-  }),
-  { name: "ProductDetailsTitle" },
-);
-
 export const ProductDetailsTitle = ({ product, loading }: ProductDetailsTitleProps) => {
-  const classes = useStyles();
-
   const isHeaderLoading = loading && !product;
 
   if (isHeaderLoading) {
     return (
-      <div className={classes.container}>
+      <Box display="flex" alignItems="center" gap={3}>
         <Skeleton __width="12em" data-test-id="product-details-title-skeleton" />
         <Skeleton __width="6rem" data-test-id="product-details-product-type-skeleton" />
-      </div>
+      </Box>
     );
   }
 
@@ -54,8 +34,14 @@ export const ProductDetailsTitle = ({ product, loading }: ProductDetailsTitlePro
   }
 
   return (
-    <div className={classes.container}>
-      <Box className={classes.name} title={product.name}>
+    <Box display="flex" alignItems="center" gap={3}>
+      <Box
+        minWidth={0}
+        overflow="hidden"
+        textOverflow="ellipsis"
+        whiteSpace="nowrap"
+        title={product.name}
+      >
         {product.name}
       </Box>
       {product.productType?.name && (
@@ -88,6 +74,6 @@ export const ProductDetailsTitle = ({ product, loading }: ProductDetailsTitlePro
           </Box>
         </Box>
       )}
-    </div>
+    </Box>
   );
 };

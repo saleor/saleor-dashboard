@@ -2,7 +2,7 @@ import { attributeListUrlWithAttributeType } from "@dashboard/attributes/urls";
 import { useUserPermissions } from "@dashboard/auth/hooks/useUserPermissions";
 import { hasOneOfPermissions } from "@dashboard/components/RequirePermissions";
 import { AttributeTypeEnum, PermissionEnum } from "@dashboard/graphql";
-import Attributes from "@dashboard/icons/Attributes";
+import { AttributesIcon } from "@dashboard/icons/Attributes";
 import { ModelingIcon } from "@dashboard/icons/Modeling";
 import { Box, Skeleton, Text, type TextProps } from "@saleor/macaw-ui-next";
 import { UserRound } from "lucide-react";
@@ -69,7 +69,7 @@ const AttributeClassIcon = ({ attributeType }: { attributeType: AttributeTypeEnu
     return <UserRound />;
   }
 
-  return <Attributes />;
+  return <AttributesIcon />;
 };
 
 export const AttributeClassDisplay = ({

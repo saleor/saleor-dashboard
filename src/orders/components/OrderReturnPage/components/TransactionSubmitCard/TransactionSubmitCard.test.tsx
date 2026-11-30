@@ -1,5 +1,4 @@
 import { MockedProvider } from "@apollo/client/testing";
-import { ThemeProvider as LegacyThemeProvider } from "@saleor/macaw-ui";
 import { ThemeProvider } from "@saleor/macaw-ui-next";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -10,12 +9,11 @@ import { TransactionSubmitCard } from "./TransactionSubmitCard";
 
 const Wrapper = ({ children }: { children: ReactNode }) => {
   return (
-    // @ts-expect-error - legacy types
-    <LegacyThemeProvider>
+    <>
       <ThemeProvider>
         <MockedProvider>{children}</MockedProvider>
       </ThemeProvider>
-    </LegacyThemeProvider>
+    </>
   );
 };
 

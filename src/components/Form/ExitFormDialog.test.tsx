@@ -3,11 +3,6 @@ import userEvent from "@testing-library/user-event";
 
 import ExitFormDialog from "./ExitFormDialog";
 
-jest.mock("@saleor/macaw-ui", () => ({
-  useStyles: jest.fn(() => () => ({})),
-  makeStyles: jest.fn(() => () => ({})),
-  DialogHeader: jest.fn(() => () => <></>),
-}));
 describe("ExitFormDialog", () => {
   it("does not call onClose when the modal opens", () => {
     // Arrange

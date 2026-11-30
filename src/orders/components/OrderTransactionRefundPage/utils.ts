@@ -1,8 +1,8 @@
+import { type ConfirmButtonTransitionState } from "@dashboard/components/ConfirmButton/ConfirmButton";
 import {
   type OrderDetailsGrantRefundFragment,
   OrderGrantedRefundStatusEnum,
 } from "@dashboard/graphql";
-import { type ConfirmButtonTransitionState, type SavebarLabels } from "@saleor/macaw-ui";
 import { useEffect } from "react";
 import {
   type UseFieldArrayUpdate,
@@ -264,7 +264,7 @@ export const getMaxQtyToRefund = ({
 interface TransactionRefundFormSubmitBehavior {
   onSubmit: (submitData: OrderTransactionRefundPageFormData) => void;
   submitState: ConfirmButtonTransitionState;
-  submitLabels: Partial<SavebarLabels>;
+  submitLabels: { confirm: string; cancel: string };
 }
 export const getRefundFormSubmitBehavior = ({
   canHandlePayments,
