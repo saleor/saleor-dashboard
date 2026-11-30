@@ -45,6 +45,7 @@
 
 .field {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--mu-spacing-4);
   padding: var(--mu-spacing-1) 0;
@@ -55,21 +56,6 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
   overflow-wrap: anywhere;
-}
-
-.copyValue {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mu-spacing-1);
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: right;
-  cursor: pointer;
-}
-
-.copyValue:hover {
-  text-decoration: underline;
 }
 
 .subHeader {
@@ -94,6 +80,7 @@
 }
 
 .row:hover .rowActions,
+.field:hover .rowActions,
 .rowActions:focus-within,
 .rowActions:has([data-visible="true"]) {
   max-width: 120px;
@@ -107,7 +94,7 @@
   }
 }
 
-.reservedSlot {
-  display: flex;
-  visibility: hidden;
+/* The copy button is taller than an overview value; keep field rows at text height. */
+.field .rowActions {
+  margin-block: -2px;
 }

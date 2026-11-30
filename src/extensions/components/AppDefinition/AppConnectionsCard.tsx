@@ -25,7 +25,7 @@ const ofKind =
   (endpoint: AppEndpoint): endpoint is AppEndpointOf<Kind> =>
     (kinds as string[]).includes(endpoint.kind);
 
-const CopyButton = ({
+export const CopyButton = ({
   label,
   getText,
   icon,
@@ -57,22 +57,19 @@ const CopyButton = ({
 
 /**
  * Every row ends with its actions and a button that copies its URL. They stay collapsed so
- * URLs sit flush right, and slide in on hover or focus. When any row in the card has an
- * extra action, the others reserve its space so all URLs line up while revealed.
+ * URLs sit flush right, and slide in on hover or focus.
  */
 const Row = ({
   title,
   detail,
   url,
   actions,
-  reserveActionSlot,
   testId,
 }: {
   title: ReactNode;
   detail?: ReactNode;
   url: string;
   actions?: ReactNode;
-  reserveActionSlot: boolean;
   testId?: string;
 }) => {
   const intl = useIntl();
@@ -92,17 +89,7 @@ const Row = ({
           {url}
         </Text>
         <Box className={styles.rowActions}>
-          {actions ||
-            (reserveActionSlot && (
-              <Box className={styles.reservedSlot} aria-hidden>
-                <Button
-                  variant="tertiary"
-                  size="small"
-                  tabIndex={-1}
-                  icon={<Copy size={iconSize.small} strokeWidth={iconStrokeWidthBySize.small} />}
-                />
-              </Box>
-            ))}
+          {actions}
           <CopyButton
             label={intl.formatMessage(manifestMessages.copyUrl)}
             getText={() => url}
@@ -135,12 +122,6 @@ const OpenLinkButton = ({ url }: { url: string }) => {
   );
 };
 
-/** The manifest and app URL can be opened; webhooks with a query can copy it. */
-const hasExtraAction = (endpoint: AppEndpoint): boolean =>
-  endpoint.kind === "manifest" ||
-  endpoint.kind === "app" ||
-  (endpoint.kind === "webhook" && !!endpoint.subscriptionQuery);
-
 const SubTable = ({ title, children }: { title: MessageDescriptor; children: ReactNode[] }) => {
   const intl = useIntl();
 
@@ -164,7 +145,6 @@ export const AppConnectionsCard = ({ groups }: { groups: AppEndpointGroup[] }) =
   const intl = useIntl();
   // The manifest endpoint, when present, is listed first, so its host is the first group.
   const manifestHost = groups[0]?.host;
-  const reserveActionSlot = groups.some(group => group.endpoints.some(hasExtraAction));
 
   return (
     <DetailSettingsCard
@@ -193,7 +173,6 @@ export const AppConnectionsCard = ({ groups }: { groups: AppEndpointGroup[] }) =
           )}
           {group.endpoints.filter(ofKind("manifest", "app", "tokenTarget")).map(endpoint => (
             <Row
-              reserveActionSlot={reserveActionSlot}
               key={endpoint.kind}
               title={intl.formatMessage(endpointLabels[endpoint.kind])}
               detail={
@@ -201,13 +180,13 @@ export const AppConnectionsCard = ({ groups }: { groups: AppEndpointGroup[] }) =
                 intl.formatMessage(manifestMessages.endpointTokenTargetHint)
               }
               url={endpoint.url}
-              actions={hasExtraAction(endpoint) && <OpenLinkButton url={endpoint.url} />}
+              // The manifest and app URL can be opened; the token target only receives a POST.
+              actions={endpoint.kind !== "tokenTarget" && <OpenLinkButton url={endpoint.url} />}
             />
           ))}
           <SubTable title={manifestMessages.webhooks}>
             {group.endpoints.filter(ofKind("webhook")).map((webhook, index) => (
               <Row
-                reserveActionSlot={reserveActionSlot}
                 key={`webhook-${index}`}
                 title={webhook.name}
                 detail={<span className={styles.mono}>{webhook.events.join(", ")}</span>}
@@ -229,7 +208,6 @@ export const AppConnectionsCard = ({ groups }: { groups: AppEndpointGroup[] }) =
           <SubTable title={manifestMessages.extensions}>
             {group.endpoints.filter(ofKind("extension")).map((extension, index) => (
               <Row
-                reserveActionSlot={reserveActionSlot}
                 key={`extension-${index}`}
                 title={extension.label}
                 detail={

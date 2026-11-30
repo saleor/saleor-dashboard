@@ -1,13 +1,13 @@
 import { DetailSettingsCard } from "@dashboard/components/DetailSettingsCard/DetailSettingsCard";
 import { ExternalLinkNext } from "@dashboard/components/ExternalLink/ExternalLink";
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
-import { useClipboard } from "@dashboard/hooks/useClipboard";
 import { buttonMessages } from "@dashboard/intl";
-import { Box, sprinkles, Text } from "@saleor/macaw-ui-next";
-import { Check } from "lucide-react";
+import { Box, Text } from "@saleor/macaw-ui-next";
+import { Copy } from "lucide-react";
 import { type ReactNode } from "react";
 import { useIntl } from "react-intl";
 
+import { CopyButton } from "./AppConnectionsCard";
 import styles from "./AppDefinition.module.css";
 import { manifestMessages } from "./messages";
 
@@ -28,35 +28,22 @@ export const MonoText = ({ text }: { text: string }) => (
   </Text>
 );
 
-/**
- * The value itself is the copy control. Like other copy actions in the Dashboard, a check
- * icon confirms the copy in place for a moment.
- */
+/** Shows the value with a copy button that slides in on hover, like the Connections rows. */
 export const CopyOnClick = ({ text }: { text: string }) => {
   const intl = useIntl();
-  const [copied, copy] = useClipboard();
-  const label = intl.formatMessage(buttonMessages.copyToClipboard);
 
   return (
-    <button
-      type="button"
-      className={styles.copyValue}
-      title={label}
-      aria-label={`${label}: ${text}`}
-      onClick={() => copy(text)}
-    >
-      {copied && (
-        <Check
-          size={iconSize.small}
-          strokeWidth={iconStrokeWidthBySize.small}
-          className={sprinkles({ color: "success1" })}
-          data-test-id="install-copied-indicator"
+    <Box display="flex" alignItems="center" __minWidth="0">
+      <MonoText text={text} />
+      <Box className={styles.rowActions}>
+        <CopyButton
+          label={intl.formatMessage(buttonMessages.copyToClipboard)}
+          getText={() => text}
+          icon={<Copy size={iconSize.small} strokeWidth={iconStrokeWidthBySize.small} />}
+          testId="overview-copy-value"
         />
-      )}
-      <Text size={3} className={styles.mono}>
-        {text}
-      </Text>
-    </button>
+      </Box>
+    </Box>
   );
 };
 
