@@ -4060,6 +4060,10 @@
   "Bq7Gbi": {
     "string": "Media {number}"
   },
+  "Br2rWy": {
+    "context": "dialog header and own staff profile top nav button",
+    "string": "Change password"
+  },
   "BrRGIJ": {
     "context": "Tooltip body for the direct-stock-mode-only badge in the webhook event picker. Quotes the exact label of the toggle on the site-settings page so the admin recognizes it when they click through.",
     "string": "Fires only while \"Use legacy shipping zone stock availability\" is disabled in site settings. Otherwise the subscription produces no deliveries."
@@ -7416,6 +7420,9 @@
     "context": "settings search alias",
     "string": "unpaid orders"
   },
+  "NIynnB": {
+    "string": "Current password"
+  },
   "NJ9ngY": {
     "string": "Visible Action"
   },
@@ -8124,6 +8131,10 @@
   "PlAdWI": {
     "string": "You are going to"
   },
+  "PlEXhw": {
+    "context": "dialog body for sending a password reset link to another staff member",
+    "string": "We’ll email {email} a link to set a new password. Their current password keeps working until they set a new one."
+  },
   "PmLFgv": {
     "context": "Button to remove all staged generator creates",
     "string": "Clear all"
@@ -8595,6 +8606,10 @@
   "RSFh3k": {
     "context": "warehouse channels assign dialog when nothing is left",
     "string": "This warehouse is already in every channel."
+  },
+  "RU32rO": {
+    "context": "dialog header and confirm button for sending a password reset to another staff member",
+    "string": "Send password reset link"
   },
   "RUS52q": {
     "context": "order history message",
@@ -10556,6 +10571,10 @@
   "XnUWjR": {
     "context": "shipping zone warehouses in the older stock mode",
     "string": "Stock in these warehouses can be bought by customers in this zone's countries."
+  },
+  "XokhT2": {
+    "context": "change password dialog, confirm field error",
+    "string": "Passwords don’t match"
   },
   "XqwYc0": {
     "string": "Could not assign warehouse to this channel"
@@ -14116,6 +14135,10 @@
   "jfcESt": {
     "string": "Shipping Country"
   },
+  "jg0Nck": {
+    "context": "toast title when changing own password fails",
+    "string": "Couldn’t change password"
+  },
   "jg1Kcw": {
     "context": "aria label for unpinning a tab",
     "string": "Unpin tab"
@@ -17169,6 +17192,9 @@
     "context": "placeholder for model type tab grouping separator input",
     "string": "Comma-separated list of separators"
   },
+  "tEOE/N": {
+    "string": "Don’t remember your current password?"
+  },
   "tEjGRk": {
     "context": "staff delivery mode: platform/env defaults",
     "string": "Default"
@@ -17383,6 +17409,9 @@
   "u+ozTE": {
     "context": "customer type name column",
     "string": "Customer type name"
+  },
+  "u/3eW3": {
+    "string": "Send a reset link"
   },
   "u/vOPu": {
     "string": "Paid"
@@ -17898,6 +17927,10 @@
   },
   "vMo6/3": {
     "string": "Tracking: {trackingNumber}"
+  },
+  "vMyXdU": {
+    "context": "toast body after sending a password reset link to another staff member",
+    "string": "They’ll get an email with a link to set a new password. Their current password works until they do."
   },
   "vN3qdA": {
     "context": "button",
@@ -18946,6 +18979,9 @@
   "yvdudc": {
     "context": "channel inventory create dropdown item",
     "string": "Create warehouse"
+  },
+  "ywK9kD": {
+    "string": "Current password is incorrect"
   },
   "ywLJ93": {
     "context": "attribute translation section subtitle",

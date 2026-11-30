@@ -36,13 +36,15 @@ export const staffListUrl = (params?: StaffListUrlQueryParams) =>
 
 export const staffMemberDetailsPath = (id: string) => urlJoin(staffSection, id);
 type StaffMemberDetailsUrlDialog =
+  | "change-password"
   | "reset-password"
   | "remove"
   | "remove-avatar"
   | "activate"
   | "deactivate"
   | "view-metadata"
-  | "resend-invite";
+  | "resend-invite"
+  | "send-password-reset";
 export type StaffMemberDetailsUrlQueryParams = Dialog<StaffMemberDetailsUrlDialog>;
 
 export const staffMemberDetailsUrl = (id: string, params?: StaffMemberDetailsUrlQueryParams) =>

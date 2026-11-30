@@ -36,7 +36,7 @@ import { staffListPath } from "@dashboard/staff/urls";
 import { getMemberPermissionGroups, isMemberActive } from "@dashboard/staff/utils";
 import { type FetchMoreProps, type RelayToFlat, type SearchPageProps } from "@dashboard/types";
 import { Box, Button, type Option, Text } from "@saleor/macaw-ui-next";
-import { Trash2 } from "lucide-react";
+import { KeyRound, Trash2 } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { defineMessages, useIntl } from "react-intl";
 
@@ -49,6 +49,12 @@ const messages = defineMessages({
   openGraphiQL: {
     id: "XETVSq",
     defaultMessage: "Open this staff member in GraphiQL",
+  },
+  sendPasswordReset: {
+    id: "RU32rO",
+    defaultMessage: "Send password reset link",
+    description:
+      "dialog header and confirm button for sending a password reset to another staff member",
   },
   deleteStaffMember: {
     id: "anFRoJ",
@@ -78,11 +84,12 @@ interface StaffDetailsPageProps extends SearchPageProps {
   saveButtonBarState: ConfirmButtonTransitionState;
   staffMember: StaffMemberDetailsFragment | UserFragment | undefined;
   errors: StaffErrorFragment[];
-  onResetPassword: () => void;
+  onChangePassword: () => void;
   onDelete: () => void;
   onImageDelete: () => void;
   onToggleStaffStatus?: () => void;
   onResendInvite?: () => void;
+  onSendPasswordReset?: () => void;
   onShowMetadata?: () => void;
   onViewCustomerProfile: () => void;
   onSubmit: (data: StaffDetailsFormData) => SubmitPromise;
@@ -102,7 +109,7 @@ export const StaffDetailsPage: React.FC<StaffDetailsPageProps> = ({
   errors,
   fetchMorePermissionGroups,
   initialSearch,
-  onResetPassword,
+  onChangePassword,
   onDelete,
   onImageDelete,
   onImageUpload,
@@ -110,6 +117,7 @@ export const StaffDetailsPage: React.FC<StaffDetailsPageProps> = ({
   onSubmit,
   onToggleStaffStatus,
   onResendInvite,
+  onSendPasswordReset,
   onShowMetadata,
   onViewCustomerProfile,
   saveButtonBarState,
@@ -170,6 +178,15 @@ export const StaffDetailsPage: React.FC<StaffDetailsPageProps> = ({
       });
     }
 
+    if (onSendPasswordReset && staffMember) {
+      items.push({
+        label: intl.formatMessage(messages.sendPasswordReset),
+        onSelect: onSendPasswordReset,
+        testId: "send-password-reset",
+        icon: <KeyRound size={iconSize.small} strokeWidth={iconStrokeWidthBySize.small} />,
+      });
+    }
+
     if (canRemove && staffMember) {
       items.push({
         label: intl.formatMessage(messages.deleteStaffMember),
@@ -181,7 +198,15 @@ export const StaffDetailsPage: React.FC<StaffDetailsPageProps> = ({
     }
 
     return items;
-  }, [canRemove, intl, onDelete, openPlaygroundURL, staffMember, staffMemberId]);
+  }, [
+    canRemove,
+    intl,
+    onDelete,
+    onSendPasswordReset,
+    openPlaygroundURL,
+    staffMember,
+    staffMemberId,
+  ]);
 
   return (
     <Form
@@ -266,14 +291,15 @@ export const StaffDetailsPage: React.FC<StaffDetailsPageProps> = ({
                 )}
                 {canEditPreferences && (
                   <Button
-                    onClick={onResetPassword}
-                    data-test-id="resetPasswordBtn"
+                    onClick={onChangePassword}
+                    data-test-id="changePasswordBtn"
                     variant="secondary"
                     alignSelf="center"
                   >
                     {intl.formatMessage({
-                      defaultMessage: "Reset password",
-                      id: "Yy/yDL",
+                      id: "Br2rWy",
+                      defaultMessage: "Change password",
+                      description: "dialog header and own staff profile top nav button",
                     })}
                   </Button>
                 )}
