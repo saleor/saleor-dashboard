@@ -1,10 +1,9 @@
 import { type PermissionEnum } from "@dashboard/graphql";
 import { type Ripple } from "@dashboard/ripples/types";
-import { type IconProps } from "@material-ui/core";
 
 export interface MenuItem {
   description: string;
-  icon: React.ReactElement<IconProps>;
+  icon: React.ReactElement;
   permissions?: PermissionEnum[];
   requireAllPermissions?: boolean;
   title: string;

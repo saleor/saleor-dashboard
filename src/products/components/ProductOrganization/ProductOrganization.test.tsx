@@ -1,5 +1,5 @@
 import { getChoicesWithAncestors } from "@dashboard/products/utils/utils";
-import { ThemeProvider } from "@saleor/macaw-ui";
+import { ThemeProvider } from "@saleor/macaw-ui-next";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { type PropsWithChildren } from "react";
 import { MemoryRouter as Router } from "react-router-dom";
@@ -92,7 +92,6 @@ const categoriesWithAncestors = getChoicesWithAncestors([
 
 const Wrapper = ({ children }: PropsWithChildren<{}>) => (
   <Router>
-    {/*@ts-expect-error - legacy types */}
     <ThemeProvider>{children}</ThemeProvider>
   </Router>
 );

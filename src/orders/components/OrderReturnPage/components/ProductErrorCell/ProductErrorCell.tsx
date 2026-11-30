@@ -1,5 +1,5 @@
 import { TableCell } from "@dashboard/components/Table/Table";
-import ErrorExclamationCircleIcon from "@dashboard/icons/ErrorExclamationCircle";
+import { ErrorExclamationCircleIcon } from "@dashboard/icons/ErrorExclamationCircle";
 import { Popper } from "@material-ui/core";
 import { Text } from "@saleor/macaw-ui-next";
 import { useRef, useState } from "react";

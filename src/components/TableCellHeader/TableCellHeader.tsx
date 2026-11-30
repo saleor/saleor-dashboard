@@ -2,9 +2,8 @@ import { TableCell, type TableCellProps } from "@dashboard/components/Table/Tabl
 import { makeStyles } from "@saleor/macaw-ui";
 import { vars } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
+import { ArrowDown } from "lucide-react";
 import { forwardRef } from "react";
-
-import ArrowSort from "../../icons/ArrowSort";
 
 const useStyles = makeStyles(
   theme => ({
@@ -100,7 +99,8 @@ const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderProps>((
         })}
       >
         {!!direction && arrowPosition === "left" && (
-          <ArrowSort
+          <ArrowDown
+            size={20}
             className={clsx(classes.arrow, classes.arrowLeft, {
               [classes.arrowUp]: direction === "asc",
             })}
@@ -108,7 +108,8 @@ const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderProps>((
         )}
         <div className={classes.label}>{children}</div>
         {!!direction && arrowPosition === "right" && (
-          <ArrowSort
+          <ArrowDown
+            size={20}
             className={clsx(classes.arrow, {
               [classes.arrowUp]: direction === "asc",
             })}

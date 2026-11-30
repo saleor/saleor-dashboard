@@ -1,5 +1,5 @@
-import Drag from "@dashboard/icons/Drag";
 import { Box } from "@saleor/macaw-ui-next";
+import { GripVertical } from "lucide-react";
 import { type ReactNode } from "react";
 
 import { ImagePlaceholder } from "./ImagePlaceholder";
@@ -18,7 +18,7 @@ export const ProductVariantEmptyItem = ({ children }: { children: ReactNode }) =
       borderColor="default1"
     >
       <Box __marginBottom="-2px" color="default2">
-        <Drag />
+        <GripVertical size={20} />
       </Box>
 
       <ImagePlaceholder />
