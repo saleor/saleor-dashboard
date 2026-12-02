@@ -102,9 +102,9 @@ const createMockRipple = (id: string, dateAdded: Date, overrides?: Partial<Rippl
   ID: id,
   dateAdded,
   content: {
-    oneLiner: `One liner for ${id}`,
-    global: `Global content for ${id}`,
-    contextual: `Contextual content for ${id}`,
+    oneLiner: { id: `${id}-oneLiner`, defaultMessage: `One liner for ${id}` },
+    global: { id: `${id}-global`, defaultMessage: `Global content for ${id}` },
+    contextual: { id: `${id}-contextual`, defaultMessage: `Contextual content for ${id}` },
   },
   TTL_seconds: 30,
   ...overrides,
@@ -207,7 +207,10 @@ describe("getRipplesSortedAndGroupedByMonths", () => {
 
     expect(groupedRipple.ripple).toEqual(originalRipple);
     expect(groupedRipple.ripple.ID).toBe("test-ripple");
-    expect(groupedRipple.ripple.content.oneLiner).toBe("One liner for test-ripple");
+    expect(groupedRipple.ripple.content.oneLiner).toEqual({
+      id: "test-ripple-oneLiner",
+      defaultMessage: "One liner for test-ripple",
+    });
   });
 
   it("should handle single ripple correctly", () => {

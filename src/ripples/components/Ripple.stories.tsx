@@ -12,10 +12,16 @@ const baseRipple: RippleModel = {
   dateAdded: new Date(),
   TTL_seconds: 999999,
   content: {
-    oneLiner: "New feature available",
-    global:
-      "This is a detailed description of the new feature that appears in the global changelog.",
-    contextual: "Click here to learn about this new feature.",
+    oneLiner: { id: "Ripple.oneLiner", defaultMessage: "New feature available" },
+    global: {
+      id: "Ripple.global",
+      defaultMessage:
+        "This is a detailed description of the new feature that appears in the global changelog.",
+    },
+    contextual: {
+      id: "Ripple.contextual",
+      defaultMessage: "Click here to learn about this new feature.",
+    },
   },
 };
 
@@ -47,7 +53,10 @@ export const WithHrefAction: Story = {
       ID: "story-ripple-href",
       content: {
         ...baseRipple.content,
-        contextual: "You can now generate product variants automatically.",
+        contextual: {
+          id: "Ripple.contextual2",
+          defaultMessage: "You can now generate product variants automatically.",
+        },
       },
       actions: [
         {
@@ -69,7 +78,10 @@ export const WithOnClickAction: Story = {
       ID: "story-ripple-onclick",
       content: {
         ...baseRipple.content,
-        contextual: "Check out the improvements to order management.",
+        contextual: {
+          id: "Ripple.contextual3",
+          defaultMessage: "Check out the improvements to order management.",
+        },
       },
       actions: [
         {

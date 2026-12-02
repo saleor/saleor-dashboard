@@ -24,9 +24,12 @@ const model: Ripple = {
   TTL_seconds: 3600,
   dateAdded: new Date("2026-07-31"),
   content: {
-    oneLiner: "Test Announcement",
-    contextual: "Try this new feature.",
-    global: "Global description.",
+    oneLiner: { id: "RippleVideoAnnouncement.oneLiner", defaultMessage: "Test Announcement" },
+    contextual: {
+      id: "RippleVideoAnnouncement.contextual",
+      defaultMessage: "Try this new feature.",
+    },
+    global: { id: "RippleVideoAnnouncement.global", defaultMessage: "Global description." },
   },
 };
 

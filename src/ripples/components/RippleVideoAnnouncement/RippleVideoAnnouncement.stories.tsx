@@ -12,9 +12,12 @@ const model: Ripple = {
   TTL_seconds: 999999,
   dateAdded: new Date(),
   content: {
-    oneLiner: "Saleor Pulse",
-    contextual: "See real-time store analytics on your homepage.",
-    global: "Global description.",
+    oneLiner: { id: "RippleVideoAnnouncement.oneLiner", defaultMessage: "Saleor Pulse" },
+    contextual: {
+      id: "RippleVideoAnnouncement.contextual",
+      defaultMessage: "See real-time store analytics on your homepage.",
+    },
+    global: { id: "RippleVideoAnnouncement.global", defaultMessage: "Global description." },
   },
 };
 

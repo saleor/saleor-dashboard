@@ -6,9 +6,9 @@ const makeRipple = (overrides: Partial<Ripple> & Pick<Ripple, "ID" | "dateAdded"
   type: "feature",
   TTL_seconds: 3600,
   content: {
-    oneLiner: overrides.ID,
-    contextual: "contextual",
-    global: "global",
+    oneLiner: { id: `${overrides.ID}.oneLiner`, defaultMessage: overrides.ID },
+    contextual: { id: `${overrides.ID}.contextual`, defaultMessage: "contextual" },
+    global: { id: `${overrides.ID}.global`, defaultMessage: "global" },
   },
   ...overrides,
 });

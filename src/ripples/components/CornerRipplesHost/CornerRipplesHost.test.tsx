@@ -21,9 +21,9 @@ jest.mock("@dashboard/ripples/cornerRipples/allCornerRipples", () => {
     TTL_seconds: 3600,
     dateAdded: new Date(2026, 0, 1),
     content: {
-      oneLiner: "Older",
-      contextual: "Older contextual",
-      global: "Older global",
+      oneLiner: { id: "corner-older-oneLiner", defaultMessage: "Older" },
+      contextual: { id: "corner-older-contextual", defaultMessage: "Older contextual" },
+      global: { id: "corner-older-global", defaultMessage: "Older global" },
     },
   };
 
@@ -33,9 +33,9 @@ jest.mock("@dashboard/ripples/cornerRipples/allCornerRipples", () => {
     TTL_seconds: 3600,
     dateAdded: new Date(2026, 6, 1),
     content: {
-      oneLiner: "Newer",
-      contextual: "Newer contextual",
-      global: "Newer global",
+      oneLiner: { id: "corner-newer-oneLiner", defaultMessage: "Newer" },
+      contextual: { id: "corner-newer-contextual", defaultMessage: "Newer contextual" },
+      global: { id: "corner-newer-global", defaultMessage: "Newer global" },
     },
   };
 

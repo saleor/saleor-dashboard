@@ -23,12 +23,14 @@ describe("formatRippleText", () => {
     expect(text).toBe("Novidade traduzida");
   });
 
-  it("returns plain strings and React nodes unchanged", () => {
+  it("returns rich text elements unchanged", () => {
     // Arrange
     const node = <em>Already formatted</em>;
 
-    // Act & Assert
-    expect(formatRippleText(intl, "Plain text")).toBe("Plain text");
-    expect(formatRippleText(intl, node)).toBe(node);
+    // Act
+    const text = formatRippleText(intl, node);
+
+    // Assert
+    expect(text).toBe(node);
   });
 });

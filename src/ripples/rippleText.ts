@@ -1,17 +1,16 @@
-import { isValidElement, type ReactNode } from "react";
+import { isValidElement, type ReactElement } from "react";
 import { type IntlShape, type MessageDescriptor } from "react-intl";
 
-import { type RippleText } from "./types";
+import { type RippleRichText } from "./types";
 
-const isMessageDescriptor = (value: unknown): value is MessageDescriptor =>
-  typeof value === "object" && value !== null && !isValidElement(value) && "id" in value;
+const isRichTextElement = (value: RippleRichText): value is ReactElement => isValidElement(value);
 
 /**
- * Translates ripple text given as a message descriptor. Plain strings and React nodes (already
- * built with FormattedMessage) are returned unchanged.
+ * Translates ripple text. Rich text elements are already built with FormattedMessage, so they are
+ * returned unchanged.
  */
-export function formatRippleText(intl: IntlShape, value: RippleText): string;
-export function formatRippleText(intl: IntlShape, value: RippleText | ReactNode): ReactNode;
-export function formatRippleText(intl: IntlShape, value: RippleText | ReactNode): ReactNode {
-  return isMessageDescriptor(value) ? intl.formatMessage(value) : value;
+export function formatRippleText(intl: IntlShape, value: MessageDescriptor): string;
+export function formatRippleText(intl: IntlShape, value: RippleRichText): string | ReactElement;
+export function formatRippleText(intl: IntlShape, value: RippleRichText): string | ReactElement {
+  return isRichTextElement(value) ? value : intl.formatMessage(value);
 }

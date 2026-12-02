@@ -22,9 +22,9 @@ const mockRipple1: Ripple = {
   TTL_seconds: 3600, // 1 hour
   dateAdded: new Date("2023-01-01"),
   content: {
-    oneLiner: "Test ripple 1",
-    global: "Global content 1",
-    contextual: "Contextual content 1",
+    oneLiner: { id: "useRipplesStorage.oneLiner", defaultMessage: "Test ripple 1" },
+    global: { id: "useRipplesStorage.global", defaultMessage: "Global content 1" },
+    contextual: { id: "useRipplesStorage.contextual", defaultMessage: "Contextual content 1" },
   },
 };
 
@@ -34,9 +34,9 @@ const mockRipple2: Ripple = {
   TTL_seconds: 7200, // 2 hours
   dateAdded: new Date("2023-01-02"),
   content: {
-    oneLiner: "Test ripple 2",
-    global: "Global content 2",
-    contextual: "Contextual content 2",
+    oneLiner: { id: "useRipplesStorage.oneLiner2", defaultMessage: "Test ripple 2" },
+    global: { id: "useRipplesStorage.global2", defaultMessage: "Global content 2" },
+    contextual: { id: "useRipplesStorage.contextual2", defaultMessage: "Contextual content 2" },
   },
 };
 
@@ -46,9 +46,9 @@ const mockRipple3: Ripple = {
   TTL_seconds: 1800, // 30 minutes
   dateAdded: new Date("2023-01-03"),
   content: {
-    oneLiner: "Test ripple 3",
-    global: "Global content 3",
-    contextual: "Contextual content 3",
+    oneLiner: { id: "useRipplesStorage.oneLiner3", defaultMessage: "Test ripple 3" },
+    global: { id: "useRipplesStorage.global3", defaultMessage: "Global content 3" },
+    contextual: { id: "useRipplesStorage.contextual3", defaultMessage: "Contextual content 3" },
   },
 };
 

@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactElement } from "react";
 import { type MessageDescriptor } from "react-intl";
 
 export type RippleType = "feature" | "improvement" | "bugfix" | "newApp";
@@ -37,9 +37,10 @@ interface RippleActionWithHref extends RippleActionBase {
 export type RippleAction = RippleActionWithOnClick | RippleActionWithHref;
 
 /**
- * Ripple text. A message descriptor is translated where it's shown; a plain string is shown as-is.
+ * Ripple body text: a message translated where it's shown, or an element built with
+ * FormattedMessage for rich text. Plain strings aren't accepted, so every ripple is translatable.
  */
-export type RippleText = string | MessageDescriptor;
+export type RippleRichText = MessageDescriptor | ReactElement;
 
 export type Ripple = {
   /**
@@ -55,17 +56,17 @@ export type Ripple = {
     /**
      * Short header-like text for global view
      */
-    oneLiner: RippleText;
+    oneLiner: MessageDescriptor;
     /**
      * In global changelog-like list. Use a message, or a node built with FormattedMessage for
      * rich text.
      */
-    global: RippleText | ReactNode;
+    global: RippleRichText;
     /**
      * In contextual ripple like tooltip around the element. Use a message, or a node built with
      * FormattedMessage for rich text.
      */
-    contextual: RippleText | ReactNode;
+    contextual: RippleRichText;
   };
   /**
    * After first mount, how long to show the contextual ripple (seconds). In global list it's permanent.
