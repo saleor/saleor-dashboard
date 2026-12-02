@@ -45,11 +45,34 @@ export const RichTextEditorClamp = ({
   children: ReactNode;
 }) => {
   const intl = useIntl();
+  const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
   const [released, setReleased] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const clamped = active && !focused && !released;
+
+  // Clicking a non-focusable control inside the field (an Editor.js popover
+  // item) blurs with no relatedTarget, so blur can't tell leaving from staying.
+  // A press outside the field is what closes it.
+  useEffect(
+    function closeOnPressOutside() {
+      if (!focused) {
+        return;
+      }
+
+      const closeOnOutsidePress = (event: PointerEvent): void => {
+        if (event.target instanceof Node && !rootRef.current?.contains(event.target)) {
+          setFocused(false);
+        }
+      };
+
+      document.addEventListener("pointerdown", closeOnOutsidePress, true);
+
+      return (): void => document.removeEventListener("pointerdown", closeOnOutsidePress, true);
+    },
+    [focused],
+  );
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -109,12 +132,14 @@ export const RichTextEditorClamp = ({
 
   return (
     <div
+      ref={rootRef}
       className={styles.root}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={event => {
         const next = event.relatedTarget;
 
-        if (!(next instanceof Node) || !event.currentTarget.contains(next)) {
+        // Focus moving elsewhere, e.g. Tab. No target is handled by the outside press.
+        if (next instanceof Node && !event.currentTarget.contains(next)) {
           setFocused(false);
         }
       }}
