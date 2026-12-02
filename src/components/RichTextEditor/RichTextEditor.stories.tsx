@@ -6,6 +6,7 @@ import { expect, fn, userEvent, waitFor } from "storybook/test";
 
 import fixtures from "./fixtures.json";
 import RichTextEditor from "./RichTextEditor";
+import { RichTextEditorClamp } from "./RichTextEditorClamp";
 
 const defaultValue = fixtures.richTextEditor as unknown as OutputData;
 
@@ -172,8 +173,8 @@ const selectLink = async (canvasElement: HTMLElement): Promise<void> => {
   link.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
 };
 
-const clickInlineTool = async (canvasElement: HTMLElement, name: string): Promise<void> => {
-  const item = await waitFor(() => {
+const findInlineTool = (canvasElement: HTMLElement, name: string): Promise<HTMLElement> =>
+  waitFor(() => {
     const element = canvasElement.ownerDocument.querySelector<HTMLElement>(
       `.ce-popover--inline [data-item-name="${name}"]`,
     );
@@ -185,7 +186,8 @@ const clickInlineTool = async (canvasElement: HTMLElement, name: string): Promis
     return element;
   });
 
-  await userEvent.click(item);
+const clickInlineTool = async (canvasElement: HTMLElement, name: string): Promise<void> => {
+  await userEvent.click(await findInlineTool(canvasElement, name));
 };
 
 // The same value forms send to the API: EditorCore.save() output.
@@ -256,5 +258,70 @@ export const BoldKeepsLink: Story = {
     await expect(await savedBlocks(args)).toEqual(
       savedParagraph('Visit <a href="https://saleor.io"><b>Saleor</b></a> website'),
     );
+  },
+};
+
+const longDescription: OutputData = {
+  blocks: Array.from({ length: 12 }, (_, index) => ({
+    id: `paragraph-${index}`,
+    type: "paragraph",
+    data: { text: `Paragraph ${index + 1}` },
+  })),
+};
+
+// Product description wraps the editor in a clamp that expands while focused.
+// Editor.js moves focus into the "Convert to" search input, and clicking an
+// item (not focusable) blurs it with no relatedTarget. The field must stay open.
+export const ClampedConvertKeepsFieldOpen: Story = {
+  args: {
+    defaultValue: longDescription,
+    onInitialize: fn(),
+  },
+  render: (args: Props): React.ReactElement => (
+    <RichTextEditorClamp tall>
+      <RichTextEditor {...args} />
+    </RichTextEditorClamp>
+  ),
+  play: async ({ args, canvasElement }: PlayContext) => {
+    // Arrange
+    const paragraph = await waitFor(() => {
+      const element = canvasElement.querySelectorAll<HTMLElement>(".ce-paragraph")[2];
+
+      if (!element) {
+        throw new globalThis.Error("Paragraph not rendered yet");
+      }
+
+      return element;
+    });
+
+    await userEvent.click(paragraph);
+
+    const range = document.createRange();
+
+    range.selectNodeContents(paragraph);
+    window.getSelection()?.removeAllRanges();
+    window.getSelection()?.addRange(range);
+    paragraph.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+
+    await clickInlineTool(canvasElement, "convert-to");
+
+    const listItem = await findInlineTool(canvasElement, "list");
+
+    // In a browser the collapse clips the item before the click lands, so
+    // record whether the field collapsed at any point during the click.
+    let collapsed = false;
+    const watcher = new MutationObserver(() => {
+      collapsed ||= !!canvasElement.querySelector('[data-test-id="rich-text-show-all"]');
+    });
+
+    watcher.observe(canvasElement, { childList: true, subtree: true });
+
+    // Act
+    await userEvent.click(listItem);
+    watcher.disconnect();
+
+    // Assert
+    await expect(collapsed).toBe(false);
+    await waitFor(async () => expect((await savedBlocks(args))[2].type).toBe("list"));
   },
 };
