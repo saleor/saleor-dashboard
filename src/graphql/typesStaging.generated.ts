@@ -903,6 +903,12 @@ export type AttributeWhereInput = {
   /** A list of conditions of which at least one must be met. */
   OR?: InputMaybe<Array<AttributeWhereInput>>;
   entityType?: InputMaybe<AttributeEntityTypeEnumFilterInput>;
+  /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   inCategory?: InputMaybe<Scalars['ID']['input']>;
   inCollection?: InputMaybe<Scalars['ID']['input']>;
@@ -2891,6 +2897,23 @@ export type ExternalNotificationTriggerInput = {
   /** The list of customers or orders node IDs that will be serialized and included in the notification payload. */
   ids: Array<Scalars['ID']['input']>;
 };
+
+/**
+ * Type of an object that can be looked up by its external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+export enum ExternalReferenceTypeEnum {
+  ATTRIBUTE = 'ATTRIBUTE',
+  CATEGORY = 'CATEGORY',
+  COLLECTION = 'COLLECTION',
+  ORDER = 'ORDER',
+  PRODUCT = 'PRODUCT',
+  PRODUCT_VARIANT = 'PRODUCT_VARIANT',
+  PROMOTION = 'PROMOTION',
+  VOUCHER = 'VOUCHER',
+  WAREHOUSE = 'WAREHOUSE'
+}
 
 export enum FileTypesEnum {
   CSV = 'CSV',
@@ -7032,6 +7055,12 @@ export type ProductInput = {
 export type ProductMediaCreateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
   /** Represents an image file in a multipart request. */
   image?: InputMaybe<Scalars['Upload']['input']>;
   /** Represents an URL to an external media. */
@@ -7065,6 +7094,12 @@ export enum ProductMediaType {
 export type ProductMediaUpdateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductOrder = {
@@ -7477,6 +7512,12 @@ export type ProductVariantWhereInput = {
    * Added in Saleor 3.22.
    */
   attributes?: InputMaybe<Array<AssignedAttributeWhereInput>>;
+  /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   metadata?: InputMaybe<Array<MetadataFilter>>;
   /** Filter by product SKU. */
