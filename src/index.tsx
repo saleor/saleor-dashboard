@@ -13,6 +13,7 @@ import { modelTypesPath } from "@dashboard/modelTypes/urls";
 import { notificationsSettingsPath } from "@dashboard/notificationsSettings/urls";
 import { orderSettingsPath } from "@dashboard/orders/urls";
 import { refundsSettingsPath } from "@dashboard/refundsSettings/urls";
+import { snapshotsAndDataPath } from "@dashboard/snapshotsAndData/urls";
 import { StaffInviteProvider } from "@dashboard/staff/components/StaffInviteProvider/StaffInviteProvider";
 import { structuresListPath } from "@dashboard/structures/urls";
 import { ThemeProvider } from "@dashboard/theme/provider";
@@ -29,7 +30,7 @@ import { attributeSection } from "./attributes/urls";
 import AuthProvider from "./auth/AuthProvider";
 import { useApiUnreachable } from "./auth/authState";
 import { ApiUnreachableView } from "./auth/components/ApiUnreachablePage/ApiUnreachableView";
-import LoginLoading from "./auth/components/LoginLoading/LoginLoading";
+import { LoginLoading } from "./auth/components/LoginLoading/LoginLoading";
 import { RootRoutes } from "./auth/components/RootRoutes";
 import SectionRoute from "./auth/components/SectionRoute";
 import { useAuthRedirection } from "./auth/hooks/useAuthRedirection";
@@ -107,6 +108,12 @@ const RefundsSettingsRoute = lazy(() =>
 const NotificationsSettingsRoute = lazy(() =>
   import("./notificationsSettings/route").then(m => ({
     default: m.NotificationsSettingsRoute,
+  })),
+);
+
+const SnapshotsAndDataRoute = lazy(() =>
+  import("./snapshotsAndData/SnapshotsAndDataRoute").then(m => ({
+    default: m.SnapshotsAndDataRoute,
   })),
 );
 
@@ -338,6 +345,7 @@ const Routes = () => {
                         path={notificationsSettingsPath}
                         component={NotificationsSettingsRoute}
                       />
+                      <SectionRoute path={snapshotsAndDataPath} component={SnapshotsAndDataRoute} />
                       <SectionRoute path="/taxes" component={TaxesSection} />
                       <SectionRoute
                         permissions={[PermissionEnum.MANAGE_SHIPPING]}

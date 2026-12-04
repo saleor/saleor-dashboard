@@ -1,5 +1,4 @@
 import {
-  useChangeUserPasswordMutation,
   useUserAccountUpdateMutation,
   useUserAvatarDeleteMutation,
   useUserAvatarUpdateMutation,
@@ -15,10 +14,9 @@ import { staffMemberDetailsUrl } from "../urls";
 interface UseUserMutationProps {
   refetch: () => void;
   id: string;
-  closeModal: () => void;
 }
 
-export const useProfileOperations = ({ refetch, id, closeModal }: UseUserMutationProps) => {
+export const useProfileOperations = ({ refetch, id }: UseUserMutationProps) => {
   const notify = useNotifier();
   const intl = useIntl();
   const navigate = useNavigator();
@@ -76,25 +74,12 @@ export const useProfileOperations = ({ refetch, id, closeModal }: UseUserMutatio
       }
     },
   });
-  const [changePassword, changePasswordOpts] = useChangeUserPasswordMutation({
-    onCompleted: data => {
-      if (!data.passwordChange?.errors.length) {
-        notify({
-          status: "success",
-          text: intl.formatMessage({ id: "h9aBq7", defaultMessage: "Password changed" }),
-        });
-        closeModal();
-      }
-    },
-  });
 
   return {
     updateUserAccount,
     deleteAvatarResult,
     deleteUserAvatar,
     updateUserAvatar,
-    changePassword,
-    changePasswordOpts,
     updateUserAccountOpts,
   };
 };

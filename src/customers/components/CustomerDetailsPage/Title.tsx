@@ -3,7 +3,6 @@ import { Pill } from "@dashboard/components/Pill/Pill";
 import { rippleCustomerTypes } from "@dashboard/customerTypes/ripples/customerTypes";
 import { getUserName } from "@dashboard/misc";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { FormattedDate, FormattedMessage, useIntl } from "react-intl";
 
@@ -27,38 +26,20 @@ interface CustomerDetailsTitleProps {
   loading?: boolean;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(2),
-    },
-    name: {
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-  }),
-  { name: "CustomerDetailsTitle" },
-);
-
 export const CustomerDetailsTitle = ({
   customer,
   loading,
 }: CustomerDetailsTitleProps): JSX.Element | null => {
-  const classes = useStyles();
   const intl = useIntl();
   const isHeaderLoading = loading && !customer;
 
   if (isHeaderLoading) {
     return (
-      <div className={classes.container}>
+      <Box display="flex" alignItems="center" gap={3}>
         <Skeleton __width="12em" data-test-id="customer-details-title-skeleton" />
         <Skeleton __width="4rem" data-test-id="customer-details-status-skeleton" />
         <Skeleton __width="6rem" data-test-id="customer-details-customer-type-skeleton" />
-      </div>
+      </Box>
     );
   }
 
@@ -69,8 +50,14 @@ export const CustomerDetailsTitle = ({
   const customerName = getUserName(customer, true);
 
   return (
-    <div className={classes.container}>
-      <Box className={classes.name} title={customerName}>
+    <Box display="flex" alignItems="center" gap={3}>
+      <Box
+        minWidth={0}
+        overflow="hidden"
+        textOverflow="ellipsis"
+        whiteSpace="nowrap"
+        title={customerName}
+      >
         {customerName}
       </Box>
       {typeof customer.isActive === "boolean" &&
@@ -159,6 +146,6 @@ export const CustomerDetailsTitle = ({
           />
         </Text>
       )}
-    </div>
+    </Box>
   );
 };

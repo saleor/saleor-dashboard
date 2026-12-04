@@ -17,7 +17,6 @@ import { useIntl } from "react-intl";
 
 import { AddressInputOptionEnum } from "./form";
 import { addressEditMessages } from "./messages";
-import { useStyles } from "./styles";
 
 export interface OrderCustomerAddressEditProps {
   loading: boolean;
@@ -53,7 +52,6 @@ const OrderCustomerAddressEdit = (props: OrderCustomerAddressEditProps) => {
     onEdit,
     showCard = true,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
 
   if (loading) {
@@ -75,7 +73,6 @@ const OrderCustomerAddressEdit = (props: OrderCustomerAddressEditProps) => {
 
   return (
     <RadioGroup
-      className={classes.container}
       value={addressInputOption}
       name={addressInputName}
       onValueChange={value =>

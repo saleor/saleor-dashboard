@@ -152,6 +152,10 @@
     "context": "disabled status option label",
     "string": "Disabled"
   },
+  "+WWyPu": {
+    "context": "manage app overview field: installation date",
+    "string": "Installed"
+  },
   "+Wm2vY": {
     "context": "discount type percentage",
     "string": "Percentage"
@@ -398,6 +402,10 @@
     "context": "section description",
     "string": "Strategy defines the preference of warehouses for stock allocations and reservations."
   },
+  "/Ex5HH": {
+    "context": "install page connections row: URL that receives the app token",
+    "string": "Auth token target"
+  },
   "/FYtVx": {
     "context": "review row title",
     "string": "Attributes"
@@ -467,6 +475,10 @@
   "/ayo3Z": {
     "context": "error when channel order settings fail to save from orders hub",
     "string": "Could not save channel settings for: {channels}"
+  },
+  "/c0Gdp": {
+    "context": "error shown on login page when available login methods failed to load",
+    "string": "Couldn't load login methods. Check your connection and try again."
   },
   "/dnWE8": {
     "context": "products in collection",
@@ -889,6 +901,10 @@
     "context": "Dry run no objects found",
     "string": "No objects found in the provided query"
   },
+  "0uiR43": {
+    "context": "badge on a permission that grants access to payments, staff or personal data",
+    "string": "Sensitive"
+  },
   "0wIbPW": {
     "string": "Add column to left"
   },
@@ -1153,6 +1169,10 @@
   "2/2yg+": {
     "string": "Add"
   },
+  "200XWt": {
+    "context": "install page section title: every URL the app is reached at",
+    "string": "Connections"
+  },
   "21cJ+Z": {
     "context": "structures section name",
     "string": "Structures"
@@ -1211,6 +1231,10 @@
   "2FQsYj": {
     "context": "button",
     "string": "Clear"
+  },
+  "2FS/p2": {
+    "context": "hint below back to login button on reset confirmation screen",
+    "string": "Didn’t arrive? Check spam, or try again in five minutes."
   },
   "2HfSiT": {
     "context": "pagination",
@@ -1377,9 +1401,6 @@
     "context": "Info box title when product is not available for purchase",
     "string": "Visible but not purchasable."
   },
-  "2ob30/": {
-    "string": "Success! In a few minutes you’ll receive a message with instructions on how to reset your password."
-  },
   "2oyWT9": {
     "context": "button",
     "string": "Back to login"
@@ -1405,6 +1426,14 @@
   "2qyiGa": {
     "context": "channel metadata dialog header",
     "string": "Channel Metadata"
+  },
+  "2rOG8A": {
+    "context": "checkbox required before installing an external app; domains is a list of hosts",
+    "string": "I trust {domains}"
+  },
+  "2s7Mv6": {
+    "context": "Saleor Cloud environment snapshots and data settings section name",
+    "string": "Snapshots and data"
   },
   "2sDBzg": {
     "context": "reference types multiselect label for product entity",
@@ -1442,9 +1471,9 @@
     "context": "button",
     "string": "View all orders"
   },
-  "3/IQO9": {
-    "context": "extension install page, permissions section",
-    "string": "Installing this extension will give it following permissions"
+  "3/WV/P": {
+    "context": "warning body on the install page for an app not hosted by Saleor",
+    "string": "This app is not published by Saleor. It can copy the name and logo of a known vendor, but not its domain. Once installed, it gets an access token for your store and the access listed below."
   },
   "31IkHD": {
     "context": "voucher type pill scope: entire order",
@@ -1738,6 +1767,10 @@
     "context": "warehouse delete dialog when the channel count is unknown",
     "string": "It is removed from every channel it is in."
   },
+  "47logQ": {
+    "context": "button",
+    "string": "Log in"
+  },
   "48dMqY": {
     "context": "Dry run trigger button",
     "string": "Run"
@@ -1783,10 +1816,6 @@
   "4JcNaA": {
     "context": "button",
     "string": "Invite staff member"
-  },
-  "4KRhwm": {
-    "context": "link in infoCardText, to Saleor docs",
-    "string": "Learn more about data privacy."
   },
   "4Kq3O6": {
     "string": "This unit will be used as default shipping weight"
@@ -2408,6 +2437,10 @@
     "context": "Save composition segment for shipping zone channel assignment",
     "string": "channels"
   },
+  "6ZNHWw": {
+    "context": "divider between password sign-in and external SSO methods",
+    "string": "or"
+  },
   "6ZfDCV": {
     "context": "warehouse channels footer when every channel already includes this location",
     "string": "All channels are assigned."
@@ -2494,10 +2527,6 @@
     "context": "success toast after activating a customer",
     "string": "Customer activated"
   },
-  "6jyoEd": {
-    "context": "section header",
-    "string": "About this extension"
-  },
   "6kPUGg": {
     "context": "empty product variant reference list",
     "string": "No product variants"
@@ -2521,6 +2550,10 @@
   },
   "6sr5Sp": {
     "string": "Either term matches"
+  },
+  "6tg2dD": {
+    "context": "password guidance below set new password button",
+    "string": "Use 8 or more characters."
   },
   "6tlOZ8": {
     "context": "dialog header",
@@ -2594,10 +2627,6 @@
   "74Zo/H": {
     "context": "channel slug",
     "string": "Slug"
-  },
-  "750Ymk": {
-    "context": "apps about permissions",
-    "string": "This extension has permissions to:"
   },
   "769/mX": {
     "context": "gift card metadata dialog header",
@@ -2771,10 +2800,6 @@
     "context": "TopNav destination link tooltip to models list",
     "string": "All models"
   },
-  "7eGvyy": {
-    "context": "extension install page, extension permissions (from manifest)",
-    "string": "Permissions"
-  },
   "7ejEbB": {
     "context": "Authorized (amount locked on card, not transfered to store owner) transaction amount, data display header",
     "string": "Authorized"
@@ -2923,6 +2948,9 @@
   "8HRy+U": {
     "string": "Category Description"
   },
+  "8HimVK": {
+    "string": "Confirm password"
+  },
   "8HmEqK": {
     "context": "Transaction refund button - return captured amount to client",
     "string": "Refund"
@@ -2953,6 +2981,10 @@
   "8LWaFr": {
     "context": "dialog content",
     "string": "{counter,plural,one{Are you sure you want to unpublish this model?} other{Are you sure you want to unpublish {displayQuantity} models?}}"
+  },
+  "8LxIiH": {
+    "context": "support prompt below actions when Saleor API is unreachable",
+    "string": "Still stuck? {contactLink}"
   },
   "8MSYNw": {
     "context": "order send refund, manual transaction refund was created",
@@ -3193,6 +3225,14 @@
   "98WMlR": {
     "context": "header",
     "string": "Translation Product Variant \"{productName}\" - {languageCode}"
+  },
+  "98a49a": {
+    "context": "aria label of the section navigation on the manage app details tab",
+    "string": "Installed app sections"
+  },
+  "98hvB9": {
+    "context": "install page connections sub-table header for Dashboard extensions",
+    "string": "Extensions"
   },
   "99q9UB": {
     "context": "create product dialog description",
@@ -3707,10 +3747,6 @@
     "context": "voucher percentage spreadsheet paste hint",
     "string": "You can paste from a spreadsheet. Select a field and paste a column of values to fill percentages down the list."
   },
-  "AubJ/S": {
-    "context": "button",
-    "string": "Sign in"
-  },
   "AulH/n": {
     "string": "{counter,plural,one{Are you sure you want to unassign this product?} other{Are you sure you want to unassign {displayQuantity} products?}}"
   },
@@ -3812,6 +3848,10 @@
   "BCPrmK": {
     "context": "order history message",
     "string": "Shipping details was sent to customer"
+  },
+  "BCQwnf": {
+    "context": "info body on the install page for an official Saleor app",
+    "string": "The manifest and every endpoint are hosted by Saleor."
   },
   "BDbgCL": {
     "string": "Heading 3"
@@ -3990,6 +4030,10 @@
     "context": "bulk publish review warning about variants left without a channel listing",
     "string": "{count, plural, one {# variant has no price here and stays unlisted} other {# variants have no price here and stay unlisted}}. Set a price to publish {count, plural, one {it} other {them}}."
   },
+  "Bhp8dq": {
+    "context": "install page overview field",
+    "string": "Identifier"
+  },
   "BikTYV": {
     "context": "Collection is visible in channel without scheduled date",
     "string": "Visible now"
@@ -4015,6 +4059,10 @@
   },
   "Bq7Gbi": {
     "string": "Media {number}"
+  },
+  "Br2rWy": {
+    "context": "dialog header and own staff profile top nav button",
+    "string": "Change password"
   },
   "BrRGIJ": {
     "context": "Tooltip body for the direct-stock-mode-only badge in the webhook event picker. Quotes the exact label of the toggle on the site-settings page so the admin recognizes it when they click through.",
@@ -4158,10 +4206,6 @@
   "C9pcQx": {
     "context": "dialog content",
     "string": "{counter,plural,one{Are you sure you want to delete this shipping zone?} other{Are you sure you want to delete {displayQuantity} shipping zones?}}"
-  },
-  "CB7xpk": {
-    "context": "subheader on extension install page",
-    "string": "You are about to install {extensionName}"
   },
   "CCjH3M": {
     "string": "Refunds & returns settings"
@@ -4850,9 +4894,6 @@
     "context": "review row status when SEO fields are empty",
     "string": "Optional"
   },
-  "Ev6SEF": {
-    "string": "New Password"
-  },
   "EwoyVr": {
     "context": "bulk remove button label",
     "string": "Delete shipping zones"
@@ -4868,6 +4909,10 @@
   "F/Tado": {
     "context": "voucher setup card title on create",
     "string": "Set up this voucher"
+  },
+  "F/uQnO": {
+    "context": "page title",
+    "string": "Set new password"
   },
   "F08wV2": {
     "context": "issued by app label",
@@ -5225,6 +5270,10 @@
     "context": "dialog header",
     "string": "Select a channel"
   },
+  "G/weiO": {
+    "context": "info title on the install page for an official Saleor app",
+    "string": "Official Saleor app"
+  },
   "G/yZLu": {
     "string": "Remove"
   },
@@ -5311,6 +5360,10 @@
     "context": "order header date, earlier today",
     "string": "Created today at {time}"
   },
+  "GHPwJu": {
+    "context": "app author in the install header",
+    "string": "by {author}"
+  },
   "GHu/0h": {
     "context": "toast description when save fails due to voucher code errors",
     "string": "Fix the codes section and try again."
@@ -5386,6 +5439,10 @@
   "GVM/fi": {
     "context": "order history message",
     "string": "Payment was authorized"
+  },
+  "GWjchd": {
+    "context": "manage app page tab: what is installed",
+    "string": "Details"
   },
   "GXxpRA": {
     "context": "channel detail title secondary meta after status pill",
@@ -5567,6 +5624,10 @@
   "H/r5m6": {
     "string": "Move down"
   },
+  "H11aBC": {
+    "context": "install page connections row: the app URL",
+    "string": "App URL"
+  },
   "H1L1cc": {
     "context": "url",
     "string": "URL"
@@ -5592,6 +5653,10 @@
   "H60H6L": {
     "context": "attribute values list: name column header",
     "string": "Default Store View"
+  },
+  "H6GK2f": {
+    "context": "install page permissions section subtitle",
+    "string": "What the app can read and change"
   },
   "H6SfJd": {
     "context": "draft created from replace event title",
@@ -5711,6 +5776,9 @@
   "HUpSiH": {
     "context": "section title for country preset shortcuts in assign countries dialog",
     "string": "Quick picks"
+  },
+  "HUqG6y": {
+    "string": "In a few minutes you’ll receive a message with instructions on how to reset your password."
   },
   "HVFq//": {
     "context": "button",
@@ -6247,6 +6315,10 @@
   "JN8kTJ": {
     "context": "channel delivery empty state description",
     "string": "Customers won't see any delivery method at checkout, so the order can't be completed."
+  },
+  "JP4Xv6": {
+    "context": "support link label when Saleor API is unreachable",
+    "string": "Contact support"
   },
   "JRfJD9": {
     "string": "The plugin may stop working after this field is cleared. Are you sure you want to proceed?"
@@ -6861,6 +6933,10 @@
     "context": "voucher discount amount section title",
     "string": "Discount amount"
   },
+  "LYu01+": {
+    "context": "aria-label for password visibility toggle button",
+    "string": "Hide password"
+  },
   "LZ+epP": {
     "context": "toast heading when an action was refused by the server before Saleor handled it, such as a proxy or firewall",
     "string": "The server refused the request (error {status})"
@@ -6999,6 +7075,10 @@
   "M8ME4X": {
     "context": "shown under expire orders when auto-confirm is enabled",
     "string": "No effect while {autoConfirm} is on — orders become {unfulfilled} straight away and never reach the {unconfirmed} state this applies to."
+  },
+  "M8Ni/L": {
+    "context": "badge when the store's Saleor version does not match the app's requirement",
+    "string": "Not supported by this Saleor"
   },
   "M8sTdd": {
     "context": "bulk publish review table stock column",
@@ -7245,6 +7325,10 @@
     "context": "create attribute from model type, button",
     "string": "Create attribute"
   },
+  "N0dWxf": {
+    "context": "support prompt below sign-in card",
+    "string": "Need help? {contactLink}"
+  },
   "N1Z/Er": {
     "context": "Title when product is not visible in listings",
     "string": "Hidden from browsing."
@@ -7336,6 +7420,9 @@
     "context": "settings search alias",
     "string": "unpaid orders"
   },
+  "NIynnB": {
+    "string": "Current password"
+  },
   "NJ9ngY": {
     "string": "Visible Action"
   },
@@ -7346,6 +7433,10 @@
   "NLybdq": {
     "context": "voucher channel",
     "string": "Channel"
+  },
+  "NMw7ip": {
+    "context": "aria-label for new password visibility toggle button",
+    "string": "Hide password"
   },
   "NNT3Lp": {
     "context": "collections section name",
@@ -7382,9 +7473,6 @@
     "context": "bulk publish review spreadsheet paste hint",
     "string": "{hasStock, select, true {You can paste from a spreadsheet. Select a field and paste tab-separated rows to fill price, cost price, and stock down the list.} other {You can paste from a spreadsheet. Select a field and paste tab-separated rows to fill price and cost price down the list.}}"
   },
-  "NUBTlN": {
-    "string": "Extension doesn't provide a privacy policy."
-  },
   "NUevU9": {
     "context": "attribute values list: slug column header",
     "string": "Swatch"
@@ -7408,6 +7496,10 @@
   "NWxomz": {
     "string": "Fulfillment status"
   },
+  "NX6phB": {
+    "context": "install page link to the app data privacy page",
+    "string": "Privacy policy"
+  },
   "NYwJyM": {
     "context": "inline add attribute value placeholder",
     "string": "Type a value and press Enter"
@@ -7427,6 +7519,10 @@
   "NaEM7l": {
     "context": "section header",
     "string": "Customer attributes"
+  },
+  "NcsgOQ": {
+    "context": "install page overview field",
+    "string": "Required Saleor version"
   },
   "NelCIl": {
     "context": "content section name",
@@ -7488,10 +7584,6 @@
     "context": "Placeholder for channel search input",
     "string": "Search channels..."
   },
-  "Nsk5WL": {
-    "context": "link",
-    "string": "Get support"
-  },
   "NtFVFS": {
     "context": "weight",
     "string": "{value} {unit}"
@@ -7526,6 +7618,10 @@
   "Nyxzpe": {
     "context": "onboarding step description",
     "string": "Saleor includes a GraphQL Playground, an interactive GraphQL editor, allowing access to your Saleor instance's API through the web browser. The Playground lets you quickly familiarize yourself with the API, perform example operations, and send your first queries and mutations."
+  },
+  "NzE+Rw": {
+    "context": "icon button on a connection row that copies its URL",
+    "string": "Copy URL"
   },
   "NzifUg": {
     "context": "window title",
@@ -7580,10 +7676,6 @@
   "O9QPe1": {
     "context": "dialog content",
     "string": "{counter,plural,one{Are you sure you want to delete this voucher?} other{Are you sure you want to delete {displayQuantity} vouchers?}}"
-  },
-  "O9SefD": {
-    "context": "card text, app install page",
-    "string": "Uninstalling the extension will remove all metadata stored by {extensionName}. {learnMoreLink}"
   },
   "OA+fw+": {
     "context": "conjunction, choice between going to dashboard or refreshing page",
@@ -7742,6 +7834,10 @@
     "context": "setup task description",
     "string": "Create a shipping zone for your default country with a flat rate, or assign an existing zone."
   },
+  "OoGGN6": {
+    "context": "status eyebrow when the dashboard can't reach the Saleor API at startup",
+    "string": "Connection"
+  },
   "OpgSjI": {
     "context": "dialog header",
     "string": "Assign Model"
@@ -7793,6 +7889,10 @@
   "Ov45QH": {
     "context": "promotion metadata dialog header",
     "string": "Promotion Metadata"
+  },
+  "OvAlM0": {
+    "context": "aria-label for password visibility toggle button",
+    "string": "Show password"
   },
   "Owgj18": {
     "context": "section description",
@@ -8030,6 +8130,10 @@
   },
   "PlAdWI": {
     "string": "You are going to"
+  },
+  "PlEXhw": {
+    "context": "dialog body for sending a password reset link to another staff member",
+    "string": "We’ll email {email} a link to set a new password. Their current password keeps working until they set a new one."
   },
   "PmLFgv": {
     "context": "Button to remove all staged generator creates",
@@ -8503,6 +8607,10 @@
     "context": "warehouse channels assign dialog when nothing is left",
     "string": "This warehouse is already in every channel."
   },
+  "RU32rO": {
+    "context": "dialog header and confirm button for sending a password reset to another staff member",
+    "string": "Send password reset link"
+  },
   "RUS52q": {
     "context": "order history message",
     "string": "Restocked {quantity, plural, one {# item} other {# items}}"
@@ -8601,6 +8709,10 @@
   },
   "Rp/Okl": {
     "string": "Shipping Weight Unit"
+  },
+  "RqPJRg": {
+    "context": "manage app overview field: installed app version",
+    "string": "Version"
   },
   "RqeG2I": {
     "context": "customer type attributes card intro",
@@ -8741,6 +8853,10 @@
   "SFAoiO": {
     "context": "voucher schedule header status when currently redeemable",
     "string": "Active"
+  },
+  "SFjTGt": {
+    "context": "eyebrow on password reset confirmation page",
+    "string": "All set"
   },
   "SGdcJD": {
     "string": "Enter code"
@@ -8911,6 +9027,10 @@
   "Snodo/": {
     "context": "attribute type",
     "string": "Customer Attribute"
+  },
+  "SpCeoK": {
+    "context": "legal footer link to Saleor Terms of Use",
+    "string": "Terms of Use"
   },
   "SpngiS": {
     "context": "sale status",
@@ -9452,6 +9572,10 @@
     "context": "bulk publish stock disabled without any warehouses",
     "string": "Create at least one warehouse in your shop to set stock levels."
   },
+  "Ugxzyw": {
+    "context": "install page section title",
+    "string": "Permissions"
+  },
   "Uh3NX/": {
     "context": "remove failed installation dialog content",
     "string": "Are you sure you want to delete {name} failed installation?"
@@ -9732,6 +9856,10 @@
   "VYK2nN": {
     "string": "Product details"
   },
+  "VYdDDs": {
+    "context": "login page subtitle",
+    "string": "Log in to your Saleor Dashboard."
+  },
   "VYhySD": {
     "context": "setup task description when shipping voucher has no countries",
     "string": "No countries selected means free shipping worldwide. Limit the list if this offer should only apply in some markets."
@@ -9761,6 +9889,14 @@
   },
   "Vf57Ie": {
     "string": "Partially fulfilled"
+  },
+  "VfzAVN": {
+    "context": "login page heading",
+    "string": "Welcome back"
+  },
+  "Vh8XXX": {
+    "context": "aria label of the manage app page tabs",
+    "string": "Manage app sections"
   },
   "VhAHLQ": {
     "context": "assign picker, client-side filter emptied the loaded pages",
@@ -9895,6 +10031,10 @@
     "context": "product variants grid search placeholder",
     "string": "Search variants by name or SKU"
   },
+  "W5ROsw": {
+    "context": "install page overview field",
+    "string": "Manifest URL"
+  },
   "W5hb5H": {
     "context": "warehouse input",
     "string": "Warehouse"
@@ -9965,6 +10105,10 @@
   "WMNtD2": {
     "string": "The extension will have access to new permissions. From now on it will be able to use them to perform operations these permissions allow. You should ensure you trust the extension before you approve."
   },
+  "WNW5VT": {
+    "context": "link back to login screen",
+    "string": "Back to login"
+  },
   "WNwbEi": {
     "context": "bulk publish confirm stock single warehouse detail",
     "string": "Applies to {productCount, plural, one {# product} other {# products}} in {warehouseName}"
@@ -10030,10 +10174,6 @@
     "context": "settings search alias",
     "string": "returns"
   },
-  "WhKGPA": {
-    "context": "page title",
-    "string": "Set up new password"
-  },
   "WhvuCb": {
     "context": "plugins section name",
     "string": "Plugins"
@@ -10045,9 +10185,6 @@
   "WigK1f": {
     "context": "helper text",
     "string": "All items refunded"
-  },
-  "Wj5TbN": {
-    "string": "Issues"
   },
   "WjqtMG": {
     "string": "Variant: {name}"
@@ -10070,6 +10207,10 @@
   "WpKh6Y": {
     "string": "Disabling"
   },
+  "WpgVrV": {
+    "context": "settings search alias",
+    "string": "snapshot backup restore sample data populate clear orders clear database reset wipe"
+  },
   "Wr5UOV": {
     "context": "error message",
     "string": "Login went wrong. Please try again."
@@ -10081,6 +10222,10 @@
   "WrlaSD": {
     "context": "catalog setup status when shop has no warehouses",
     "string": "No warehouse"
+  },
+  "Wt1+QW": {
+    "context": "error title when the fetched app manifest fails validation",
+    "string": "The manifest has {count, plural, one {# issue} other {# issues}}. The app can't be installed."
   },
   "WuuXbr": {
     "context": "callout title when Saleor can’t open an SMTP session",
@@ -10349,6 +10494,10 @@
     "context": "bulk publish exit wizard confirmation",
     "string": "Your product selection and pricing changes will be lost."
   },
+  "XZggY6": {
+    "context": "badge on an app that is not hosted on the Saleor app domain",
+    "string": "External app"
+  },
   "XZpRr8": {
     "context": "btn label",
     "string": "Go to all products"
@@ -10392,6 +10541,10 @@
     "context": "channel form payments and checkout section title",
     "string": "Payments & checkout"
   },
+  "XinnPy": {
+    "context": "configuration menu item description for Saleor Cloud snapshots and data",
+    "string": "Back up, restore, or reset this environment's data"
+  },
   "XitW/z": {
     "string": "Translation Category \"{categoryName}\" - {languageCode}"
   },
@@ -10419,6 +10572,10 @@
     "context": "shipping zone warehouses in the older stock mode",
     "string": "Stock in these warehouses can be bought by customers in this zone's countries."
   },
+  "XokhT2": {
+    "context": "change password dialog, confirm field error",
+    "string": "Passwords don’t match"
+  },
   "XqwYc0": {
     "string": "Could not assign warehouse to this channel"
   },
@@ -10436,6 +10593,10 @@
   "XtULua": {
     "context": "button to set cut-off date to current date and time",
     "string": "Set to current date and time"
+  },
+  "XtavJs": {
+    "context": "install page connections row: the manifest URL",
+    "string": "Manifest"
   },
   "XtlUj6": {
     "string": "Add your first rule to set up a promotion"
@@ -11088,10 +11249,6 @@
     "context": "order header date, earlier today",
     "string": "Placed today at {time}"
   },
-  "a55zOn": {
-    "context": "section header",
-    "string": "Data privacy"
-  },
   "a5eZlA": {
     "context": "short product count column header in category sidebar",
     "string": "Prods"
@@ -11289,6 +11446,10 @@
   },
   "aheQdn": {
     "string": "Last Name"
+  },
+  "aihRBP": {
+    "context": "app version in the install header",
+    "string": "v{version}"
   },
   "ak62Oe": {
     "context": "plugin details page header",
@@ -11721,6 +11882,10 @@
   "c5B5Cg": {
     "context": "password login mode option description",
     "string": "No user can log in with a password"
+  },
+  "c5LrvQ": {
+    "context": "install page connections section subtitle",
+    "string": "Where the app receives your store's data"
   },
   "c5fFin": {
     "context": "ExitFormPrompt title",
@@ -12273,6 +12438,9 @@
     "context": "inline error when sender email format is invalid",
     "string": "Enter a valid email address"
   },
+  "dwE5UC": {
+    "string": "Choose a password you don’t use anywhere else."
+  },
   "dxCVWI": {
     "context": "error message",
     "string": "Cannot request an invoice for draft order"
@@ -12377,6 +12545,10 @@
   "eLJQSh": {
     "context": "column title gift card",
     "string": "Gift Card"
+  },
+  "eLl71O": {
+    "context": "aria-label for new password visibility toggle button",
+    "string": "Show password"
   },
   "eOrLzG": {
     "context": "button",
@@ -12575,6 +12747,10 @@
     "context": "attributes, section header",
     "string": "Variant Attributes"
   },
+  "f3NBH+": {
+    "context": "secondary prompt below reset password submit button",
+    "string": "Remembered it? {loginLink}"
+  },
   "f4mftg": {
     "context": "bullet: can re-enable later",
     "string": "You can turn this back on later."
@@ -12648,6 +12824,9 @@
   "fS2rip": {
     "context": "tooltip for taxes amount",
     "string": "Tax amount"
+  },
+  "fTHhSB": {
+    "string": "New password"
   },
   "fU+a9k": {
     "context": "date attribute type",
@@ -12867,6 +13046,10 @@
   "g9PCqW": {
     "string": "Warehouse created and assigned"
   },
+  "gBOIO2": {
+    "context": "warning title on the install page for an app not hosted by Saleor",
+    "string": "External apps can be dangerous"
+  },
   "gCZYcl": {
     "context": "tooltip shown when shipping method is selected but no other options exist",
     "string": "No alternative shipping methods available"
@@ -13068,6 +13251,10 @@
   "gu2cez": {
     "context": "warehouse shipping zones empty state",
     "string": "Add a shipping zone that shares this warehouse's channel."
+  },
+  "gwKrrn": {
+    "context": "badge on an app whose every endpoint is on the Saleor app domain",
+    "string": "Official Saleor app"
   },
   "gxBIiJ": {
     "context": "attributes card header, total values assigned across reference attributes",
@@ -13331,6 +13518,10 @@
     "context": "customer type unique slug error",
     "string": "A customer type with this slug already exists. Please provide another."
   },
+  "hqzFSf": {
+    "context": "install page permissions section, empty state",
+    "string": "This app doesn't request any permissions."
+  },
   "hrhqju": {
     "string": "You are currently logged in using an external identity provider. Logging in through email and password may result in loss of permissions and may render you incapable of managing the store. If you experience trouble authenticating, go back and contact your organization's administrator for assistance."
   },
@@ -13503,6 +13694,10 @@
   "iM5nh1": {
     "context": "warning when assigning staff order alert recipients partially fails",
     "string": "Some staff couldn’t be added. Try again."
+  },
+  "iMRgMk": {
+    "context": "icon button on a connection row that opens its URL in a new tab",
+    "string": "Open in new tab"
   },
   "iMZEfi": {
     "context": "model detail page menu, opens model type configuration",
@@ -13940,6 +14135,10 @@
   "jfcESt": {
     "string": "Shipping Country"
   },
+  "jg0Nck": {
+    "context": "toast title when changing own password fails",
+    "string": "Couldn’t change password"
+  },
   "jg1Kcw": {
     "context": "aria label for unpinning a tab",
     "string": "Unpin tab"
@@ -13968,6 +14167,10 @@
     "context": "informations about product prices etc, header",
     "string": "Financial Information"
   },
+  "jlO8Vq": {
+    "context": "manage app page tab: delivery attempts of the app's webhooks",
+    "string": "Webhook deliveries"
+  },
   "jm/spn": {
     "string": "Reset"
   },
@@ -13977,9 +14180,6 @@
   },
   "jmZSK1": {
     "string": "Product is not available in selected channels"
-  },
-  "joN8sy": {
-    "string": "Extension doesn't have any permissions granted."
   },
   "jofw4F": {
     "context": "warehouse channel remove confirmation, names the zones that would unlink",
@@ -14028,10 +14228,6 @@
   "jwDaI+": {
     "context": "settings search alias",
     "string": "charge"
-  },
-  "jwTwhf": {
-    "context": "app privacy policy link",
-    "string": "View this extension's privacy policy."
   },
   "jwwgtR": {
     "context": "setup review row title",
@@ -14282,9 +14478,6 @@
   "kbdk/c": {
     "context": "bulk publish wizard review step",
     "string": "Review products"
-  },
-  "kbezTI": {
-    "string": "Extension doesn't provide a description."
   },
   "kc4c4d": {
     "context": "product label",
@@ -14622,6 +14815,10 @@
     "context": "variant stocks section subtitle",
     "string": "Assigning the stocks will be possible after the product is saved."
   },
+  "li/xmq": {
+    "context": "install page connections row hint for the auth token target",
+    "string": "Receives your store's access token"
+  },
   "li1BBk": {
     "context": "export items as csv file",
     "string": "Plain CSV file"
@@ -14726,9 +14923,6 @@
   "lzdvwp": {
     "context": "field is optional",
     "string": "Optional"
-  },
-  "m0Dz+2": {
-    "string": "Please set up a new password for your account. Repeat your new password to make sure you will be able to remember it."
   },
   "m14laH": {
     "context": "collection channel status when publication is scheduled",
@@ -14853,6 +15047,10 @@
     "context": "Webhook details asynchronous events",
     "string": "Asynchronous"
   },
+  "mSR4bJ": {
+    "context": "button on a webhook row that copies its subscription query",
+    "string": "Copy subscription"
+  },
   "mSS92b": {
     "string": "Untitled rule"
   },
@@ -14867,6 +15065,10 @@
   "mTEqYL": {
     "context": "NoChannels content",
     "string": "No channels to assign. Please first assign them for the product."
+  },
+  "mVcNuH": {
+    "context": "badge on a domain that differs from the manifest's domain",
+    "string": "Different domain"
   },
   "mVcZkr": {
     "context": "seo slug field hint",
@@ -16551,6 +16753,10 @@
     "context": "Description when product is not visible in listings",
     "string": "Customers can still access it via direct link."
   },
+  "roSQMa": {
+    "context": "install page overview field",
+    "string": "Links"
+  },
   "rpVzFU": {
     "string": "Could not assign shipping zone to this channel"
   },
@@ -16564,6 +16770,10 @@
   "rqtV5d": {
     "context": "order status",
     "string": "Ready to capture"
+  },
+  "rrQA6H": {
+    "context": "legal footer link to Saleor Privacy Policy",
+    "string": "Privacy Policy"
   },
   "rrU/T2": {
     "context": "create shipping for channel dialog description",
@@ -16810,6 +17020,10 @@
   "sfErC+": {
     "string": "Voucher Name"
   },
+  "sfF32h": {
+    "context": "support link label below sign-in card",
+    "string": "Contact support"
+  },
   "sglKoA": {
     "context": "create attribute dialog step two intro for model types",
     "string": "Add the choices merchants can pick from and set how this attribute behaves on models."
@@ -16857,6 +17071,10 @@
   },
   "sq1btl": {
     "string": "Caption"
+  },
+  "sqP2Sp": {
+    "context": "aria-label for back button to sign in screen",
+    "string": "Back to sign in"
   },
   "sqz22u": {
     "context": "footer when redeem blockers are done",
@@ -16946,6 +17164,10 @@
     "context": "Shown while verification is in progress",
     "string": "Verifying..."
   },
+  "t5Og1p": {
+    "context": "heading on password reset confirmation page",
+    "string": "Check your email"
+  },
   "t5s7MG": {
     "context": "button to export staff email subjects and templates",
     "string": "Download subjects & templates (JSON)"
@@ -16970,6 +17192,9 @@
     "context": "placeholder for model type tab grouping separator input",
     "string": "Comma-separated list of separators"
   },
+  "tEOE/N": {
+    "string": "Don’t remember your current password?"
+  },
   "tEjGRk": {
     "context": "staff delivery mode: platform/env defaults",
     "string": "Default"
@@ -16981,6 +17206,10 @@
   "tFy7p7": {
     "context": "account settings empty state title",
     "string": "No pinned model types"
+  },
+  "tH1Z76": {
+    "context": "install page section title",
+    "string": "Overview"
   },
   "tI7/Ib": {
     "string": "Extension requested permissions that are not available in Saleor."
@@ -17181,6 +17410,9 @@
     "context": "customer type name column",
     "string": "Customer type name"
   },
+  "u/3eW3": {
+    "string": "Send a reset link"
+  },
   "u/vOPu": {
     "string": "Paid"
   },
@@ -17283,10 +17515,6 @@
   "uGqPKY": {
     "string": "Select a Model Type. All Models extending the type will be available as refund reasons when issuing a refund."
   },
-  "uIYU0D": {
-    "context": "section header",
-    "string": "Extension permissions"
-  },
   "uIgWIr": {
     "string": "Choose language"
   },
@@ -17331,6 +17559,10 @@
   "uRTj1Q": {
     "context": "error message",
     "string": "Invoice not found"
+  },
+  "uRdxRu": {
+    "context": "install page section title",
+    "string": "Webhooks"
   },
   "uRfta0": {
     "context": "Enable email confirmation",
@@ -17673,10 +17905,6 @@
     "context": "card update success alert title",
     "string": "Card balance updated"
   },
-  "vGfmv8": {
-    "context": "card title, app install page, about privacy",
-    "string": "Info"
-  },
   "vHn/ii": {
     "context": "promotion save composition segment for active dates",
     "string": "schedule"
@@ -17699,6 +17927,10 @@
   },
   "vMo6/3": {
     "string": "Tracking: {trackingNumber}"
+  },
+  "vMyXdU": {
+    "context": "toast body after sending a password reset link to another staff member",
+    "string": "They’ll get an email with a link to set a new password. Their current password works until they do."
   },
   "vN3qdA": {
     "context": "button",
@@ -17807,9 +18039,6 @@
     "context": "address type",
     "string": "Use one of customer addresses"
   },
-  "vfG+nh": {
-    "string": "Confirm Password"
-  },
   "vg2Rv4": {
     "context": "shipping method channel status description when configured",
     "string": "Price is set for this channel"
@@ -17907,10 +18136,6 @@
   },
   "vz3yxp": {
     "string": "Channels permissions"
-  },
-  "vzgZ3U": {
-    "context": "card header",
-    "string": "Sign In"
   },
   "w+3Q3e": {
     "context": "input label",
@@ -18198,6 +18423,10 @@
   },
   "wpONQ2": {
     "string": "Enter any extra information regarding this customer."
+  },
+  "wpiMMk": {
+    "context": "install page link to the app support page",
+    "string": "Support"
   },
   "wqT5JO": {
     "string": "Attach Token"
@@ -18751,12 +18980,12 @@
     "context": "channel inventory create dropdown item",
     "string": "Create warehouse"
   },
+  "ywK9kD": {
+    "string": "Current password is incorrect"
+  },
   "ywLJ93": {
     "context": "attribute translation section subtitle",
     "string": "The attribute label shown in your storefront"
-  },
-  "yyJcyW": {
-    "string": "App manifest contains issues. You can still install it, but it may not work properly. See technical details below:"
   },
   "z/2AZY": {
     "string": "Discount type"
@@ -18898,6 +19127,10 @@
   "zKgsu9": {
     "string": "Rule updated"
   },
+  "zL7WfX": {
+    "context": "aria label of the section navigation on the install page",
+    "string": "App manifest sections"
+  },
   "zLtb4N": {
     "context": "gift card removed success alert message",
     "string": "{selectedItemsCount,plural,one{Successfully deleted gift card} other{Successfully deleted gift cards}}"
@@ -18975,6 +19208,10 @@
   "zZaxb8": {
     "context": "Expanded help for channel setup",
     "string": "Vouchers only apply in assigned channels. Assign every market where shoppers should be able to use this code."
+  },
+  "zZuZ+4": {
+    "context": "install page link to the app homepage",
+    "string": "Homepage"
   },
   "zZx1pG": {
     "context": "create model type dialog title",

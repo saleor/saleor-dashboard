@@ -19,13 +19,14 @@ import { extractMutationErrors, getStringOrPlaceholder } from "@dashboard/misc";
 import usePermissionGroupSearch from "@dashboard/searches/usePermissionGroupSearch";
 import { isStaffInvitePending } from "@dashboard/staff/staffMemberStatus";
 import { mapEdgesToItems } from "@dashboard/utils/maps";
-import { FormattedMessage, useIntl } from "react-intl";
+import { defineMessages, FormattedMessage, useIntl } from "react-intl";
 
 import {
   type StaffDetailsFormData,
   StaffDetailsPage,
 } from "../components/StaffDetailsPage/StaffDetailsPage";
 import { StaffMetadataDialog } from "../components/StaffMetadataDialog/StaffMetadataDialog";
+import { StaffPasswordChangeDialog } from "../components/StaffPasswordChangeDialog/StaffPasswordChangeDialog";
 import { StaffPasswordResetDialog } from "../components/StaffPasswordResetDialog/StaffPasswordResetDialog";
 import { useProfileOperations } from "../hooks/useProfileOperations";
 import { useStaffUserOperations } from "../hooks/useStaffUserOperations";
@@ -35,6 +36,44 @@ import {
   type StaffMemberDetailsUrlQueryParams,
 } from "../urls";
 import { groupsDiff, isMemberActive } from "../utils";
+
+const messages = defineMessages({
+  resendInviteFailed: {
+    id: "WQ7yWS",
+    defaultMessage: "Couldn’t resend invitation",
+    description: "toast title when resend invite fails",
+  },
+  resendInviteSuccess: {
+    id: "RjDmqa",
+    defaultMessage: "Invitation resent",
+    description: "toast title after resending staff invite",
+  },
+  resendInviteSuccessDescription: {
+    id: "cMyuOj",
+    defaultMessage: "They’ll get a password reset email with a link to set their password.",
+    description: "toast body after resending staff invite",
+  },
+  passwordResetFailed: {
+    id: "ZLcjD2",
+    defaultMessage: "Password reset failed",
+  },
+  passwordResetSuccess: {
+    id: "E+nSVG",
+    defaultMessage: "Reset link sent",
+  },
+  passwordResetSuccessDescription: {
+    id: "vMyXdU",
+    defaultMessage:
+      "They’ll get an email with a link to set a new password. Their current password works until they do.",
+    description: "toast body after sending a password reset link to another staff member",
+  },
+  sendPasswordResetTitle: {
+    id: "RU32rO",
+    defaultMessage: "Send password reset link",
+    description:
+      "dialog header and confirm button for sending a password reset to another staff member",
+  },
+});
 
 interface StaffDetailsViewProps {
   id: string;
@@ -126,7 +165,7 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
     deleteAvatarResult,
     deleteUserAvatar,
     updateUserAvatar,
-  } = useProfileOperations({ closeModal, id, refetch });
+  } = useProfileOperations({ id, refetch });
   const staffMember = isUserSameAsViewer ? (data?.user ?? user.user) : data?.user;
   const canViewCustomerProfile = (data?.user?.orders?.edges.length ?? 0) > 0;
   const canEditMetadata = !!data?.user;
@@ -140,49 +179,46 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
     variables: DEFAULT_INITIAL_SEARCH_DATA,
     skip: !hasManageStaffPermission,
   });
-  // Saleor has no staffResendInvite; requestPasswordReset reuses the set-password token flow.
-  const [resendStaffInvite, resendStaffInviteOpts] = useRequestPasswordResetMutation({
-    onCompleted: result => {
-      if (result?.requestPasswordReset?.errors?.length) {
+  // Saleor has no staffResendInvite or admin password reset; requestPasswordReset
+  // emails a set-password link for both. The current password stays valid until it is replaced.
+  const [requestStaffPasswordReset, requestStaffPasswordResetOpts] =
+    useRequestPasswordResetMutation({
+      onCompleted: result => {
+        if (result?.requestPasswordReset?.errors?.length) {
+          notify({
+            status: "error",
+            text: result.requestPasswordReset.errors.map(error => error.message).join(", "),
+            title: intl.formatMessage(
+              invitePending ? messages.resendInviteFailed : messages.passwordResetFailed,
+            ),
+          });
+
+          return;
+        }
+
+        notify({
+          status: "success",
+          title: intl.formatMessage(
+            invitePending ? messages.resendInviteSuccess : messages.passwordResetSuccess,
+          ),
+          text: intl.formatMessage(
+            invitePending
+              ? messages.resendInviteSuccessDescription
+              : messages.passwordResetSuccessDescription,
+          ),
+        });
+        closeModal();
+      },
+      onError: () => {
         notify({
           status: "error",
-          text: result.requestPasswordReset.errors.map(error => error.message).join(", "),
-          title: intl.formatMessage({
-            id: "WQ7yWS",
-            defaultMessage: "Couldn’t resend invitation",
-            description: "toast title when resend invite fails",
-          }),
+          text: intl.formatMessage(
+            invitePending ? messages.resendInviteFailed : messages.passwordResetFailed,
+          ),
         });
-
-        return;
-      }
-
-      notify({
-        status: "success",
-        title: intl.formatMessage({
-          id: "RjDmqa",
-          defaultMessage: "Invitation resent",
-          description: "toast title after resending staff invite",
-        }),
-        text: intl.formatMessage({
-          id: "cMyuOj",
-          defaultMessage: "They’ll get a password reset email with a link to set their password.",
-          description: "toast body after resending staff invite",
-        }),
-      });
-      closeModal();
-    },
-    onError: () => {
-      notify({
-        status: "error",
-        text: intl.formatMessage({
-          id: "WQ7yWS",
-          defaultMessage: "Couldn’t resend invitation",
-          description: "toast title when resend invite fails",
-        }),
-      });
-    },
-  });
+      },
+    });
+  const canSendPasswordReset = hasManageStaffPermission && !isUserSameAsViewer && isActive;
 
   if (staffMember === null) {
     return <NotFoundPage backHref={staffListUrl()} />;
@@ -250,14 +286,14 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
         },
       }),
     );
-  const handleResendInvite = () => {
+  const handleSendPasswordReset = () => {
     const email = staffMember?.email;
 
     if (!email) {
       return;
     }
 
-    return resendStaffInvite({
+    return requestStaffPasswordReset({
       variables: {
         email,
         redirectUrl: getNewPasswordResetRedirectUrl(),
@@ -288,12 +324,15 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
         disabled={loading}
         disabledStatus={updateStaffStatusOpts.loading}
         initialSearch=""
-        onResetPassword={() => openModal("reset-password")}
+        onChangePassword={() => openModal("change-password")}
         onDelete={() => openModal("remove")}
         onToggleStaffStatus={() => openModal(isActive ? "deactivate" : "activate")}
         onResendInvite={
-          invitePending && isActive && !isUserSameAsViewer
-            ? () => openModal("resend-invite")
+          canSendPasswordReset && invitePending ? () => openModal("resend-invite") : undefined
+        }
+        onSendPasswordReset={
+          canSendPasswordReset && !invitePending
+            ? () => openModal("send-password-reset")
             : undefined
         }
         onShowMetadata={canEditMetadata ? () => openModal("view-metadata") : undefined}
@@ -400,19 +439,36 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
           defaultMessage: "Resend invitation",
           description: "dialog header for resending staff invite",
         })}
-        confirmButtonState={resendStaffInviteOpts.status}
+        confirmButtonState={requestStaffPasswordResetOpts.status}
         confirmButtonLabel={intl.formatMessage({
           id: "n9bERs",
           defaultMessage: "Resend invitation",
           description: "staff details top nav CTA for pending invite",
         })}
         onClose={closeModal}
-        onConfirm={handleResendInvite}
+        onConfirm={handleSendPasswordReset}
       >
         <FormattedMessage
           id="v+tpSR"
           defaultMessage="We’ll email {email} a link to set their password. It arrives as a password reset message, but works the same as the original invite."
           description="dialog body explaining password-reset email for resend invite"
+          values={{
+            email: <strong>{getStringOrPlaceholder(staffMember?.email)}</strong>,
+          }}
+        />
+      </ActionDialog>
+      <ActionDialog
+        open={params.action === "send-password-reset"}
+        title={intl.formatMessage(messages.sendPasswordResetTitle)}
+        confirmButtonState={requestStaffPasswordResetOpts.status}
+        confirmButtonLabel={intl.formatMessage(messages.sendPasswordResetTitle)}
+        onClose={closeModal}
+        onConfirm={handleSendPasswordReset}
+      >
+        <FormattedMessage
+          id="PlEXhw"
+          defaultMessage="We’ll email {email} a link to set a new password. Their current password keeps working until they set a new one."
+          description="dialog body for sending a password reset link to another staff member"
           values={{
             email: <strong>{getStringOrPlaceholder(staffMember?.email)}</strong>,
           }}
@@ -438,6 +494,11 @@ export const StaffDetailsView: React.FC<StaffDetailsViewProps> = ({ id, params }
           }}
         />
       </ActionDialog>
+      <StaffPasswordChangeDialog
+        open={isUserSameAsViewer && params.action === "change-password"}
+        onClose={closeModal}
+        onForgotPassword={() => openModal("reset-password")}
+      />
       <StaffPasswordResetDialog
         open={isUserSameAsViewer && params.action === "reset-password"}
         onClose={closeModal}

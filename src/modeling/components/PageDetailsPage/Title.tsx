@@ -1,5 +1,4 @@
 import { ClickableModelType } from "@dashboard/components/ModelType/ModelType";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Skeleton } from "@saleor/macaw-ui-next";
 
 interface PageDetailsHeaderPage {
@@ -15,34 +14,15 @@ interface PageDetailsTitleProps {
   loading?: boolean;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(2),
-    },
-    name: {
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-  }),
-  { name: "PageDetailsTitle" },
-);
-
 export const PageDetailsTitle = ({ page, loading }: PageDetailsTitleProps) => {
-  const classes = useStyles();
-
   const isHeaderLoading = loading && !page;
 
   if (isHeaderLoading) {
     return (
-      <div className={classes.container}>
+      <Box display="flex" alignItems="center" gap={3}>
         <Skeleton __width="12em" data-test-id="page-details-title-skeleton" />
         <Skeleton __width="6rem" data-test-id="page-details-model-type-skeleton" />
-      </div>
+      </Box>
     );
   }
 
@@ -51,8 +31,14 @@ export const PageDetailsTitle = ({ page, loading }: PageDetailsTitleProps) => {
   }
 
   return (
-    <div className={classes.container}>
-      <Box className={classes.name} title={page.title}>
+    <Box display="flex" alignItems="center" gap={3}>
+      <Box
+        minWidth={0}
+        overflow="hidden"
+        textOverflow="ellipsis"
+        whiteSpace="nowrap"
+        title={page.title}
+      >
         {page.title}
       </Box>
       {page.pageType?.name && (
@@ -64,6 +50,6 @@ export const PageDetailsTitle = ({ page, loading }: PageDetailsTitleProps) => {
           size={3}
         />
       )}
-    </div>
+    </Box>
   );
 };

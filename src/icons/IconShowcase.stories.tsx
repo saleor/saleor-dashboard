@@ -2,16 +2,13 @@ import { Box, Text } from "@saleor/macaw-ui-next";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ReactNode } from "react";
 
-import ArrowSort from "./ArrowSort";
-import Attributes from "./Attributes";
-import Channels from "./Channels";
+import { AttributesIcon } from "./Attributes";
 import { ConfigurationIcon } from "./Configuration";
 import { CustomersIcon } from "./Customers";
 import { DisabledIcon } from "./Disabled";
 import { DiscountsIcon } from "./Discounts";
-import Drag from "./Drag";
 import { ErrorCircle } from "./ErrorCircle";
-import ErrorExclamationCircle from "./ErrorExclamationCircle";
+import { ErrorExclamationCircleIcon } from "./ErrorExclamationCircle";
 import { ExclamationIcon } from "./ExclamationIcon";
 import { ExclamationIconFilled } from "./ExclamationIconFilled";
 import { GiftIcon } from "./GiftIcon";
@@ -20,21 +17,15 @@ import { HomeIcon } from "./Home";
 import { MarketplaceIcon } from "./Marketplace";
 import { ModelingIcon } from "./Modeling";
 import { OrdersIcon } from "./Orders";
-import PermissionGroups from "./PermissionGroups";
 import { PluginIcon } from "./PluginIcon";
 import { ProductsIcon } from "./Products";
 import { ConfigurationProductTypesIcon } from "./ProductTypes";
 import { RefundedIcon } from "./RefundedIcon";
 import { RetryIcon } from "./RetryIcon";
 import { ReturnedIcon } from "./ReturnedIcon";
-import ShippingMethods from "./ShippingMethods";
-import SiteSettings from "./SiteSettings";
-import StaffMembers from "./StaffMembers";
 import { StrikethroughIcon } from "./StrikethroughIcon";
-import Taxes from "./Taxes";
 import { TerminalIcon } from "./TerminalIcon";
 import { TranslationsIcon } from "./Translations";
-import Warehouses from "./Warehouses";
 import { WebhookIcon } from "./WebhookIcon";
 
 interface IconEntry {
@@ -57,25 +48,20 @@ const icons: IconEntry[] = [
   { name: "TranslationsIcon", group: "navigation", render: () => <TranslationsIcon /> },
   { name: "ModelingIcon", group: "navigation", render: () => <ModelingIcon /> },
   { name: "ConfigurationIcon", group: "navigation", render: () => <ConfigurationIcon /> },
-  { name: "Attributes", group: "configuration", render: () => <Attributes /> },
-  { name: "Channels", group: "configuration", render: () => <Channels /> },
-  { name: "PermissionGroups", group: "configuration", render: () => <PermissionGroups /> },
+  { name: "AttributesIcon", group: "configuration", render: () => <AttributesIcon /> },
   { name: "ProductTypes", group: "configuration", render: () => <ConfigurationProductTypesIcon /> },
-  { name: "ShippingMethods", group: "configuration", render: () => <ShippingMethods /> },
-  { name: "SiteSettings", group: "configuration", render: () => <SiteSettings /> },
-  { name: "StaffMembers", group: "configuration", render: () => <StaffMembers /> },
-  { name: "Taxes", group: "configuration", render: () => <Taxes /> },
-  { name: "Warehouses", group: "configuration", render: () => <Warehouses /> },
   { name: "DisabledIcon", group: "status", render: () => <DisabledIcon /> },
   { name: "ErrorCircle", group: "status", render: () => <ErrorCircle /> },
-  { name: "ErrorExclamationCircle", group: "status", render: () => <ErrorExclamationCircle /> },
+  {
+    name: "ErrorExclamationCircleIcon",
+    group: "status",
+    render: () => <ErrorExclamationCircleIcon />,
+  },
   { name: "ExclamationIcon", group: "status", render: () => <ExclamationIcon /> },
   { name: "ExclamationIconFilled", group: "status", render: () => <ExclamationIconFilled /> },
   { name: "RetryIcon", group: "status", render: () => <RetryIcon /> },
   { name: "RefundedIcon", group: "status", render: () => <RefundedIcon /> },
   { name: "ReturnedIcon", group: "status", render: () => <ReturnedIcon /> },
-  { name: "Drag", group: "utility", render: () => <Drag /> },
-  { name: "ArrowSort", group: "utility", render: () => <ArrowSort /> },
   { name: "StrikethroughIcon", group: "utility", render: () => <Strikethrough /> },
   { name: "PluginIcon", group: "extension", render: () => <PluginIcon /> },
   { name: "WebhookIcon", group: "extension", render: () => <WebhookIcon /> },
