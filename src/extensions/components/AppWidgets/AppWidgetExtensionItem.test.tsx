@@ -3,6 +3,12 @@ import { render, screen } from "@testing-library/react";
 
 import { AppWidgetExtensionItem } from "./AppWidgetExtensionItem";
 
+const mockTrackEvent = jest.fn();
+
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
+
 jest.mock("@dashboard/extensions/components/IframePost/IframePost", () => ({
   IframePost: () => <div data-test-id="iframe-post" />,
 }));

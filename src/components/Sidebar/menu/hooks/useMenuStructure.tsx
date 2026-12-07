@@ -350,6 +350,8 @@ export function useMenuStructure() {
   const menuItemsWithPins = injectNavigationPins(menuItems, navigationPins, {
     favoritesLabel: intl.formatMessage(navigationPinMessages.favorites),
     favoritesIcon: renderIcon(<Star {...navigationLucideIconProps} />),
+    onPinOpened: pin =>
+      trackEvent("navigation_pin_opened", { scope: pin.scope, target: pin.target }),
   });
   const isMenuItemPermitted = (menuItem: SidebarMenuItem) => {
     const userPermissions = (user?.userPermissions || []).map(permission => permission.code);

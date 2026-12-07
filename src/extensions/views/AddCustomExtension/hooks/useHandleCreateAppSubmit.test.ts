@@ -5,6 +5,12 @@ import { type UseFormSetError } from "react-hook-form";
 
 import { useHandleCreateAppSubmit } from "./useHandleCreateAppSubmit";
 
+const mockTrackEvent = jest.fn();
+
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
+
 // Mock dependencies
 jest.mock("@dashboard/graphql", () => ({
   ...(jest.requireActual("@dashboard/graphql") as {}),
@@ -40,6 +46,7 @@ describe("useHandleCreateAppSubmit", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockCreateApp.mockResolvedValue({ data: { appCreate: { errors: [] } } });
 
     // Setup the mock implementation
     mockUseAppCreateMutation.mockImplementation(options => {

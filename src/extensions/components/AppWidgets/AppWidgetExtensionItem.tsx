@@ -1,4 +1,5 @@
 import { Link } from "@dashboard/components/Link";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { APP_VERSION } from "@dashboard/config";
 import { AppWidgetCard } from "@dashboard/extensions/components/AppWidgetCard/AppWidgetCard";
 import { IframePost } from "@dashboard/extensions/components/IframePost/IframePost";
@@ -9,6 +10,7 @@ import { InlineExtensionPreferenceControls } from "@dashboard/extensions/prefere
 import { type ExtensionWithParams } from "@dashboard/extensions/types";
 import { type AppDetailsUrlMountQueryParams, ExtensionsUrls } from "@dashboard/extensions/urls";
 import { AppFrame } from "@dashboard/extensions/views/ViewManifestExtension/components/AppFrame/AppFrame";
+import { getAppWidgetLinkClickedProperties } from "@dashboard/extensions/widgetAnalytics";
 import { type ThemeType } from "@saleor/app-sdk/app-bridge";
 import { Box, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { ExternalLink } from "lucide-react";
@@ -29,6 +31,7 @@ export const AppWidgetExtensionItem = ({
   theme,
 }: AppWidgetExtensionItemProps) => {
   const intl = useIntl();
+  const { trackEvent } = useAnalytics();
   const settingsValidation = appExtensionManifestOptionsSchema.safeParse(extension.settings);
 
   if (!settingsValidation.success) {
@@ -59,14 +62,15 @@ export const AppWidgetExtensionItem = ({
   );
 
   if (extension.targetName !== "WIDGET") {
-    const onClick = () => extension.open(params);
     let title: string;
     let suffix: ReactNode;
+    let link: "app_page" | "new_tab" | "popup";
 
     switch (extension.targetName) {
       case "APP_PAGE":
         title = intl.formatMessage(extensionActions.redirectToAppPage);
         suffix = null;
+        link = "app_page";
         break;
       case "NEW_TAB":
         title = intl.formatMessage(extensionActions.openInNewTab);
@@ -76,12 +80,19 @@ export const AppWidgetExtensionItem = ({
             <ExternalLink style={{ width: 16, height: 16, verticalAlign: "text-bottom" }} />
           </>
         );
+        link = "new_tab";
         break;
       case "POPUP":
         title = intl.formatMessage(extensionActions.openInPopup);
         suffix = "...";
+        link = "popup";
         break;
     }
+
+    const onClick = () => {
+      trackEvent("app_widget_link_clicked", getAppWidgetLinkClickedProperties(extension, link));
+      extension.open(params);
+    };
 
     return (
       <Box paddingX={6} data-test-id="app-widget-text">

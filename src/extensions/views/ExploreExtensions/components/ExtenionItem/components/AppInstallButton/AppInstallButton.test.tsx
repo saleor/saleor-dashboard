@@ -4,6 +4,12 @@ import type * as React from "react";
 
 import { AppInstallButton } from "./AppInstallButton";
 
+const mockTrackEvent = jest.fn();
+
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
+
 jest.mock("@dashboard/hooks/useHasManagedAppsPermission");
 
 jest.mock("@dashboard/featureFlags/useFlag", () => ({

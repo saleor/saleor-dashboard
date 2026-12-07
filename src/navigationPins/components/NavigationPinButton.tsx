@@ -66,6 +66,7 @@ export const NavigationPinButton = ({
           action: "unpin",
           result: "success",
           scope: "user",
+          source: "model_list",
           target,
         }),
       );
@@ -77,6 +78,7 @@ export const NavigationPinButton = ({
           action: "unpin",
           result: "error",
           scope: "user",
+          source: "model_list",
           target,
         }),
       );

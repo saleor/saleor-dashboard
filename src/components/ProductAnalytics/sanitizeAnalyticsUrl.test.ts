@@ -1,4 +1,9 @@
-import { sanitizeAnalyticsPath, sanitizeAnalyticsUrl } from "./sanitizeAnalyticsUrl";
+import {
+  sanitizeAnalyticsPath,
+  sanitizeAnalyticsUrl,
+  urlHost,
+  urlToHostIfUrl,
+} from "./sanitizeAnalyticsUrl";
 
 describe("sanitizeAnalyticsPath", () => {
   it.each([
@@ -44,5 +49,36 @@ describe("sanitizeAnalyticsUrl", () => {
 
     // Assert
     expect(result).toBe("/products/:id");
+  });
+});
+
+describe("urlHost", () => {
+  it.each([
+    [
+      "awssqs://AKIAKEY:se%2Fcret@sqs.us-east-1.amazonaws.com/123/queue",
+      "sqs.us-east-1.amazonaws.com",
+    ],
+    ["https://user:pass@example.com:8443/api?token=abc#frag", "example.com:8443"],
+    ["not a url", "invalid"],
+  ])("keeps only the host of %s", (value, expected) => {
+    // Act
+    const result = urlHost(value);
+
+    // Assert
+    expect(result).toBe(expected);
+  });
+});
+
+describe("urlToHostIfUrl", () => {
+  it.each([
+    ["https://app.example.com/app?secret=abc", "app.example.com"],
+    ["/widget?token=abc", "relative"],
+    ["Plain description text", "Plain description text"],
+  ])("maps %s", (value, expected) => {
+    // Act
+    const result = urlToHostIfUrl(value);
+
+    // Assert
+    expect(result).toBe(expected);
   });
 });
