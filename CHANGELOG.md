@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.23.48
+
+### Patch Changes
+
+- [#7159](https://github.com/saleor/saleor-dashboard/pull/7159) [`6912f53`](https://github.com/saleor/saleor-dashboard/commit/6912f53b58ea45b516246990870afdfd8d3cbaf9) Thanks [@lkostrowski](https://github.com/lkostrowski)! - Fixed product description editor collapsing when you picked an option from the text toolbar, such as "Convert to" → list. The field shrank to its "Show all" height before the click landed, so the conversion was lost. The field now stays open until you click outside it or tab away.
+
 ## 3.23.47
 
 ### Patch Changes
