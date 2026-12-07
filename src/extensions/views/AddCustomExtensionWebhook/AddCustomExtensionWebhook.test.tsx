@@ -8,6 +8,12 @@ import { render, screen } from "@testing-library/react";
 import { type WebhookFormData } from "../../components/WebhookDetailsPage/WebhookDetailsPage";
 import { AddCustomExtensionWebhook } from "./AddCustomExtensionWebhook";
 
+const mockTrackEvent = jest.fn();
+
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
+
 const mockWebhookDetailsPage = jest.fn();
 
 jest.mock("@dashboard/graphql", () => ({

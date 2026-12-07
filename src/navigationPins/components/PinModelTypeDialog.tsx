@@ -78,6 +78,7 @@ export const PinModelTypeDialog = ({
           action: "pin",
           result: "success",
           scope,
+          source: "model_list",
           target,
         }),
       );
@@ -90,6 +91,7 @@ export const PinModelTypeDialog = ({
           action: "pin",
           result: "error",
           scope,
+          source: "model_list",
           target,
         }),
       );

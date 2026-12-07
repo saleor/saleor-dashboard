@@ -63,3 +63,29 @@ export const sanitizeAnalyticsUrl = (value: string): string => {
     return sanitizeAnalyticsPath(pathname);
   }
 };
+
+const absoluteUrlPattern = /^[a-z][a-z\d+.-]*:\/\//i;
+
+/**
+ * Host of a URL, the only part of a URL analytics may send. Drops credentials
+ * (e.g. `awssqs://key:secret@…`), path, query and fragment.
+ */
+export const urlHost = (value: string): string => {
+  try {
+    return new URL(value).host || "invalid";
+  } catch {
+    return "invalid";
+  }
+};
+
+/**
+ * Replaces an absolute URL with its host and a relative one (`/path?token=…`), which has no
+ * host, with `relative`. Other text is returned as is.
+ */
+export const urlToHostIfUrl = (value: string): string => {
+  if (absoluteUrlPattern.test(value)) {
+    return urlHost(value);
+  }
+
+  return value.startsWith("/") ? "relative" : value;
+};

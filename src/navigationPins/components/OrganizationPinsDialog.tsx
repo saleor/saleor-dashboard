@@ -1,10 +1,12 @@
 import BackButton from "@dashboard/components/BackButton";
 import { DashboardModal } from "@dashboard/components/Modal";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { useNotifier } from "@dashboard/hooks/useNotifier/useNotifier";
 import { commonMessages } from "@dashboard/intl";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 
+import { getNavigationPinChangedProperties } from "../analytics";
 import { useNavigationPins } from "../hooks/useNavigationPins";
 import { navigationPinMessages as messages } from "../messages";
 import { removePin } from "../serialization";
@@ -20,16 +22,31 @@ interface OrganizationPinsDialogProps {
 export const OrganizationPinsDialog = ({ open, onClose }: OrganizationPinsDialogProps) => {
   const intl = useIntl();
   const notify = useNotifier();
+  const { trackEvent } = useAnalytics();
   const { organizationPins, setOrganizationPins } = useNavigationPins();
   const [submitting, setSubmitting] = useState(false);
 
   const handleRemove = async (pin: NavigationPin) => {
     setSubmitting(true);
 
+    const trackUnpin = (result: "error" | "success") =>
+      trackEvent(
+        "navigation_pin_changed",
+        getNavigationPinChangedProperties({
+          action: "unpin",
+          result,
+          scope: "organization",
+          source: "organization_pins",
+          target: pin.target,
+        }),
+      );
+
     try {
       await setOrganizationPins(removePin(organizationPins, pin));
+      trackUnpin("success");
       notify({ status: "success", text: intl.formatMessage(messages.unpinnedSuccess) });
     } catch {
+      trackUnpin("error");
       notify({ status: "error", text: intl.formatMessage(commonMessages.somethingWentWrong) });
     } finally {
       setSubmitting(false);

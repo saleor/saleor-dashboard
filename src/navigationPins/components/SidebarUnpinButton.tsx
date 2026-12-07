@@ -1,4 +1,5 @@
 import ActionDialog from "@dashboard/components/ActionDialog/ActionDialog";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { useNotifier } from "@dashboard/hooks/useNotifier/useNotifier";
 import { commonMessages } from "@dashboard/intl";
 import { Box, Button } from "@saleor/macaw-ui-next";
@@ -6,6 +7,7 @@ import { PinOff } from "lucide-react";
 import { type MouseEvent, useState } from "react";
 import { useIntl } from "react-intl";
 
+import { getNavigationPinChangedProperties } from "../analytics";
 import { useNavigationPins } from "../hooks/useNavigationPins";
 import { navigationPinMessages as messages } from "../messages";
 import { removePinsById } from "../serialization";
@@ -21,6 +23,7 @@ interface SidebarUnpinButtonProps {
 export const SidebarUnpinButton = ({ pinId, pinName }: SidebarUnpinButtonProps) => {
   const intl = useIntl();
   const notify = useNotifier();
+  const { trackEvent } = useAnalytics();
   const { userPins, setUserPins } = useNavigationPins();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -35,11 +38,25 @@ export const SidebarUnpinButton = ({ pinId, pinName }: SidebarUnpinButtonProps) 
   const handleConfirm = async () => {
     setSubmitting(true);
 
+    const trackUnpin = (result: "error" | "success") =>
+      trackEvent(
+        "navigation_pin_changed",
+        getNavigationPinChangedProperties({
+          action: "unpin",
+          result,
+          scope: "user",
+          source: "sidebar",
+          target: userPins.find(pin => pin.id === pinId)?.target ?? "unknown",
+        }),
+      );
+
     try {
       await setUserPins(removePinsById(userPins, pinId));
+      trackUnpin("success");
       notify({ status: "success", text: intl.formatMessage(messages.unpinnedSuccess) });
       // The row unmounts with the pin, so there is nothing left to close.
     } catch {
+      trackUnpin("error");
       notify({ status: "error", text: intl.formatMessage(commonMessages.somethingWentWrong) });
       setSubmitting(false);
       setConfirmOpen(false);

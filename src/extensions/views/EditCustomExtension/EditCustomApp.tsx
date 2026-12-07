@@ -1,6 +1,7 @@
 // @ts-strict-ignore
 import { useApolloClient } from "@apollo/client";
 import NotFoundPage from "@dashboard/components/NotFoundPage/NotFoundPage";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { WindowTitle } from "@dashboard/components/WindowTitle";
 import { AppActivateDialog } from "@dashboard/extensions/components/AppActivateDialog/AppActivateDialog";
 import { AppDeactivateDialog } from "@dashboard/extensions/components/AppDeactivateDialog/AppDeactivateDialog";
@@ -57,6 +58,7 @@ export const EditCustomExtension = ({ id, params, token, onTokenClose }: OrderLi
   const notify = useNotifier();
   const intl = useIntl();
   const shop = useShop();
+  const { trackEvent } = useAnalytics();
   const { hasManagedAppsPermission } = useHasManagedAppsPermission();
 
   useEffect(() => onTokenClose, []);
@@ -121,6 +123,10 @@ export const EditCustomExtension = ({ id, params, token, onTokenClose }: OrderLi
 
   const [deleteApp, deleteAppOpts] = useAppDeleteMutation({
     onCompleted: data => {
+      trackEvent("custom_extension_deleted", {
+        result: data?.appDelete?.errors?.length ? "error" : "success",
+      });
+
       if (!data?.appDelete?.errors?.length) {
         refetchExtensionList();
         notify({
@@ -182,6 +188,10 @@ export const EditCustomExtension = ({ id, params, token, onTokenClose }: OrderLi
   };
   const customApp = data?.app;
   const onTokenCreate = (data: AppTokenCreateMutation) => {
+    trackEvent("custom_extension_token_created", {
+      result: data?.appTokenCreate?.errors?.length === 0 ? "success" : "error",
+    });
+
     if (data?.appTokenCreate?.errors?.length === 0) {
       refetch();
     }

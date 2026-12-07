@@ -1,6 +1,7 @@
 import { useUserPermissions } from "@dashboard/auth/hooks/useUserPermissions";
 import { AssignListCard } from "@dashboard/components/AssignListCard/AssignListCard";
 import { iconSize, iconStrokeWidth } from "@dashboard/components/icons";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { hasPermissions } from "@dashboard/components/RequirePermissions";
 import { PermissionEnum } from "@dashboard/graphql";
 import useNavigator from "@dashboard/hooks/useNavigator";
@@ -12,6 +13,7 @@ import { Pin } from "lucide-react";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 
+import { getNavigationPinChangedProperties } from "../analytics";
 import { useNavigationPinListItems } from "../hooks/useNavigationPinListItems";
 import { useNavigationPins } from "../hooks/useNavigationPins";
 import { navigationPinMessages as messages } from "../messages";
@@ -29,6 +31,7 @@ export const NavigationPinsCard = (): React.ReactNode => {
   const intl = useIntl();
   const navigate = useNavigator();
   const notify = useNotifier();
+  const { trackEvent } = useAnalytics();
   const userPermissions = useUserPermissions();
   const canViewModels = hasPermissions(userPermissions ?? [], [PermissionEnum.MANAGE_PAGES]);
   const { userPins, setUserPins } = useNavigationPins();
@@ -45,10 +48,24 @@ export const NavigationPinsCard = (): React.ReactNode => {
 
     setSubmitting(true);
 
+    const trackUnpin = (result: "error" | "success") =>
+      trackEvent(
+        "navigation_pin_changed",
+        getNavigationPinChangedProperties({
+          action: "unpin",
+          result,
+          scope: "user",
+          source: "account_settings",
+          target: pin.target,
+        }),
+      );
+
     try {
       await setUserPins(removePin(userPins, pin));
+      trackUnpin("success");
       notify({ status: "success", text: intl.formatMessage(messages.unpinnedSuccess) });
     } catch {
+      trackUnpin("error");
       notify({ status: "error", text: intl.formatMessage(commonMessages.somethingWentWrong) });
     } finally {
       setSubmitting(false);

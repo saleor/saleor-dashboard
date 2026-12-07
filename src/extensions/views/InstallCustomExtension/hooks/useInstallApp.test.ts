@@ -100,6 +100,7 @@ describe("useInstallApp", () => {
       useInstallApp({
         getValues: mockGetValues,
         manifest: mockManifest,
+        onInstallStarted: jest.fn(),
       }),
     );
 
@@ -114,6 +115,7 @@ describe("useInstallApp", () => {
       useInstallApp({
         getValues: mockGetValues,
         manifest: mockManifest,
+        onInstallStarted: jest.fn(),
       }),
     );
 
@@ -150,6 +152,7 @@ describe("useInstallApp", () => {
       useInstallApp({
         getValues: mockGetValues,
         manifest: mockManifest,
+        onInstallStarted: jest.fn(),
       }),
     );
 
@@ -176,6 +179,7 @@ describe("useInstallApp", () => {
       useInstallApp({
         getValues: mockGetValues,
         manifest: mockManifest,
+        onInstallStarted: jest.fn(),
       }),
     );
 
@@ -212,6 +216,7 @@ describe("useInstallApp", () => {
       useInstallApp({
         getValues: mockGetValues,
         manifest: mockManifest,
+        onInstallStarted: jest.fn(),
       }),
     );
 
