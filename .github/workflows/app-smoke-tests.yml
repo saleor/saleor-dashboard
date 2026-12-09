@@ -157,7 +157,7 @@ jobs:
           SMOKE_RESULT: ${{ needs.run-smoke-tests.result }}
         run: |
           if [[ "$SMOKE_RESULT" == "success" ]]; then
-            echo "status=success" >> $GITHUB_OUTPUT
+            echo "status=success" >> "$GITHUB_OUTPUT"
           else
-            echo "status=failure" >> $GITHUB_OUTPUT
+            echo "status=failure" >> "$GITHUB_OUTPUT"
           fi

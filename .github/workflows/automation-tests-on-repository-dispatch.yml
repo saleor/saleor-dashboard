@@ -85,7 +85,8 @@ jobs:
           VAULT_JWT: ${{ secrets.VAULT_JWT }}
           VAULT_URL: ${{ secrets.VAULT_URL }}
         run: |
-          export GITHUB_TOKEN=$( \
+          GITHUB_TOKEN=$( \
             curl --request GET --url "$VAULT_URL" --header "Authorization: JWT $VAULT_JWT" | jq -r .token \
             )
+          export GITHUB_TOKEN
           gh pr comment "$PR_NUMBER" --body "$PR_COMMENT" -R github.com/saleor/saleor-cloud-deployments

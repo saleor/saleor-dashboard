@@ -45,7 +45,7 @@ jobs:
 
           # Save changelog to file (multiline output)
           echo "$CHANGELOG" > /tmp/changelog.txt
-          echo "changelog_file=/tmp/changelog.txt" >> $GITHUB_OUTPUT
+          echo "changelog_file=/tmp/changelog.txt" >> "$GITHUB_OUTPUT"
 
       - name: Get previous tag
         id: prev_tag
@@ -57,11 +57,11 @@ jobs:
 
           if [ -z "$PREV_TAG" ] || [ "$PREV_TAG" = "$CURRENT_TAG" ]; then
             echo "No previous tag found"
-            echo "has_prev_tag=false" >> $GITHUB_OUTPUT
+            echo "has_prev_tag=false" >> "$GITHUB_OUTPUT"
           else
             echo "Previous tag: $PREV_TAG"
-            echo "prev_tag=$PREV_TAG" >> $GITHUB_OUTPUT
-            echo "has_prev_tag=true" >> $GITHUB_OUTPUT
+            echo "prev_tag=$PREV_TAG" >> "$GITHUB_OUTPUT"
+            echo "has_prev_tag=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Create release body
