@@ -45,6 +45,9 @@ jobs:
             ./.github/scripts
           persist-credentials: false
 
+      - name: Install 1Password CLI
+        uses: ./.github/actions/install-op-cli
+
       - name: Load secrets for initialize-cloud
         uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4.0.0
         with:
@@ -249,6 +252,9 @@ jobs:
           E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
           E2E_ENCODE_PASS: ${{ secrets.E2E_ENCODE_PASS }}
           E2E_PERMISSIONS_USERS_PASSWORD: ${{ secrets.E2E_PERMISSIONS_USERS_PASSWORD }}
+
+      - name: Install 1Password CLI
+        uses: ./.github/actions/install-op-cli
 
       - name: Load secrets
         uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4.0.0
