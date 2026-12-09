@@ -1,6 +1,6 @@
 ---
 name: saleor-dashboard-github-workflows
-description: Rules for writing and editing GitHub Actions workflows and composite actions in this repository - runner images, action pinning, shell quoting, untrusted interpolation, permissions, and the actionlint gate. Use when creating or changing anything under .github/workflows/ or .github/actions/, when a workflow review comment needs applying, or when a CI job needs adding to the repo.
+description: Rules for writing and editing GitHub Actions workflows and composite actions in this repository - runner images, action pinning, shell quoting, untrusted interpolation, permissions, and the actionlint and zizmor gates. Use when creating or changing anything under .github/workflows/ or .github/actions/, when a workflow review comment needs applying, or when a CI job needs adding to the repo.
 ---
 
 # GitHub Actions in saleor-dashboard
@@ -42,6 +42,23 @@ Two gotchas:
 - Do not write `pnpm run actionlint -- <files>`. pnpm forwards the `--` to the
   script, where it is an end-of-options marker, so the next argument is read as a
   file name. Pass arguments directly: `pnpm run actionlint <files>`.
+
+## Non-negotiable: zizmor must pass
+
+`zizmor` audits workflows and composite actions for security problems:
+unpinned tools, inherited secrets, dangerous triggers, environment-file writes,
+pins whose version comment is wrong. Unlike actionlint it covers **all of
+`.github`**, so a pull request fails on any finding, not only in files it
+touched.
+
+```bash
+pnpm run zizmor .github                          # offline audits
+GH_TOKEN=$(gh auth token) pnpm run zizmor .github  # also the online ones CI runs
+```
+
+Fix a finding rather than ignore it. When it is a false positive, put
+`# zizmor: ignore[<audit>]` on the flagged line with a comment saying why; an
+ignore in `.github/zizmor.yml` does not apply to composite actions.
 
 ## Never interpolate `${{ }}` into a `run:` block
 
@@ -154,6 +171,7 @@ the ternary-style form work.
 ## Checklist before handing back
 
 - [ ] `actionlint` clean on every file touched
+- [ ] `zizmor` clean on `.github`
 - [ ] `pnpm exec oxfmt --write` on the YAML
 - [ ] No `${{ }}` inside any `run:` block
 - [ ] Every shell expansion quoted; optional arguments built as an array

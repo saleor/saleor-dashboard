@@ -1,0 +1,4 @@
+rules:
+  self-repository:
+    # Its `uses: $/...` fix fails actionlint, which runs on the same files.
+    disable: true
