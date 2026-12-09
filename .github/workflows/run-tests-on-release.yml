@@ -16,7 +16,9 @@ on:
         default: "Dashboard Automation test run "
 
     secrets:
-      STAGING_TOKEN:
+      OP_SERVICE_ACCOUNT_TOKEN:
+        required: true
+      CLOUD_ACCESS_TOKEN:
         required: true
       E2E_USER_NAME:
         required: true
@@ -24,9 +26,11 @@ on:
         required: true
       E2E_PERMISSIONS_USERS_PASSWORD:
         required: true
+      E2E_ENCODE_PASS:
+        required: true
       MAILPITURL:
         required: true
-      SLACK_QA_STATUSES_WEBHOOK_URL:
+      TESTS_RESULT_PASSWORD:
         required: true
 
     outputs:

@@ -332,4 +332,12 @@ jobs:
     with:
       VERSION: ${{ needs.prepare-release.outputs.MINOR_VERSION }} # eg. "3.19"
       CUSTOM_VERSION: ${{ needs.prepare-release.outputs.CUSTOM_VERSION }} # eg. "3.19.4-5a41d18"
-    secrets: inherit
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+      CLOUD_ACCESS_TOKEN: ${{ secrets.CLOUD_ACCESS_TOKEN }}
+      E2E_USER_NAME: ${{ secrets.E2E_USER_NAME }}
+      E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+      E2E_PERMISSIONS_USERS_PASSWORD: ${{ secrets.E2E_PERMISSIONS_USERS_PASSWORD }}
+      E2E_ENCODE_PASS: ${{ secrets.E2E_ENCODE_PASS }}
+      MAILPITURL: ${{ secrets.MAILPITURL }}
+      TESTS_RESULT_PASSWORD: ${{ secrets.TESTS_RESULT_PASSWORD }}

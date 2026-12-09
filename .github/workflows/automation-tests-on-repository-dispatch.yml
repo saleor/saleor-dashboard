@@ -58,7 +58,15 @@ jobs:
       VERSION: ${{needs.extract-version.outputs.VERSION}}
       CUSTOM_VERSION: ${{github.event.client_payload.custom_version }}
       ADDITIONAL_TITLE: "Core automation test"
-    secrets: inherit
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+      CLOUD_ACCESS_TOKEN: ${{ secrets.CLOUD_ACCESS_TOKEN }}
+      E2E_USER_NAME: ${{ secrets.E2E_USER_NAME }}
+      E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+      E2E_PERMISSIONS_USERS_PASSWORD: ${{ secrets.E2E_PERMISSIONS_USERS_PASSWORD }}
+      E2E_ENCODE_PASS: ${{ secrets.E2E_ENCODE_PASS }}
+      MAILPITURL: ${{ secrets.MAILPITURL }}
+      TESTS_RESULT_PASSWORD: ${{ secrets.TESTS_RESULT_PASSWORD }}
 
   add-comment-to-release-pr:
     if: ${{ !cancelled() }}
