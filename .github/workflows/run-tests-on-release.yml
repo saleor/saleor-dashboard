@@ -16,7 +16,9 @@ on:
         default: "Dashboard Automation test run "
 
     secrets:
-      STAGING_TOKEN:
+      OP_SERVICE_ACCOUNT_TOKEN:
+        required: true
+      CLOUD_ACCESS_TOKEN:
         required: true
       E2E_USER_NAME:
         required: true
@@ -24,9 +26,11 @@ on:
         required: true
       E2E_PERMISSIONS_USERS_PASSWORD:
         required: true
+      E2E_ENCODE_PASS:
+        required: true
       MAILPITURL:
         required: true
-      SLACK_QA_STATUSES_WEBHOOK_URL:
+      TESTS_RESULT_PASSWORD:
         required: true
 
     outputs:
@@ -56,8 +60,6 @@ jobs:
 
     outputs:
       VERSION: ${{ env.VERSION }}
-      POOL_NAME: ${{ steps.pool_variables.outputs.POOL_NAME }}
-      POOL_INSTANCE: ${{ steps.pool_variables.outputs.POOL_INSTANCE }}
       BASE_URL: ${{ steps.cloud_variables.outputs.BASE_URL }}
       API_URL: ${{ steps.cloud_variables.outputs.API_URL }}
       BACKUP_ID: ${{ steps.cloud_variables.outputs.BACKUP_ID }}
@@ -94,8 +96,13 @@ jobs:
           TITLE: "Automation tests run"
           DETAILS_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
+      - name: Install 1Password CLI
+        uses: ./.github/actions/install-op-cli
+
       - name: Load secrets for initialize-cloud
         uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4.0.0
+        with:
+          version: "2.43.0"
         id: load-secrets
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
@@ -185,13 +192,12 @@ jobs:
           E2E_ENCODE_PASS: ${{ secrets.E2E_ENCODE_PASS }}
           ACCOUNTS: ${{ needs.add-check-and-prepare-instance.outputs.ACCOUNTS }}
           MAILPITURL: ${{ secrets.MAILPITURL }}
-          URL_TO_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PW_WORKERS: ${{ vars.PW_WORKERS }}
           PW_RETRIES: ${{ vars.PW_RETRIES }}
           PROJECT: "e2e apps-e2e app-smoke"
           DASHBOARD_VERSION: ${{inputs.CUSTOM_VERSION}}
           BRANCH_NAME: ${{ github.ref}}
-          SALEOR_CLOUD_SERVICE: ${{ needs.initialize-cloud.outputs.SALEOR_CLOUD_SERVICE }}
+          SALEOR_CLOUD_SERVICE: ${{ needs.add-check-and-prepare-instance.outputs.SALEOR_CLOUD_SERVICE }}
           BUILD_NUMBER: ${{ github.run_id }}
           BUILD_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
@@ -205,8 +211,8 @@ jobs:
       contents: read
 
     outputs:
-      TESTS_CONCLUSION: "${{ steps.send-slack-message.outputs.status }}"
-      PR_COMMENT: "${{ steps.send-slack-message.outputs.status }} - run details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      TESTS_CONCLUSION: ${{ steps.conclusion.outputs.status }}
+      PR_COMMENT: "${{ steps.conclusion.outputs.status }} - run details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -218,6 +224,19 @@ jobs:
         with:
           PASSWORD_FOR_DECODING_ARTIFACT: ${{ secrets.TESTS_RESULT_PASSWORD }}
 
+      - name: Determine conclusion
+        id: conclusion
+        # The check update below runs even when merging reports fails, so this has to as well.
+        if: always()
+        env:
+          TESTS_RESULT: ${{ needs.run-pw-tests.result }}
+        run: |
+          if [[ "$TESTS_RESULT" == "success" ]]; then
+            echo "status=success" >> "$GITHUB_OUTPUT"
+          else
+            echo "status=failure" >> "$GITHUB_OUTPUT"
+          fi
+
       - id: update-check
         if: ${{ always() && needs.add-check-and-prepare-instance.outputs.CHECK_ID }}
         uses: ./.github/actions/checks/update-pull-request-check
@@ -225,9 +244,9 @@ jobs:
           CHECK_ID: ${{ needs.add-check-and-prepare-instance.outputs.CHECK_ID }}
           CHECK_NAME: "Automation_tests_run"
           STATUS: "completed"
-          CONCLUSION: "${{ steps.send-slack-message.outputs.status }}"
+          CONCLUSION: ${{ steps.conclusion.outputs.status }}
           TITLE: "Automation tests run"
-          SUMMARY: "${{ steps.send-slack-message.outputs.message }}. Run details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          SUMMARY: "Tests ${{ steps.conclusion.outputs.status }}. Run details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           DETAILS_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   update-check-status-if-previous-job-fails:
@@ -239,7 +258,7 @@ jobs:
 
     if: |
       always() &&
-      (needs.tests-complete != 'success' && cancelled())
+      (needs.tests-complete.result != 'success' && cancelled())
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -253,10 +272,11 @@ jobs:
           CHECK_NAME: "Automation_tests_run"
           STATUS: "cancelled"
           TITLE: "Automation tests run"
+          SUMMARY: "Run cancelled"
           DETAILS_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Change job status if previous job failed or skipped
-        if: needs.tests-complete != 'success' && !cancelled()
+        if: needs.tests-complete.result != 'success' && !cancelled()
         uses: ./.github/actions/checks/update-pull-request-check
         with:
           CHECK_ID: ${{ needs.add-check-and-prepare-instance.outputs.CHECK_ID }}

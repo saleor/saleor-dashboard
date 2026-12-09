@@ -12,8 +12,6 @@ jobs:
   initialize-cloud:
     runs-on: ubuntu-22.04
     outputs:
-      POOL_NAME: ${{ steps.pool_variables.outputs.POOL_NAME }}
-      POOL_INSTANCE: ${{ steps.pool_variables.outputs.POOL_INSTANCE }}
       BASE_URL: ${{ steps.cloud_variables.outputs.BASE_URL }}
       API_URL: ${{ steps.cloud_variables.outputs.API_URL }}
       BACKUP_ID: ${{ steps.cloud_variables.outputs.BACKUP_ID }}
@@ -52,8 +50,13 @@ jobs:
             echo "MODE=release" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Install 1Password CLI
+        uses: ./.github/actions/install-op-cli
+
       - name: Load secrets for initialize-cloud
         uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4.0.0
+        with:
+          version: "2.43.0"
         id: load-secrets
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
@@ -121,8 +124,6 @@ jobs:
           MAILPITURL: ${{ secrets.MAILPITURL }}
           PW_WORKERS: ${{ vars.PW_WORKERS }}
           PW_RETRIES: ${{ vars.PW_RETRIES }}
-          ENABLED_SERVICE_NAME_HEADER: true
-          URL_TO_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PROJECT: "e2e apps-e2e"
           DASHBOARD_VERSION: ${{ needs.initialize-cloud.outputs.RUN_SLUG }}
           BRANCH_NAME: ${{ github.ref}}
