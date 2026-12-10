@@ -4807,9 +4807,10 @@ export type ProductImageFieldPolicy = {
 	sortOrder?: FieldPolicy<any> | FieldReadFunction<any>,
 	url?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type ProductMediaKeySpecifier = ('alt' | 'id' | 'metadata' | 'metafield' | 'metafields' | 'oembedData' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'productId' | 'sortOrder' | 'translation' | 'type' | 'url' | ProductMediaKeySpecifier)[];
+export type ProductMediaKeySpecifier = ('alt' | 'externalReference' | 'id' | 'metadata' | 'metafield' | 'metafields' | 'oembedData' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'productId' | 'sortOrder' | 'translation' | 'type' | 'url' | ProductMediaKeySpecifier)[];
 export type ProductMediaFieldPolicy = {
 	alt?: FieldPolicy<any> | FieldReadFunction<any>,
+	externalReference?: FieldPolicy<any> | FieldReadFunction<any>,
 	id?: FieldPolicy<any> | FieldReadFunction<any>,
 	metadata?: FieldPolicy<any> | FieldReadFunction<any>,
 	metafield?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -6475,10 +6476,12 @@ export type StockFieldPolicy = {
 	quantityReserved?: FieldPolicy<any> | FieldReadFunction<any>,
 	warehouse?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type StockBulkResultKeySpecifier = ('errors' | 'stock' | StockBulkResultKeySpecifier)[];
+export type StockBulkResultKeySpecifier = ('errors' | 'stock' | 'variantExternalReference' | 'warehouseExternalReference' | StockBulkResultKeySpecifier)[];
 export type StockBulkResultFieldPolicy = {
 	errors?: FieldPolicy<any> | FieldReadFunction<any>,
-	stock?: FieldPolicy<any> | FieldReadFunction<any>
+	stock?: FieldPolicy<any> | FieldReadFunction<any>,
+	variantExternalReference?: FieldPolicy<any> | FieldReadFunction<any>,
+	warehouseExternalReference?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type StockBulkUpdateKeySpecifier = ('count' | 'errors' | 'results' | StockBulkUpdateKeySpecifier)[];
 export type StockBulkUpdateFieldPolicy = {

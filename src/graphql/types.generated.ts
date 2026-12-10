@@ -993,6 +993,12 @@ export type AttributeWhereInput = {
   OR?: InputMaybe<Array<AttributeWhereInput>>;
   entityType?: InputMaybe<AttributeEntityTypeEnumFilterInput>;
   /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
+  /**
    * Whether the attribute can be filtered in dashboard.
    * @deprecated This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
    */
@@ -3067,6 +3073,23 @@ export type ExternalNotificationTriggerInput = {
   /** The list of customers or orders node IDs that will be serialized and included in the notification payload. */
   ids: Array<Scalars['ID']['input']>;
 };
+
+/**
+ * Type of an object that can be looked up by its external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+export enum ExternalReferenceTypeEnum {
+  ATTRIBUTE = 'ATTRIBUTE',
+  CATEGORY = 'CATEGORY',
+  COLLECTION = 'COLLECTION',
+  ORDER = 'ORDER',
+  PRODUCT = 'PRODUCT',
+  PRODUCT_VARIANT = 'PRODUCT_VARIANT',
+  PROMOTION = 'PROMOTION',
+  VOUCHER = 'VOUCHER',
+  WAREHOUSE = 'WAREHOUSE'
+}
 
 export enum FileTypesEnum {
   CSV = 'CSV',
@@ -7313,6 +7336,12 @@ export type ProductInput = {
 export type ProductMediaCreateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
   /** Represents an image file in a multipart request. */
   image?: InputMaybe<Scalars['Upload']['input']>;
   /** Represents an URL to an external media. */
@@ -7346,6 +7375,12 @@ export enum ProductMediaType {
 export type ProductMediaUpdateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductOrder = {
@@ -7989,8 +8024,14 @@ export type PromotionRuleCreateInput = {
    * Note: this API is currently in Feature Preview and can be subject to changes at later point.
    */
   orderPredicate?: InputMaybe<OrderPredicateInput>;
-  /** The ID of the promotion that rule belongs to. */
-  promotion: Scalars['ID']['input'];
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
+  promotion?: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * External ID of the promotion that rule belongs to.
+   *
+   * Added in Saleor 3.23.
+   */
+  promotionExternalReference?: InputMaybe<Scalars['String']['input']>;
   /**
    * Defines the reward type of the promotion rule.
    *
