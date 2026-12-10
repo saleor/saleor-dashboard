@@ -5974,6 +5974,12 @@ export type OptionalAttributeWhereInput = {
   /** A list of conditions of which at least one must be met. */
   OR?: Maybe<OptionalAttributeWhereInput[]> | undefined;
   entityType?: Maybe<OptionalAttributeEntityTypeEnumFilterInput> | undefined;
+  /**
+ * Filter by external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: Maybe<OptionalStringFilterInput> | undefined;
   /** Whether the attribute can be filtered in dashboard. */
   filterableInDashboard?: AttributeWhereInput['filterableInDashboard'] | undefined;
   ids?: AttributeWhereInput['ids'] | undefined;
@@ -26247,6 +26253,12 @@ export type OptionalProductMedia = {
   __typename?: 'ProductMedia';
   /** The alt text of the media. */
   alt?: ProductMedia['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMedia['externalReference'] | undefined;
   /** The unique ID of the product media. */
   id?: ProductMedia['id'] | undefined;
   /** List of public metadata items. Can be accessed without permissions. */
@@ -26350,6 +26362,12 @@ export type OptionalProductMediaCreateInput = {
   __typename?: 'ProductMediaCreateInput';
   /** Alt text for a product media. */
   alt?: ProductMediaCreateInput['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMediaCreateInput['externalReference'] | undefined;
   /** Represents an image file in a multipart request. */
   image?: ProductMediaCreateInput['image'] | undefined;
   /** Represents an URL to an external media. */
@@ -26627,6 +26645,12 @@ export type OptionalProductMediaUpdateInput = {
   __typename?: 'ProductMediaUpdateInput';
   /** Alt text for a product media. */
   alt?: ProductMediaUpdateInput['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMediaUpdateInput['externalReference'] | undefined;
 };
 
 /**
@@ -29511,8 +29535,14 @@ export type OptionalPromotionRuleCreateInput = {
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderPredicate?: Maybe<OptionalOrderPredicateInput> | undefined;
-  /** The ID of the promotion that rule belongs to. */
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
   promotion?: PromotionRuleCreateInput['promotion'] | undefined;
+  /**
+ * External ID of the promotion that rule belongs to.
+ *
+ * Added in Saleor 3.23.
+ */
+  promotionExternalReference?: PromotionRuleCreateInput['promotionExternalReference'] | undefined;
   /**
  * Defines the reward type of the promotion rule.
  *
@@ -34156,6 +34186,18 @@ export type OptionalStockBulkResult = {
   errors?: Maybe<OptionalStockBulkUpdateError[]> | undefined;
   /** Stock data. */
   stock?: Maybe<OptionalStock> | undefined;
+  /**
+ * Variant external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+ *
+ * Added in Saleor 3.23.
+ */
+  variantExternalReference?: StockBulkResult['variantExternalReference'] | undefined;
+  /**
+ * Warehouse external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+ *
+ * Added in Saleor 3.23.
+ */
+  warehouseExternalReference?: StockBulkResult['warehouseExternalReference'] | undefined;
 };
 
 /**

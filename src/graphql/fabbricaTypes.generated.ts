@@ -3527,6 +3527,12 @@ export type AttributeWhereInput = {
   OR: InputMaybe<Array<AttributeWhereInput>>;
   entityType: InputMaybe<AttributeEntityTypeEnumFilterInput>;
   /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference: InputMaybe<StringFilterInput>;
+  /**
    * Whether the attribute can be filtered in dashboard.
    * @deprecated This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
    */
@@ -8867,6 +8873,22 @@ export type ExternalObtainAccessTokens = {
   /** A user instance. */
   user: Maybe<User>;
 };
+
+/**
+ * Type of an object that can be looked up by its external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+export type ExternalReferenceTypeEnum =
+  | 'ATTRIBUTE'
+  | 'CATEGORY'
+  | 'COLLECTION'
+  | 'ORDER'
+  | 'PRODUCT'
+  | 'PRODUCT_VARIANT'
+  | 'PROMOTION'
+  | 'VOUCHER'
+  | 'WAREHOUSE';
 
 /** Refresh user's access by custom plugin. */
 export type ExternalRefresh = {
@@ -15754,7 +15776,8 @@ export type MutationAttributeReorderValuesArgs = {
 
 
 export type MutationAttributeTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: NameTranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -15791,7 +15814,8 @@ export type MutationAttributeValueDeleteArgs = {
 
 
 export type MutationAttributeValueTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: AttributeValueTranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -15822,7 +15846,8 @@ export type MutationCategoryDeleteArgs = {
 
 
 export type MutationCategoryTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: TranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -16023,7 +16048,8 @@ export type MutationCheckoutShippingMethodUpdateArgs = {
 
 
 export type MutationCollectionAddProductsArgs = {
-  collectionId: Scalars['ID']['input'];
+  collectionExternalReference: InputMaybe<Scalars['String']['input']>;
+  collectionId: InputMaybe<Scalars['ID']['input']>;
   products: Array<Scalars['ID']['input']>;
 };
 
@@ -16034,7 +16060,8 @@ export type MutationCollectionBulkDeleteArgs = {
 
 
 export type MutationCollectionChannelListingUpdateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: CollectionChannelListingUpdateInput;
 };
 
@@ -16051,19 +16078,22 @@ export type MutationCollectionDeleteArgs = {
 
 
 export type MutationCollectionRemoveProductsArgs = {
-  collectionId: Scalars['ID']['input'];
+  collectionExternalReference: InputMaybe<Scalars['String']['input']>;
+  collectionId: InputMaybe<Scalars['ID']['input']>;
   products: Array<Scalars['ID']['input']>;
 };
 
 
 export type MutationCollectionReorderProductsArgs = {
-  collectionId: Scalars['ID']['input'];
+  collectionExternalReference: InputMaybe<Scalars['String']['input']>;
+  collectionId: InputMaybe<Scalars['ID']['input']>;
   moves: Array<MoveProductInput>;
 };
 
 
 export type MutationCollectionTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: TranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -16158,14 +16188,18 @@ export type MutationCustomerUpdateArgs = {
 
 
 export type MutationDeleteMetadataArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   keys: Array<Scalars['String']['input']>;
+  type: InputMaybe<ExternalReferenceTypeEnum>;
 };
 
 
 export type MutationDeletePrivateMetadataArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   keys: Array<Scalars['String']['input']>;
+  type: InputMaybe<ExternalReferenceTypeEnum>;
 };
 
 
@@ -16827,7 +16861,8 @@ export type MutationProductBulkTranslateArgs = {
 
 
 export type MutationProductChannelListingUpdateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: ProductChannelListingUpdateInput;
 };
 
@@ -16854,7 +16889,8 @@ export type MutationProductMediaCreateArgs = {
 
 
 export type MutationProductMediaDeleteArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
 };
 
 
@@ -16872,7 +16908,8 @@ export type MutationProductMediaTranslateArgs = {
 
 
 export type MutationProductMediaUpdateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: ProductMediaUpdateInput;
 };
 
@@ -16885,7 +16922,8 @@ export type MutationProductReorderAttributeValuesArgs = {
 
 
 export type MutationProductTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: TranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -16953,6 +16991,7 @@ export type MutationProductVariantBulkUpdateArgs = {
 
 
 export type MutationProductVariantChannelListingAvailabilityUpdateArgs = {
+  externalReference: InputMaybe<Scalars['String']['input']>;
   id: InputMaybe<Scalars['ID']['input']>;
   input: Array<ProductVariantChannelListingAvailabilityInput>;
   sku: InputMaybe<Scalars['String']['input']>;
@@ -16960,6 +16999,7 @@ export type MutationProductVariantChannelListingAvailabilityUpdateArgs = {
 
 
 export type MutationProductVariantChannelListingUpdateArgs = {
+  externalReference: InputMaybe<Scalars['String']['input']>;
   id: InputMaybe<Scalars['ID']['input']>;
   input: Array<ProductVariantChannelListingAddInput>;
   sku: InputMaybe<Scalars['String']['input']>;
@@ -17004,12 +17044,14 @@ export type MutationProductVariantSetDefaultArgs = {
 
 export type MutationProductVariantStocksCreateArgs = {
   stocks: Array<StockInput>;
-  variantId: Scalars['ID']['input'];
+  variantExternalReference: InputMaybe<Scalars['String']['input']>;
+  variantId: InputMaybe<Scalars['ID']['input']>;
 };
 
 
 export type MutationProductVariantStocksDeleteArgs = {
   sku: InputMaybe<Scalars['String']['input']>;
+  variantExternalReference: InputMaybe<Scalars['String']['input']>;
   variantId: InputMaybe<Scalars['ID']['input']>;
   warehouseIds: InputMaybe<Array<Scalars['ID']['input']>>;
 };
@@ -17018,12 +17060,14 @@ export type MutationProductVariantStocksDeleteArgs = {
 export type MutationProductVariantStocksUpdateArgs = {
   sku: InputMaybe<Scalars['String']['input']>;
   stocks: Array<StockInput>;
+  variantExternalReference: InputMaybe<Scalars['String']['input']>;
   variantId: InputMaybe<Scalars['ID']['input']>;
 };
 
 
 export type MutationProductVariantTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: NameTranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -17077,7 +17121,8 @@ export type MutationPromotionRuleUpdateArgs = {
 
 
 export type MutationPromotionTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: PromotionTranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -17441,14 +17486,18 @@ export type MutationUnassignWarehouseShippingZoneArgs = {
 
 
 export type MutationUpdateMetadataArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: Array<MetadataInput>;
+  type: InputMaybe<ExternalReferenceTypeEnum>;
 };
 
 
 export type MutationUpdatePrivateMetadataArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: Array<MetadataInput>;
+  type: InputMaybe<ExternalReferenceTypeEnum>;
 };
 
 
@@ -17488,19 +17537,22 @@ export type MutationVoucherBulkDeleteArgs = {
 
 
 export type MutationVoucherCataloguesAddArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: CatalogueInput;
 };
 
 
 export type MutationVoucherCataloguesRemoveArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: CatalogueInput;
 };
 
 
 export type MutationVoucherChannelListingUpdateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: VoucherChannelListingInput;
 };
 
@@ -17522,7 +17574,8 @@ export type MutationVoucherDeleteArgs = {
 
 
 export type MutationVoucherTranslateArgs = {
-  id: Scalars['ID']['input'];
+  externalReference: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
   input: NameTranslationInput;
   languageCode: LanguageCodeEnum;
 };
@@ -23259,6 +23312,12 @@ export type ProductMedia = Node & ObjectWithMetadata & {
   __typename: 'ProductMedia';
   /** The alt text of the media. */
   alt: Scalars['String']['output'];
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference: Maybe<Scalars['String']['output']>;
   /** The unique ID of the product media. */
   id: Scalars['ID']['output'];
   /** List of public metadata items. Can be accessed without permissions. */
@@ -23368,6 +23427,12 @@ export type ProductMediaCreate = {
 export type ProductMediaCreateInput = {
   /** Alt text for a product media. */
   alt: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference: InputMaybe<Scalars['String']['input']>;
   /** Represents an image file in a multipart request. */
   image: InputMaybe<Scalars['Upload']['input']>;
   /** Represents an URL to an external media. */
@@ -23545,6 +23610,12 @@ export type ProductMediaUpdate = {
 export type ProductMediaUpdateInput = {
   /** Alt text for a product media. */
   alt: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Event sent when product media is updated. */
@@ -25888,8 +25959,14 @@ export type PromotionRuleCreateInput = {
    * Note: this API is currently in Feature Preview and can be subject to changes at later point.
    */
   orderPredicate: InputMaybe<OrderPredicateInput>;
-  /** The ID of the promotion that rule belongs to. */
-  promotion: Scalars['ID']['input'];
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
+  promotion: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * External ID of the promotion that rule belongs to.
+   *
+   * Added in Saleor 3.23.
+   */
+  promotionExternalReference: InputMaybe<Scalars['String']['input']>;
   /**
    * Defines the reward type of the promotion rule.
    *
@@ -30108,6 +30185,18 @@ export type StockBulkResult = {
   errors: Maybe<Array<StockBulkUpdateError>>;
   /** Stock data. */
   stock: Maybe<Stock>;
+  /**
+   * Variant external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+   *
+   * Added in Saleor 3.23.
+   */
+  variantExternalReference: Maybe<Scalars['String']['output']>;
+  /**
+   * Warehouse external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+   *
+   * Added in Saleor 3.23.
+   */
+  warehouseExternalReference: Maybe<Scalars['String']['output']>;
 };
 
 /**

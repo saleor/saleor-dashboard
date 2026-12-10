@@ -10054,6 +10054,13 @@ type ProductMedia implements Node & ObjectWithMetadata @doc(category: "Products"
 
   """Product id the media refers to."""
   productId: ID
+
+  """
+  External ID of this product media.
+  
+  Added in Saleor 3.23.
+  """
+  externalReference: String
 }
 
 """
@@ -10828,6 +10835,13 @@ input AttributeWhereInput @doc(category: "Attributes") {
   ids: [ID!]
   name: StringFilterInput
   slug: StringFilterInput
+
+  """
+  Filter by external reference.
+  
+  Added in Saleor 3.23.
+  """
+  externalReference: StringFilterInput
   withChoices: Boolean
   inputType: AttributeInputTypeEnumFilterInput
   entityType: AttributeEntityTypeEnumFilterInput
@@ -19058,8 +19072,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   categoryTranslate(
+    """
+    External ID of a category to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Category ID or CategoryTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update category translations."""
     input: TranslationInput!
@@ -19074,8 +19095,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   collectionAddProducts(
+    """
+    External ID of a collection.
+    
+    Added in Saleor 3.23.
+    """
+    collectionExternalReference: String
+
     """ID of a collection."""
-    collectionId: ID!
+    collectionId: ID
 
     """List of product IDs."""
     products: [ID!]!
@@ -19114,8 +19142,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   collectionReorderProducts(
+    """
+    External ID of a collection.
+    
+    Added in Saleor 3.23.
+    """
+    collectionExternalReference: String
+
     """ID of a collection."""
-    collectionId: ID!
+    collectionId: ID
 
     """The collection products position operations."""
     moves: [MoveProductInput!]!
@@ -19137,8 +19172,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   collectionRemoveProducts(
+    """
+    External ID of a collection.
+    
+    Added in Saleor 3.23.
+    """
+    collectionExternalReference: String
+
     """ID of a collection."""
-    collectionId: ID!
+    collectionId: ID
 
     """List of product IDs."""
     products: [ID!]!
@@ -19170,8 +19212,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   collectionTranslate(
+    """
+    External ID of a collection to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Collection ID or CollectionTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update collection translations."""
     input: TranslationInput!
@@ -19186,8 +19235,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   collectionChannelListingUpdate(
+    """
+    External ID of a collection to update.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a collection to update."""
-    id: ID!
+    id: ID
 
     """Fields required to create or update collection channel listings."""
     input: CollectionChannelListingUpdateInput!
@@ -19278,8 +19334,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   productTranslate(
+    """
+    External ID of a product to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Product ID or ProductTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update product translations."""
     input: TranslationInput!
@@ -19294,8 +19357,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   productChannelListingUpdate(
+    """
+    External ID of a product to update.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a product to update."""
-    id: ID!
+    id: ID
 
     """Fields required to create or update product channel listings."""
     input: ProductChannelListingUpdateInput!
@@ -19330,8 +19400,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   productMediaDelete(
+    """
+    External ID of a product media to delete.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a product media to delete."""
-    id: ID!
+    id: ID
   ): ProductMediaDelete @doc(category: "Products")
 
   """
@@ -19381,8 +19458,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   productMediaUpdate(
+    """
+    External ID of a product media to update.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a product media to update."""
-    id: ID!
+    id: ID
 
     """Fields required to update a product media."""
     input: ProductMediaUpdateInput!
@@ -19552,8 +19636,15 @@ type Mutation {
     """Input list of stocks to create."""
     stocks: [StockInput!]!
 
+    """
+    External ID of a product variant for which stocks will be created.
+    
+    Added in Saleor 3.23.
+    """
+    variantExternalReference: String
+
     """ID of a product variant for which stocks will be created."""
-    variantId: ID!
+    variantId: ID
   ): ProductVariantStocksCreate @doc(category: "Products") @webhookEventsInfo(asyncEvents: [PRODUCT_VARIANT_BACK_IN_STOCK, PRODUCT_VARIANT_BACK_IN_STOCK_IN_CHANNEL, PRODUCT_VARIANT_BACK_IN_STOCK_FOR_CLICK_AND_COLLECT], syncEvents: [])
 
   """
@@ -19573,6 +19664,13 @@ type Mutation {
   productVariantStocksDelete(
     """SKU of product variant for which stocks will be deleted."""
     sku: String
+
+    """
+    External ID of a product variant for which stocks will be deleted.
+    
+    Added in Saleor 3.23.
+    """
+    variantExternalReference: String
 
     """ID of product variant for which stocks will be deleted."""
     variantId: ID
@@ -19609,6 +19707,13 @@ type Mutation {
 
     """Input list of stocks to create or update."""
     stocks: [StockInput!]!
+
+    """
+    External ID of a product variant for which stocks will be updated.
+    
+    Added in Saleor 3.23.
+    """
+    variantExternalReference: String
 
     """ID of a product variant for which stocks will be updated."""
     variantId: ID
@@ -19652,8 +19757,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   productVariantTranslate(
+    """
+    External ID of a product variant to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ProductVariant ID or ProductVariantTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update product variant translations."""
     input: NameTranslationInput!
@@ -19685,6 +19797,13 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   productVariantChannelListingUpdate(
+    """
+    External ID of a product variant to update.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a product variant to update."""
     id: ID
 
@@ -19705,6 +19824,9 @@ type Mutation {
   Requires one of the following permissions: MANAGE_PRODUCTS.
   """
   productVariantChannelListingAvailabilityUpdate(
+    """External ID of a product variant to update."""
+    externalReference: String
+
     """ID of a product variant to update."""
     id: ID
 
@@ -20762,22 +20884,54 @@ type Mutation {
   Delete metadata of an object. To use it, you need to have access to the modified object.
   """
   deleteMetadata(
-    """ID or token (for Order and Checkout) of an object to update."""
-    id: ID!
+    """
+    External reference of an object to update. Requires `type`.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
+    """
+    ID or token (for Order and Checkout) of an object to update. Required unless `externalReference` is provided.
+    """
+    id: ID
 
     """Metadata keys to delete."""
     keys: [String!]!
+
+    """
+    Type of the object referenced by `externalReference`. Required when `externalReference` is provided.
+    
+    Added in Saleor 3.23.
+    """
+    type: ExternalReferenceTypeEnum
   ): DeleteMetadata
 
   """
   Delete object's private metadata. To use it, you need to be an authenticated staff user or an app and have access to the modified object.
   """
   deletePrivateMetadata(
-    """ID or token (for Order and Checkout) of an object to update."""
-    id: ID!
+    """
+    External reference of an object to update. Requires `type`.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
+    """
+    ID or token (for Order and Checkout) of an object to update. Required unless `externalReference` is provided.
+    """
+    id: ID
 
     """Metadata keys to delete."""
     keys: [String!]!
+
+    """
+    Type of the object referenced by `externalReference`. Required when `externalReference` is provided.
+    
+    Added in Saleor 3.23.
+    """
+    type: ExternalReferenceTypeEnum
   ): DeletePrivateMetadata
 
   """
@@ -20786,11 +20940,27 @@ type Mutation {
   Warning: never store sensitive information, including financial data such as credit card details.
   """
   updateMetadata(
-    """ID or token (for Order and Checkout) of an object to update."""
-    id: ID!
+    """
+    External reference of an object to update. Requires `type`.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
+    """
+    ID or token (for Order and Checkout) of an object to update. Required unless `externalReference` is provided.
+    """
+    id: ID
 
     """Fields required to update the object's metadata."""
     input: [MetadataInput!]!
+
+    """
+    Type of the object referenced by `externalReference`. Required when `externalReference` is provided.
+    
+    Added in Saleor 3.23.
+    """
+    type: ExternalReferenceTypeEnum
   ): UpdateMetadata
 
   """
@@ -20799,11 +20969,27 @@ type Mutation {
   Warning: never store sensitive information, including financial data such as credit card details.
   """
   updatePrivateMetadata(
-    """ID or token (for Order and Checkout) of an object to update."""
-    id: ID!
+    """
+    External reference of an object to update. Requires `type`.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
+    """
+    ID or token (for Order and Checkout) of an object to update. Required unless `externalReference` is provided.
+    """
+    id: ID
 
     """Fields required to update the object's metadata."""
     input: [MetadataInput!]!
+
+    """
+    Type of the object referenced by `externalReference`. Required when `externalReference` is provided.
+    
+    Added in Saleor 3.23.
+    """
+    type: ExternalReferenceTypeEnum
   ): UpdatePrivateMetadata
 
   """
@@ -21389,8 +21575,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   promotionTranslate(
+    """
+    External ID of a promotion to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Promotion ID or PromotionTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update promotion translations."""
     input: PromotionTranslationInput!
@@ -21625,8 +21818,15 @@ type Mutation {
   - VOUCHER_UPDATED (async): A voucher was updated.
   """
   voucherCataloguesAdd(
+    """
+    External ID of a voucher.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a voucher."""
-    id: ID!
+    id: ID
 
     """Fields required to modify catalogue IDs of voucher."""
     input: CatalogueInput!
@@ -21641,8 +21841,15 @@ type Mutation {
   - VOUCHER_UPDATED (async): A voucher was updated.
   """
   voucherCataloguesRemove(
+    """
+    External ID of a voucher.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a voucher."""
-    id: ID!
+    id: ID
 
     """Fields required to modify catalogue IDs of voucher."""
     input: CatalogueInput!
@@ -21654,8 +21861,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   voucherTranslate(
+    """
+    External ID of a voucher to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Voucher ID or VoucherTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update voucher translations."""
     input: NameTranslationInput!
@@ -21673,8 +21887,15 @@ type Mutation {
   - VOUCHER_UPDATED (async): A voucher was updated.
   """
   voucherChannelListingUpdate(
+    """
+    External ID of a voucher to update.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """ID of a voucher to update."""
-    id: ID!
+    id: ID
 
     """Fields required to update voucher channel listings."""
     input: VoucherChannelListingInput!
@@ -22379,8 +22600,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   attributeTranslate(
+    """
+    External ID of an attribute to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """Attribute ID or AttributeTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update attribute translations."""
     input: NameTranslationInput!
@@ -22502,8 +22730,15 @@ type Mutation {
   Requires one of the following permissions: MANAGE_TRANSLATIONS.
   """
   attributeValueTranslate(
+    """
+    External ID of an attribute value to translate.
+    
+    Added in Saleor 3.23.
+    """
+    externalReference: String
+
     """AttributeValue ID or AttributeValueTranslatableContent ID."""
-    id: ID!
+    id: ID
 
     """Fields required to update attribute value translations."""
     input: AttributeValueTranslationInput!
@@ -24200,6 +24435,20 @@ type StockBulkResult @doc(category: "Products") {
 
   """List of errors occurred on create or update attempt."""
   errors: [StockBulkUpdateError!]
+
+  """
+  Variant external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+  
+  Added in Saleor 3.23.
+  """
+  variantExternalReference: String
+
+  """
+  Warehouse external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+  
+  Added in Saleor 3.23.
+  """
+  warehouseExternalReference: String
 }
 
 type StockBulkUpdateError @doc(category: "Products") {
@@ -26433,6 +26682,13 @@ input ProductMediaCreateInput @doc(category: "Products") {
 
   """Represents an URL to an external media."""
   mediaUrl: String
+
+  """
+  External ID of this product media.
+  
+  Added in Saleor 3.23.
+  """
+  externalReference: String
 }
 
 """
@@ -26554,6 +26810,13 @@ type ProductMediaUpdate @doc(category: "Products") {
 input ProductMediaUpdateInput @doc(category: "Products") {
   """Alt text for a product media."""
   alt: String
+
+  """
+  External ID of this product media.
+  
+  Added in Saleor 3.23.
+  """
+  externalReference: String
 }
 
 """
@@ -30051,6 +30314,23 @@ enum MetadataErrorCode {
 }
 
 """
+Type of an object that can be looked up by its external reference.
+
+Added in Saleor 3.23.
+"""
+enum ExternalReferenceTypeEnum {
+  ATTRIBUTE
+  CATEGORY
+  COLLECTION
+  ORDER
+  PRODUCT
+  PRODUCT_VARIANT
+  PROMOTION
+  VOUCHER
+  WAREHOUSE
+}
+
+"""
 Delete object's private metadata. To use it, you need to be an authenticated staff user or an app and have access to the modified object.
 """
 type DeletePrivateMetadata {
@@ -31332,8 +31612,17 @@ input PromotionRuleCreateInput {
   """
   gifts: [ID!]
 
-  """The ID of the promotion that rule belongs to."""
-  promotion: ID!
+  """
+  The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided.
+  """
+  promotion: ID
+
+  """
+  External ID of the promotion that rule belongs to.
+  
+  Added in Saleor 3.23.
+  """
+  promotionExternalReference: String
 }
 
 """
