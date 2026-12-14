@@ -187,10 +187,6 @@
     "context": "activate app",
     "string": "Вы уверены, что хотите активировать {name}? При активации начнется сбор событий."
   },
-  "a55zOn": {
-    "context": "section header",
-    "string": "Конфиденциальность данныхverified_user "
-  },
   "MSItJD": {
     "context": "",
     "string": "Собираетесь покинуть панель управления. Продолжить?"
@@ -492,14 +488,6 @@
   "V/VAHG": {
     "string": "Атрибут удален"
   },
-  "vzgZ3U": {
-    "context": "card header",
-    "string": "Вход"
-  },
-  "AubJ/S": {
-    "context": "button",
-    "string": "Войти"
-  },
   "5sg7KC": {
     "string": "Пароль"
   },
@@ -511,26 +499,12 @@
     "context": "error message",
     "string": "Saleor недоступен, проверьте подключение к сети и повторите попытку."
   },
-  "Ev6SEF": {
-    "string": "Новый пароль"
-  },
   "S22jIs": {
     "context": "button",
     "string": "Установить новый пароль"
   },
-  "vfG+nh": {
-    "string": "Подтвердите пароль"
-  },
-  "m0Dz+2": {
-    "context": "",
-    "string": "Задайте новый пароль для вашей учётной записи. Повторите новый пароль, чтобы убедиться, что вы сможете его запомнить."
-  },
   "7Chrsf": {
     "string": "Пароли не соответствуют"
-  },
-  "WhKGPA": {
-    "context": "page title",
-    "string": "Установка нового пароля"
   },
   "lm9NSK": {
     "context": "password reset, button",
@@ -542,9 +516,6 @@
   "2oyWT9": {
     "context": "button",
     "string": "Вернуться на страницу авторизации"
-  },
-  "2ob30/": {
-    "string": "Успех! Через несколько минут вы получите сообщение с инструкциями о том, как сбросить пароль."
   },
   "hOxIeP": {
     "string": "Доступность"
@@ -3281,6 +3252,7 @@
     "string": "Сохранить вариант"
   },
   "k4brJy": {
+    "context": "",
     "string": "SKU"
   },
   "rbkmfG": {
@@ -3706,10 +3678,6 @@
   "OaKyz4": {
     "context": "input label",
     "string": "Резервирование запаса для авторизованного пользователя (в минутах)"
-  },
-  "pRYGUR": {
-    "context": "section description",
-    "string": "Этот адрес будет использоваться для формирования счетов и расчёта тарифов доставки. Указанный здесь адрес электронной почты будет использоваться как контактный адрес для ваших клиентов."
   },
   "rPX1f2": {
     "context": "section title",
@@ -5034,10 +5002,6 @@
     "context": "warehouse pickup toggle when on",
     "string": "Клиенты могут забирать заказы по этому адресу. Для таких заказов налог рассчитывается по этому адресу."
   },
-  "1Sfy/9": {
-    "context": "promotions list search input placeholder",
-    "string": "Поиск акций..."
-  },
   "1SwKZV": {
     "context": "create attribute and assign to model type button",
     "string": "Создать и назначить"
@@ -5310,10 +5274,6 @@
     "context": "error notification when all product image uploads in a batch failed",
     "string": "{count, plural, one {Не удалось загрузить изображение} few {Не удалось загрузить # изображения} many {Не удалось загрузить # изображений} other {Не удалось загрузить # изображения}}"
   },
-  "3/IQO9": {
-    "context": "extension install page, permissions section",
-    "string": "Установка этого расширения предоставит ему следующие разрешения"
-  },
   "31IkHD": {
     "context": "voucher type pill scope: entire order",
     "string": "Весь заказ"
@@ -5577,10 +5537,6 @@
   "4IawKc": {
     "context": "onboarding step description",
     "string": "Перейдите ко всем заказам, где можно создать выполнение заказа и возврат средств, и ознакомьтесь с соответствующими статусами. Посмотрите заказ в GraphQL"
-  },
-  "4KRhwm": {
-    "context": "link in infoCardText, to Saleor docs",
-    "string": "Подробнее о защите персональных данных."
   },
   "4RC7NL": {
     "context": "voucher percentage per channel section title",
@@ -6126,10 +6082,6 @@
     "context": "success toast after activating a customer",
     "string": "Клиент активирован"
   },
-  "6jyoEd": {
-    "context": "section header",
-    "string": "Об этом расширении"
-  },
   "6kPUGg": {
     "context": "empty product variant reference list",
     "string": "Нет вариантов товара"
@@ -6209,10 +6161,6 @@
   "74H6RX": {
     "context": "hint when default template mode is selected",
     "string": "Используется встроенный шаблон Saleor для этого сообщения."
-  },
-  "750Ymk": {
-    "context": "apps about permissions",
-    "string": "У этого расширения есть права на:"
   },
   "769/mX": {
     "context": "gift card metadata dialog header",
@@ -6357,10 +6305,6 @@
   "7e3EYJ": {
     "context": "TopNav destination link tooltip to models list",
     "string": "Все модели"
-  },
-  "7eGvyy": {
-    "context": "extension install page, extension permissions (from manifest)",
-    "string": "Права доступа"
   },
   "7ejEbB": {
     "context": "Authorized (amount locked on card, not transfered to store owner) transaction amount, data display header",
@@ -7453,10 +7397,6 @@
   "C9cgck": {
     "context": "",
     "string": "Подробнее о {productConfigurations}"
-  },
-  "CB7xpk": {
-    "context": "subheader on extension install page",
-    "string": "Вы собираетесь установить {extensionName}"
   },
   "CCjH3M": {
     "context": "",
@@ -9334,10 +9274,6 @@
     "context": "link to open an already installed extension app UI",
     "string": "Открыть {appName}"
   },
-  "KysW5s": {
-    "context": "voucher apply once per customer toggle description",
-    "string": "Каждый аккаунт клиента может использовать этот ваучер только один раз, независимо от выбранного кода."
-  },
   "KzgcFV": {
     "context": "category attribute entity type",
     "string": "Категории"
@@ -9862,10 +9798,6 @@
     "context": "bulk publish review spreadsheet paste hint",
     "string": "{hasStock, select, true {Можно вставлять данные из таблицы. Выберите поле и вставьте строки с разделителями-табуляциями, чтобы заполнить цену, себестоимость и запас в списке.} one {Можно вставлять данные из таблицы. Выберите поле и вставьте строки с разделителями-табуляциями, чтобы заполнить цену, себестоимость и запас в списке.} few {Можно вставлять данные из таблицы. Выберите поле и вставьте строки с разделителями-табуляциями, чтобы заполнить цену, себестоимость и запас в списке.} many {Можно вставлять данные из таблицы. Выберите поле и вставьте строки с разделителями-табуляциями, чтобы заполнить цену, себестоимость и запас в списке.} other {Можно вставлять данные из таблицы. Выберите поле и вставьте строки с разделителями-табуляциями, чтобы заполнить цену и себестоимость в списке.}}"
   },
-  "NUBTlN": {
-    "context": "",
-    "string": "Расширение не предоставляет политику конфиденциальности."
-  },
   "NUkDAo": {
     "context": "PageTypeDeleteWarningDialog single assigned items description",
     "string": "Вы собираетесь удалить тип модели <b>{typeName}</b>. Он назначен {assignedItemsCount} {assignedItemsCount, plural, one {model} few {models} many {models} other {models}}. Удаление этого типа модели также удалит эти модели. Убедитесь, что хотите это сделать?"
@@ -9942,10 +9874,6 @@
     "context": "Placeholder for channel search input",
     "string": "Поиск каналов..."
   },
-  "Nsk5WL": {
-    "context": "link",
-    "string": "Получить поддержку"
-  },
   "NviQiO": {
     "context": "shipping method metadata dialog header",
     "string": "Метаданные способа доставки"
@@ -10005,10 +9933,6 @@
   "O90S9P": {
     "context": "empty state when no variant attributes",
     "string": "Для этого типа товара не определено ни одного атрибута варианта."
-  },
-  "O9SefD": {
-    "context": "card text, app install page",
-    "string": "Удаление расширения удалит все метаданные, сохранённые {extensionName}. {learnMoreLink}"
   },
   "OAuXGE": {
     "context": "",
@@ -10373,10 +10297,6 @@
   "PwJvsc": {
     "context": "address search input label in order address edit dialog",
     "string": "Поиск адресов"
-  },
-  "PwrYMn": {
-    "context": "setup review row description",
-    "string": "Ограничьте общее число погашений или разрешите использование только один раз для каждого клиента."
   },
   "PxvG+u": {
     "context": "grant refund table, add reason button",
@@ -11841,10 +11761,6 @@
   "WigK1f": {
     "context": "helper text",
     "string": "Все позиции возвращены"
-  },
-  "Wj5TbN": {
-    "context": "",
-    "string": "Проблемы"
   },
   "WjqtMG": {
     "context": "",
@@ -14898,10 +14814,6 @@
     "context": "",
     "string": "Товар недоступен в выбранных каналах"
   },
-  "joN8sy": {
-    "context": "",
-    "string": "Расширению не выдано ни одного разрешения."
-  },
   "jofw4F": {
     "context": "warehouse channel remove confirmation, names the zones that would unlink",
     "string": "{zones} также будут отвязаны от этого склада, поскольку {count, plural, one {он не связан} few {они не связаны} many {они не связаны} other {они не связаны}} ни с одним другим каналом."
@@ -14945,10 +14857,6 @@
   "jwDaI+": {
     "context": "settings search alias",
     "string": "списание"
-  },
-  "jwTwhf": {
-    "context": "app privacy policy link",
-    "string": "Посмотреть политику конфиденциальности этого расширения."
   },
   "jwwgtR": {
     "context": "setup review row title",
@@ -15129,10 +15037,6 @@
   "kbdk/c": {
     "context": "bulk publish wizard review step",
     "string": "Проверить товары"
-  },
-  "kbezTI": {
-    "context": "",
-    "string": "Расширение не содержит описания."
   },
   "kdK1YM": {
     "context": "placeholder for SKU prefix input",
@@ -16197,10 +16101,6 @@
   "p73Q1f": {
     "context": "Product save pipeline step label",
     "string": "Детали товара"
-  },
-  "p7GaL2": {
-    "context": "voucher apply once per customer toggle title",
-    "string": "Одно использование на клиента"
   },
   "p8wPET": {
     "context": "shipping method assigned channel count when all have prices",
@@ -17458,10 +17358,6 @@
     "context": "",
     "string": "Выберите тип модели. Все модели, наследующие этот тип, будут доступны в качестве причин возврата средств при оформлении возврата."
   },
-  "uIYU0D": {
-    "context": "section header",
-    "string": "Права расширения"
-  },
   "uKf70f": {
     "context": "command palette action",
     "string": "Скопировать ID типа модели"
@@ -17777,10 +17673,6 @@
   "vG57x5": {
     "context": "card update success alert title",
     "string": "Баланс карты обновлён"
-  },
-  "vGfmv8": {
-    "context": "card title, app install page, about privacy",
-    "string": "Информация"
   },
   "vHn/ii": {
     "context": "promotion save composition segment for active dates",
@@ -18622,10 +18514,6 @@
     "context": "attribute translation section subtitle",
     "string": "Метка атрибута, отображаемая в вашем магазине"
   },
-  "yyJcyW": {
-    "context": "",
-    "string": "Манифест приложения содержит проблемы. Его всё ещё можно установить, но он может работать некорректно. Подробности технических ошибок приведены ниже:"
-  },
   "z/2AZY": {
     "context": "",
     "string": "Тип скидки"
@@ -18965,5 +18853,1381 @@
   "oIT4ev": {
     "context": "helper text when a voucher channel percentage has more than 3 decimal places",
     "string": "Используйте не более 3 знаков после запятой."
+  },
+  "+0zv6g": {
+    "context": "",
+    "string": "Изображение"
+  },
+  "+5Qk43": {
+    "context": "",
+    "string": "Количество заказов"
+  },
+  "+CwN9C": {
+    "context": "",
+    "string": "Система"
+  },
+  "+JgQeI": {
+    "context": "",
+    "string": "Есть счета"
+  },
+  "+MYMhj": {
+    "context": "",
+    "string": "Добавить строку ниже"
+  },
+  "+WWyPu": {
+    "context": "manage app overview field: installation date",
+    "string": "Установлено"
+  },
+  "+ayPjC": {
+    "context": "",
+    "string": "Дата создания"
+  },
+  "+c5G6u": {
+    "context": "",
+    "string": "С рамкой"
+  },
+  "+cHoug": {
+    "context": "button that changes a new promotion's type and removes its rules",
+    "string": "Изменить тип"
+  },
+  "/7maNQ": {
+    "context": "",
+    "string": "Заголовок 1"
+  },
+  "/Ex5HH": {
+    "context": "install page connections row: URL that receives the app token",
+    "string": "Адрес получения токена"
+  },
+  "/QL0BF": {
+    "context": "",
+    "string": "Код ваучера"
+  },
+  "/c0Gdp": {
+    "context": "error shown on login page when available login methods failed to load",
+    "string": "Не удалось загрузить способы входа. Проверьте соединение и попробуйте снова."
+  },
+  "/w+8gp": {
+    "context": "dialog header for changing the voucher of a draft order",
+    "string": "Изменить ваучер"
+  },
+  "0Rr+gs": {
+    "context": "accessible label for the link that changes the draft order voucher",
+    "string": "Изменить ваучер"
+  },
+  "0dyyVm": {
+    "context": "",
+    "string": "Статус списания"
+  },
+  "0nKc2b": {
+    "context": "timeline event attribution, followed by the name of the staff member, app or customer",
+    "string": "от"
+  },
+  "0pApsp": {
+    "context": "",
+    "string": "(включены)"
+  },
+  "0uiR43": {
+    "context": "badge on a permission that grants access to payments, staff or personal data",
+    "string": "Конфиденциально"
+  },
+  "0wIbPW": {
+    "context": "",
+    "string": "Добавить столбец слева"
+  },
+  "10W/ry": {
+    "context": "GraphiQL sidebar button that closes a panel",
+    "string": "Скрыть {plugin}"
+  },
+  "1EYCdR": {
+    "context": "",
+    "string": "Теги"
+  },
+  "1QosTr": {
+    "context": "",
+    "string": "Используется"
+  },
+  "1ncnQ9": {
+    "context": "toast text when an action got no answer from Saleor, so it may or may not have been applied",
+    "string": "Проверьте, применились ли изменения, прежде чем повторить попытку."
+  },
+  "2/2yg+": {
+    "context": "",
+    "string": "Добавить"
+  },
+  "200XWt": {
+    "context": "install page section title: every URL the app is reached at",
+    "string": "Подключения"
+  },
+  "28sK1U": {
+    "context": "rich text editor toolbox item that embeds a video or a post",
+    "string": "Встраивание"
+  },
+  "2DTVgB": {
+    "context": "",
+    "string": "Выравнивание по левому краю"
+  },
+  "2FS/p2": {
+    "context": "hint below back to login button on reset confirmation screen",
+    "string": "Не пришло? Проверьте папку «Спам» или попробуйте снова через пять минут."
+  },
+  "2RR/hj": {
+    "context": "",
+    "string": "Изменить метаданные группы выполнения заказа"
+  },
+  "2YFFfV": {
+    "context": "",
+    "string": "Миниатюра товара"
+  },
+  "2rOG8A": {
+    "context": "checkbox required before installing an external app; domains is a list of hosts",
+    "string": "Я доверяю {domains}"
+  },
+  "2s7Mv6": {
+    "context": "Saleor Cloud environment snapshots and data settings section name",
+    "string": "Снимки и данные"
+  },
+  "3/WV/P": {
+    "context": "warning body on the install page for an app not hosted by Saleor",
+    "string": "Это приложение не опубликовано Saleor. Оно может копировать название и логотип известного поставщика, но не его домен. После установки оно получает токен доступа к вашему магазину и права доступа, перечисленные ниже."
+  },
+  "3G4a9B": {
+    "context": "",
+    "string": "Римские прописные"
+  },
+  "3o+vsJ": {
+    "context": "",
+    "string": "Очистить поиск (Esc)"
+  },
+  "47logQ": {
+    "context": "button",
+    "string": "Войти"
+  },
+  "4UHmGn": {
+    "context": "",
+    "string": "Выберите изображение"
+  },
+  "4dU6vc": {
+    "context": "",
+    "string": "Идентификаторы"
+  },
+  "4gJ7Sr": {
+    "context": "Taxes → Channels header button that opens the selected channel's metadata",
+    "string": "Изменить метаданные налоговой конфигурации"
+  },
+  "4wUbGG": {
+    "context": "What's New modal footer action that opens the feature request survey",
+    "string": "Поделиться отзывом"
+  },
+  "55hdQy": {
+    "context": "",
+    "string": "Валюта"
+  },
+  "5Qvm03": {
+    "context": "",
+    "string": "Заголовок 6"
+  },
+  "5SfUYr": {
+    "context": "",
+    "string": "Команды редактора"
+  },
+  "5XIqND": {
+    "context": "promotion schedule error when an end date is set without a start date",
+    "string": "Дата начала обязательна, если указана дата окончания"
+  },
+  "5e7WuW": {
+    "context": "",
+    "string": "Ошибка, обновите страницу"
+  },
+  "5f1Snx": {
+    "context": "store settings metadata button title",
+    "string": "Изменить метаданные магазина"
+  },
+  "5fZQDw": {
+    "context": "",
+    "string": "ID ошибки"
+  },
+  "6ISjoQ": {
+    "context": "",
+    "string": "в"
+  },
+  "6ZNHWw": {
+    "context": "divider between password sign-in and external SSO methods",
+    "string": "или"
+  },
+  "6tg2dD": {
+    "context": "password guidance below set new password button",
+    "string": "Используйте не менее 8 символов."
+  },
+  "72S9de": {
+    "context": "promotions list search input placeholder; the search only finds a promotion by its whole name",
+    "string": "Поиск по полному названию акции"
+  },
+  "7RGhGL": {
+    "context": "notification after sending the feedback survey",
+    "string": "Отзыв отправлен"
+  },
+  "7bfLJQ": {
+    "context": "",
+    "string": "Закрыть"
+  },
+  "7ddI1l": {
+    "context": "link that lets staff pick another code of the chosen voucher",
+    "string": "Изменить"
+  },
+  "7fDyD7": {
+    "context": "text under the heading when a page could not be downloaded because the connection is lost",
+    "string": "Страница откроется, когда соединение восстановится."
+  },
+  "8DRrsO": {
+    "context": "",
+    "string": "Копировать запрос (Shift-Ctrl-C)"
+  },
+  "8EITfb": {
+    "context": "",
+    "string": "Только для вариантов"
+  },
+  "8HimVK": {
+    "context": "",
+    "string": "Подтвердите пароль"
+  },
+  "8LxIiH": {
+    "context": "support prompt below actions when Saleor API is unreachable",
+    "string": "Всё ещё нужна помощь? {contactLink}"
+  },
+  "8OCpw2": {
+    "context": "",
+    "string": "Количество позиций"
+  },
+  "8W1P82": {
+    "context": "",
+    "string": "(применена)"
+  },
+  "8W6Qb0": {
+    "context": "",
+    "string": "или перетащите, чтобы переместить"
+  },
+  "96Dqyf": {
+    "context": "connection banner text shown briefly once Saleor answers again",
+    "string": "Соединение восстановлено."
+  },
+  "97l2MO": {
+    "context": "",
+    "string": "Электронная почта клиента"
+  },
+  "98a49a": {
+    "context": "aria label of the section navigation on the manage app details tab",
+    "string": "Разделы установленного приложения"
+  },
+  "98hvB9": {
+    "context": "install page connections sub-table header for Dashboard extensions",
+    "string": "Расширения"
+  },
+  "9D4Ae3": {
+    "context": "store (shop) metadata dialog header",
+    "string": "Метаданные магазина"
+  },
+  "9GS7jq": {
+    "context": "",
+    "string": "Развернуть детали"
+  },
+  "9Obw6C": {
+    "context": "",
+    "string": "Фильтр"
+  },
+  "9cQtjg": {
+    "context": "toast text when data could not be loaded because Saleor failed with a server error",
+    "string": "В Saleor возникла проблема (ошибка {status}). Перезагрузите страницу и попробуйте снова."
+  },
+  "AV90gj": {
+    "context": "number of variants the product has, shown in the variant switcher",
+    "string": "{count, plural, one {# вариант} few {# варианта} many {# вариантов} other {# варианта}}"
+  },
+  "AeV3hb": {
+    "context": "",
+    "string": "Растянуть"
+  },
+  "AoqLcK": {
+    "context": "",
+    "string": "Дата счёта"
+  },
+  "B21NxF": {
+    "context": "",
+    "string": "Телефон плательщика"
+  },
+  "B4SxPB": {
+    "context": "",
+    "string": "С подписью"
+  },
+  "BCQwnf": {
+    "context": "info body on the install page for an official Saleor app",
+    "string": "Манифест и все точки подключения размещены на стороне Saleor."
+  },
+  "BDbgCL": {
+    "context": "",
+    "string": "Заголовок 3"
+  },
+  "BGwfJz": {
+    "context": "",
+    "string": "Обновить схему GraphQL"
+  },
+  "BKF2fN": {
+    "context": "",
+    "string": "Заголовок 4"
+  },
+  "BNCw3g": {
+    "context": "voucher redemptions status when its usage limit is used up",
+    "string": "Достигнут лимит использования, поэтому ваучер нельзя применить."
+  },
+  "BYCXFU": {
+    "context": "",
+    "string": "Итоговая сумма без налога"
+  },
+  "BbCiTr": {
+    "context": "promotion schedule error when the end is at or before the start",
+    "string": "Дата окончания должна быть позже даты начала."
+  },
+  "Bem7D1": {
+    "context": "",
+    "string": "Добавить ссылку"
+  },
+  "Bhp8dq": {
+    "context": "install page overview field",
+    "string": "Идентификатор"
+  },
+  "Br2rWy": {
+    "context": "dialog header and own staff profile top nav button",
+    "string": "Изменить пароль"
+  },
+  "Cnf2FR": {
+    "context": "promotion rule error when a percentage reward has more than 3 decimal places",
+    "string": "Используйте не более 3 знаков после запятой."
+  },
+  "Cv40mP": {
+    "context": "",
+    "string": "Преобразовать в"
+  },
+  "Cz5tnE": {
+    "context": "toast heading when an action got no answer because Saleor could not be reached",
+    "string": "Нет ответа от Saleor"
+  },
+  "D2gFbm": {
+    "context": "button that leaves the can't-reach-Saleor screen for the sign-in form",
+    "string": "Войти с другой учетной записью"
+  },
+  "DAoKyB": {
+    "context": "accessible label for the link that removes the draft order voucher",
+    "string": "Удалить ваучер"
+  },
+  "DSguyW": {
+    "context": "rich text editor, numbered list style",
+    "string": "Нумерованный"
+  },
+  "Dkkmwm": {
+    "context": "",
+    "string": "Полужирный"
+  },
+  "Dm0+LS": {
+    "context": "",
+    "string": "Включение"
+  },
+  "E4hG1d": {
+    "context": "",
+    "string": "Есть выполнения заказов"
+  },
+  "E6m1iT": {
+    "context": "",
+    "string": "Видимо в витрине"
+  },
+  "E71npX": {
+    "context": "Cmd+K search keyword for the share feedback action",
+    "string": "ошибка"
+  },
+  "F/uQnO": {
+    "context": "page title",
+    "string": "Установка нового пароля"
+  },
+  "FS7OtB": {
+    "context": "",
+    "string": "С заголовками"
+  },
+  "G/weiO": {
+    "context": "info title on the install page for an official Saleor app",
+    "string": "Официальное приложение Saleor"
+  },
+  "GHPwJu": {
+    "context": "app author in the install header",
+    "string": "от {author}"
+  },
+  "GWjchd": {
+    "context": "manage app page tab: what is installed",
+    "string": "Детали"
+  },
+  "GuRBiI": {
+    "context": "",
+    "string": "Изменить вариант"
+  },
+  "H/r5m6": {
+    "context": "",
+    "string": "Переместить вниз"
+  },
+  "H11aBC": {
+    "context": "install page connections row: the app URL",
+    "string": "URL приложения"
+  },
+  "H3BSQt": {
+    "context": "",
+    "string": "Форматировать запрос (Shift-Ctrl-P)"
+  },
+  "H6GK2f": {
+    "context": "install page permissions section subtitle",
+    "string": "Что приложение может читать и изменять"
+  },
+  "HDoUL0": {
+    "context": "",
+    "string": "Вставьте токен авторизации (оставьте пустым, чтобы очистить):"
+  },
+  "HMPPjb": {
+    "context": "",
+    "string": "Добавить вкладку"
+  },
+  "HUqG6y": {
+    "context": "",
+    "string": "Через несколько минут вы получите сообщение с инструкциями по сбросу пароля."
+  },
+  "Hrnc+j": {
+    "context": "voucher channel status description when its usage limit is used up",
+    "string": "Лимит использования исчерпан, поэтому ваучер нельзя активировать."
+  },
+  "HtEe9i": {
+    "context": "button that closes the list of the product's variants",
+    "string": "Скрыть список вариантов"
+  },
+  "Humfno": {
+    "context": "",
+    "string": "Дата окончания"
+  },
+  "I5NMJ8": {
+    "context": "",
+    "string": "Ещё"
+  },
+  "IEBd77": {
+    "context": "",
+    "string": "ID оформления заказа"
+  },
+  "IPcSvX": {
+    "context": "connection banner text when requests to the Saleor API get no answer",
+    "string": "Сеанс сохраняется, несохранённые изменения остаются на этой странице. Пробуем переподключиться…"
+  },
+  "Id3pvW": {
+    "context": "",
+    "string": "Введите цитату"
+  },
+  "IeBejt": {
+    "context": "",
+    "string": "Таблица"
+  },
+  "JAcwxt": {
+    "context": "",
+    "string": "Номер заказа"
+  },
+  "JBWS0c": {
+    "context": "",
+    "string": "Ссылка"
+  },
+  "JP4Xv6": {
+    "context": "support link label when Saleor API is unreachable",
+    "string": "Обратитесь в поддержку"
+  },
+  "Jdpg/W": {
+    "context": "toast text when data could not be loaded because the server refused the request, such as a proxy or firewall",
+    "string": "Сервер отклонил запрос (ошибка {status}). Обновите страницу, чтобы повторить попытку."
+  },
+  "K0eCVE": {
+    "context": "button that opens the list of the product's variants",
+    "string": "Показать все варианты"
+  },
+  "K3r6DQ": {
+    "context": "",
+    "string": "Удалить"
+  },
+  "KcQWVG": {
+    "context": "promotion rule dialog helper under the channel when the rule also applies in other channels",
+    "string": "Это правило также действует в {channels}. Здесь можно изменить правило, но не его каналы."
+  },
+  "Km3A5D": {
+    "context": "",
+    "string": "Фильтруется в витрине"
+  },
+  "KqZYkD": {
+    "context": "rich text editor error when no embed service matches the link",
+    "string": "Эту ссылку нельзя встроить"
+  },
+  "Ks0oRH": {
+    "context": "structure (navigation menu) metadata dialog header",
+    "string": "Метаданные структуры"
+  },
+  "L++/M+": {
+    "context": "",
+    "string": "Статус выполнения заказа"
+  },
+  "LUrJwE": {
+    "context": "",
+    "string": "Каналы"
+  },
+  "LYu01+": {
+    "context": "aria-label for password visibility toggle button",
+    "string": "Скрыть пароль"
+  },
+  "LZ+epP": {
+    "context": "toast heading when an action was refused by the server before Saleor handled it, such as a proxy or firewall",
+    "string": "Сервер отклонил запрос (ошибка {status})"
+  },
+  "Lag3AX": {
+    "context": "",
+    "string": "Добавить строку выше"
+  },
+  "M59tVJ": {
+    "context": "",
+    "string": "Подарочная карта Saleor"
+  },
+  "M8Ni/L": {
+    "context": "badge when the store's Saleor version does not match the app's requirement",
+    "string": "Не поддерживается этой версией Saleor"
+  },
+  "N0dWxf": {
+    "context": "support prompt below sign-in card",
+    "string": "Нужна помощь? {contactLink}"
+  },
+  "N4ViQd": {
+    "context": "",
+    "string": "Метаданные выполнений заказов"
+  },
+  "N7TOMQ": {
+    "context": "Cmd+K section heading for help and feedback actions",
+    "string": "Помощь"
+  },
+  "NIynnB": {
+    "context": "",
+    "string": "Текущий пароль"
+  },
+  "NMw7ip": {
+    "context": "aria-label for new password visibility toggle button",
+    "string": "Скрыть пароль"
+  },
+  "NX6phB": {
+    "context": "install page link to the app data privacy page",
+    "string": "Политика конфиденциальности"
+  },
+  "NaDOHw": {
+    "context": "promotion details error toast when an end date cleared before a failed save could not be restored",
+    "string": "Дата окончания была удалена, и вернуть её не удалось. Теперь у акции нет даты окончания."
+  },
+  "NcsgOQ": {
+    "context": "install page overview field",
+    "string": "Требуемая версия Saleor"
+  },
+  "NkXwh3": {
+    "context": "",
+    "string": "Строчные буквы"
+  },
+  "Nr2l21": {
+    "context": "",
+    "string": "Метаданные позиций заказа"
+  },
+  "NzE+Rw": {
+    "context": "icon button on a connection row that copies its URL",
+    "string": "Копировать URL"
+  },
+  "OGi3+i": {
+    "context": "",
+    "string": "Введите что-нибудь"
+  },
+  "OLE34z": {
+    "context": "toast text when data on the page couldn't be loaded because Saleor gave no answer",
+    "string": "Обновите страницу, чтобы повторить попытку."
+  },
+  "OW8fv1": {
+    "context": "shown in the variant list when a search finds nothing",
+    "string": "По вашему запросу варианты не найдены"
+  },
+  "OaCUOK": {
+    "context": "Cmd+K search keyword for the share feedback action",
+    "string": "сообщить о проблеме"
+  },
+  "OeISyb": {
+    "context": "",
+    "string": "Бренд карты"
+  },
+  "OoGGN6": {
+    "context": "status eyebrow when the dashboard can't reach the Saleor API at startup",
+    "string": "Соединение"
+  },
+  "OtP8wL": {
+    "context": "",
+    "string": "Введите подпись"
+  },
+  "Ov45QH": {
+    "context": "promotion metadata dialog header",
+    "string": "Метаданные акции"
+  },
+  "OvAlM0": {
+    "context": "aria-label for password visibility toggle button",
+    "string": "Показать пароль"
+  },
+  "PgVXIr": {
+    "context": "voucher toggle title: one redemption per customer email address",
+    "string": "Одно использование на адрес электронной почты"
+  },
+  "PlEXhw": {
+    "context": "dialog body for sending a password reset link to another staff member",
+    "string": "На адрес {email} будет отправлена ссылка для установки нового пароля. Текущий пароль сотрудника продолжит работать, пока он не установит новый."
+  },
+  "QNTwRh": {
+    "context": "section description",
+    "string": "Юридическое название, адрес и телефон вашей компании. Витрины и приложения могут их показывать; например, приложение Customer Emails использует этот адрес в подписях писем, если его собственное оформление не задаёт другой."
+  },
+  "QOGxSK": {
+    "context": "",
+    "string": "Тип платежа"
+  },
+  "QQR6QN": {
+    "context": "",
+    "string": "Тип нумерации"
+  },
+  "R3aqyA": {
+    "context": "toast description when a voucher save got no answer or a server error, so it may or may not have been saved",
+    "string": "Saleor не подтвердил сохранение. Проверьте, применилось ли изменение, прежде чем повторить попытку."
+  },
+  "R5JuCC": {
+    "context": "connection banner heading when the browser has no network connection",
+    "string": "Нет подключения к сети."
+  },
+  "RBn+PH": {
+    "context": "promotion metadata button title",
+    "string": "Изменить метаданные акции"
+  },
+  "RU32rO": {
+    "context": "dialog header and confirm button for sending a password reset to another staff member",
+    "string": "Отправить ссылку для сброса пароля"
+  },
+  "RqPJRg": {
+    "context": "manage app overview field: installed app version",
+    "string": "Версия"
+  },
+  "Rw7iI7": {
+    "context": "",
+    "string": "Отключить"
+  },
+  "S8DnK6": {
+    "context": "",
+    "string": "Активен"
+  },
+  "SFjTGt": {
+    "context": "eyebrow on password reset confirmation page",
+    "string": "Готово"
+  },
+  "SMMrqV": {
+    "context": "",
+    "string": "Обозреватель документации"
+  },
+  "SZlf9p": {
+    "context": "",
+    "string": "Строчные римские"
+  },
+  "Sj5cr8": {
+    "context": "",
+    "string": "Добавить столбец справа"
+  },
+  "SpCeoK": {
+    "context": "legal footer link to Saleor Terms of Use",
+    "string": "Условия использования"
+  },
+  "TDUfVk": {
+    "context": "",
+    "string": "Начинается"
+  },
+  "TqSTI0": {
+    "context": "",
+    "string": "Включить"
+  },
+  "TwDaYs": {
+    "context": "button that reloads the dashboard to open a page whose code could not be downloaded",
+    "string": "Перезагрузить страницу"
+  },
+  "TxMsgK": {
+    "context": "",
+    "string": "Статус авторизации"
+  },
+  "Tz0M48": {
+    "context": "empty state of the voucher code picker",
+    "string": "В этом канале нет активных ваучеров, соответствующих вашему поиску."
+  },
+  "UCvL1B": {
+    "context": "button that retries reaching the Saleor API",
+    "string": "Повторить"
+  },
+  "UYboES": {
+    "context": "",
+    "string": "Прописные буквы"
+  },
+  "UaKzxa": {
+    "context": "",
+    "string": "Итого с налогом"
+  },
+  "Ugxzyw": {
+    "context": "install page section title",
+    "string": "Права доступа"
+  },
+  "V1oKpF": {
+    "context": "Cmd+K search keyword for the share feedback action",
+    "string": "отзыв"
+  },
+  "V28ees": {
+    "context": "",
+    "string": "Не удалось сохранить перевод"
+  },
+  "VPo7qb": {
+    "context": "accessible label for the store avatar in the sidebar",
+    "string": "Изображение аватара магазина"
+  },
+  "VYdDDs": {
+    "context": "login page subtitle",
+    "string": "Войдите в Saleor Dashboard."
+  },
+  "VfzAVN": {
+    "context": "login page heading",
+    "string": "С возвращением"
+  },
+  "Vh8XXX": {
+    "context": "aria label of the manage app page tabs",
+    "string": "Разделы управления приложением"
+  },
+  "W/V6+Y": {
+    "context": "",
+    "string": "Свернуть"
+  },
+  "W5ROsw": {
+    "context": "install page overview field",
+    "string": "URL манифеста"
+  },
+  "WNW5VT": {
+    "context": "link back to login screen",
+    "string": "Вернуться на страницу авторизации"
+  },
+  "WpKh6Y": {
+    "context": "",
+    "string": "Отключение"
+  },
+  "WpgVrV": {
+    "context": "settings search alias",
+    "string": "снимок резервная копия восстановление тестовые данные заполнение очистка заказов очистка базы данных сброс"
+  },
+  "Wt1+QW": {
+    "context": "error title when the fetched app manifest fails validation",
+    "string": "В манифесте {count, plural, one {# проблема} few {# проблемы} many {# проблем} other {# проблемы}}. Приложение не удалось установить."
+  },
+  "XZggY6": {
+    "context": "badge on an app that is not hosted on the Saleor app domain",
+    "string": "Внешнее приложение"
+  },
+  "XinnPy": {
+    "context": "configuration menu item description for Saleor Cloud snapshots and data",
+    "string": "Создайте резервную копию, восстановите или сбросьте данные этого окружения"
+  },
+  "XokhT2": {
+    "context": "change password dialog, confirm field error",
+    "string": "Пароли не совпадают"
+  },
+  "XtB206": {
+    "context": "",
+    "string": "Метаданные транзакций"
+  },
+  "XtavJs": {
+    "context": "install page connections row: the manifest URL",
+    "string": "Манифест"
+  },
+  "Y5oSsQ": {
+    "context": "toast heading when data on the page couldn't be loaded because Saleor gave no answer",
+    "string": "Не удалось загрузить часть данных"
+  },
+  "YRrwDI": {
+    "context": "",
+    "string": "Использованное время"
+  },
+  "YkuxH+": {
+    "context": "voucher picker option summary for fixed amount vouchers, value is a price",
+    "string": "Скидка {value}"
+  },
+  "YstMl4": {
+    "context": "setup review row description",
+    "string": "Ограничьте общее число погашений или разрешите использование только один раз для каждого адреса электронной почты."
+  },
+  "YvuHIW": {
+    "context": "",
+    "string": "Склад выполнения заказа"
+  },
+  "Z2U8fc": {
+    "context": "voucher toggle description: the limit is per customer email address, not per person",
+    "string": "Каждый адрес электронной почты может активировать этот ваучер один раз, независимо от кода. Тот же человек может активировать ваучер снова с другим адресом, поэтому добавьте общий лимит или одноразовые коды, чтобы ограничить число погашений."
+  },
+  "ZGle+H": {
+    "context": "Cmd+K action that opens the feedback form",
+    "string": "Поделиться отзывом"
+  },
+  "Zqekct": {
+    "context": "",
+    "string": "Заголовок 2"
+  },
+  "aA8bDw": {
+    "context": "",
+    "string": "Текст"
+  },
+  "aLhSVF": {
+    "context": "",
+    "string": "Растянуть изображение"
+  },
+  "aihRBP": {
+    "context": "app version in the install header",
+    "string": "Версия {version}"
+  },
+  "ast9q1": {
+    "context": "",
+    "string": "Статус заказа"
+  },
+  "atzUcB": {
+    "context": "",
+    "string": "Цитата"
+  },
+  "bmhwTj": {
+    "context": "promotion rule error when a fixed reward has decimals but the channel currency has none",
+    "string": "Укажите целую сумму для {currency}."
+  },
+  "bz4Mm+": {
+    "context": "",
+    "string": "Ничего не найдено"
+  },
+  "c5LrvQ": {
+    "context": "install page connections section subtitle",
+    "string": "Где приложение получает данные вашего магазина"
+  },
+  "cITkLK": {
+    "context": "",
+    "string": "Дата регистрации"
+  },
+  "ckIcOY": {
+    "context": "connection banner button that checks the connection to Saleor right away",
+    "string": "Попробовать сейчас"
+  },
+  "cy7gQI": {
+    "context": "button that opens the variant after the open one",
+    "string": "Следующий вариант"
+  },
+  "cy82q5": {
+    "context": "",
+    "string": "Подарочная карта использована"
+  },
+  "dPBzKt": {
+    "context": "tax configuration metadata dialog header naming the channel",
+    "string": "Метаданные налоговой конфигурации: {channelName}"
+  },
+  "dbuT2a": {
+    "context": "promotion rule error when a fixed reward would mix channel currencies",
+    "string": "Фиксированная сумма требует одной валюты, но это правило также применяется в {channels}. Используйте процент."
+  },
+  "dhCfVo": {
+    "context": "dialog title, shown when changing a new promotion's type would remove its rules",
+    "string": "Изменить тип скидки?"
+  },
+  "djJp6c": {
+    "context": "",
+    "string": "История"
+  },
+  "doCCAq": {
+    "context": "",
+    "string": "Маркированный список"
+  },
+  "dwE5UC": {
+    "context": "",
+    "string": "Выберите пароль, который нигде больше не используете."
+  },
+  "e7HYoX": {
+    "context": "structure (navigation menu) details metadata button title",
+    "string": "Изменить метаданные структуры"
+  },
+  "eAVz80": {
+    "context": "",
+    "string": "Не удалось загрузить изображение. Попробуйте другое."
+  },
+  "eLl71O": {
+    "context": "aria-label for new password visibility toggle button",
+    "string": "Показать пароль"
+  },
+  "eZRAbJ": {
+    "context": "",
+    "string": "Нажмите, чтобы удалить"
+  },
+  "ex+q9+": {
+    "context": "",
+    "string": "Изменить адрес"
+  },
+  "f19YrE": {
+    "context": "",
+    "string": "содержит"
+  },
+  "f3NBH+": {
+    "context": "secondary prompt below reset password submit button",
+    "string": "Вспомнили? {loginLink}"
+  },
+  "fE+LP7": {
+    "context": "",
+    "string": "Есть атрибуты варианта"
+  },
+  "fTHhSB": {
+    "context": "",
+    "string": "Новый пароль"
+  },
+  "fw8p+t": {
+    "context": "shown when loading the codes of the chosen voucher failed",
+    "string": "Не удалось загрузить коды ваучера. Выберите ваучер снова, чтобы повторить попытку."
+  },
+  "g2V+es": {
+    "context": "",
+    "string": "Курсив"
+  },
+  "gBOIO2": {
+    "context": "warning title on the install page for an app not hosted by Saleor",
+    "string": "Внешние приложения могут быть опасны"
+  },
+  "gRiKLf": {
+    "context": "",
+    "string": "Приложения"
+  },
+  "gwKrrn": {
+    "context": "badge on an app whose every endpoint is on the Saleor app domain",
+    "string": "Официальное приложение Saleor"
+  },
+  "hE13D/": {
+    "context": "",
+    "string": "Скрыть инструменты редактора"
+  },
+  "haWsfa": {
+    "context": "",
+    "string": "Нажмите, чтобы настроить"
+  },
+  "heAX4q": {
+    "context": "Cmd+K search keyword for the share feedback action",
+    "string": "идея"
+  },
+  "hqzFSf": {
+    "context": "install page permissions section, empty state",
+    "string": "Это приложение не запрашивает никаких прав доступа."
+  },
+  "hvCS1h": {
+    "context": "voucher code input label",
+    "string": "Код ваучера"
+  },
+  "iB3OYW": {
+    "context": "",
+    "string": "Подарочная карта куплена"
+  },
+  "iEb/sR": {
+    "context": "heading when the dashboard can't reach the Saleor API at startup",
+    "string": "Нет связи с Saleor"
+  },
+  "iFsDVR": {
+    "context": "",
+    "string": "Загрузка"
+  },
+  "iJkAkm": {
+    "context": "assign picker, empty list with no matching objects",
+    "string": "Объекты не найдены"
+  },
+  "iMRgMk": {
+    "context": "icon button on a connection row that opens its URL in a new tab",
+    "string": "Открыть в новой вкладке"
+  },
+  "iPQ7zY": {
+    "context": "button that empties the variant search and shows the whole list again",
+    "string": "Очистить поиск"
+  },
+  "iTFALN": {
+    "context": "",
+    "string": "Начальный баланс"
+  },
+  "igPcAg": {
+    "context": "connection banner heading when requests to the Saleor API get no answer",
+    "string": "Нет связи с Saleor."
+  },
+  "iz1ug3": {
+    "context": "rich text editor prompt asking for an image link",
+    "string": "Вставьте ссылку на изображение"
+  },
+  "j7MPFs": {
+    "context": "toast text when an action was refused by the server before Saleor handled it",
+    "string": "Изменение не сохранено."
+  },
+  "jDpCIc": {
+    "context": "metadata dialog, shown instead of the editors when loading failed",
+    "string": "Не удалось загрузить метаданные"
+  },
+  "jT6/da": {
+    "context": "",
+    "string": "Заголовок"
+  },
+  "jarKdD": {
+    "context": "link that swaps the voucher picker for a code text field",
+    "string": "Введите код вручную"
+  },
+  "jfcESt": {
+    "context": "",
+    "string": "Страна доставки"
+  },
+  "jg0Nck": {
+    "context": "toast title when changing own password fails",
+    "string": "Не удалось изменить пароль"
+  },
+  "jlO8Vq": {
+    "context": "manage app page tab: delivery attempts of the app's webhooks",
+    "string": "Доставка вебхуков"
+  },
+  "jp4DrW": {
+    "context": "dialog header for adding a voucher to a draft order",
+    "string": "Добавить ваучер"
+  },
+  "kB6oZD": {
+    "context": "",
+    "string": "Выбрать столбцы"
+  },
+  "kGncRS": {
+    "context": "dialog text; type is the current promotion type, Catalog or Order",
+    "string": "{count, plural, one {# правило, которое вы добавили, работает только} few {# правила, которые вы добавили, работают только} many {# правил, которые вы добавили, работают только} other {# правила, которые вы добавили, работают только}} для скидок типа {type}. Смена типа удаляет {count, plural, one {it} few {them} many {them} other {them}}."
+  },
+  "kW8K+b": {
+    "context": "",
+    "string": "Оплачено:"
+  },
+  "kWXp6p": {
+    "context": "",
+    "string": "Обязательный"
+  },
+  "kYWkbi": {
+    "context": "",
+    "string": "Показать инструменты редактора"
+  },
+  "kt5p0t": {
+    "context": "",
+    "string": "Самовывоз"
+  },
+  "kuYpoI": {
+    "context": "",
+    "string": "Текущий баланс"
+  },
+  "l23D+b": {
+    "context": "address of the Saleor API the dashboard is trying to reach",
+    "string": "Адрес API Saleor: {host}"
+  },
+  "lH8y+X": {
+    "context": "",
+    "string": "Зачёркнутый"
+  },
+  "li/xmq": {
+    "context": "install page connections row hint for the auth token target",
+    "string": "Получает токен доступа вашего магазина"
+  },
+  "lkqy2y": {
+    "context": "shown when every code of the chosen voucher is used up or inactive",
+    "string": "У этого ваучера нет неиспользованных кодов"
+  },
+  "mSR4bJ": {
+    "context": "button on a webhook row that copies its subscription query",
+    "string": "Скопировать подписку"
+  },
+  "mVcNuH": {
+    "context": "badge on a domain that differs from the manifest's domain",
+    "string": "Другой домен"
+  },
+  "mq5U6P": {
+    "context": "GraphiQL sidebar button that opens a panel",
+    "string": "Показать {plugin}"
+  },
+  "mqJjbj": {
+    "context": "explanation when the dashboard can't reach the Saleor API at startup",
+    "string": "Сессия сохраняется, а панель управления продолжает пытаться подключиться."
+  },
+  "n5QvJy": {
+    "context": "",
+    "string": "Дата начала"
+  },
+  "n6WpC1": {
+    "context": "",
+    "string": "Подсказка"
+  },
+  "nGWrzz": {
+    "context": "rich text editor button in an empty embed block",
+    "string": "Добавить встраиваемый блок по ссылке"
+  },
+  "nOk9mh": {
+    "context": "",
+    "string": "Список"
+  },
+  "onvTQK": {
+    "context": "",
+    "string": "Свернуть подробности"
+  },
+  "p4Hbrl": {
+    "context": "Cmd+K search keyword for the share feedback action",
+    "string": "предложение"
+  },
+  "qCHM6u": {
+    "context": "rich text editor button in an empty image block",
+    "string": "Добавить изображение по ссылке"
+  },
+  "qSE4jj": {
+    "context": "toast heading when an action failed because Saleor failed with a server error",
+    "string": "В Saleor возникла проблема (ошибка {status})"
+  },
+  "qfX6ms": {
+    "context": "",
+    "string": "Удалить столбец"
+  },
+  "qlXIKX": {
+    "context": "",
+    "string": "Блок не может быть корректно отображён."
+  },
+  "qvIlFa": {
+    "context": "button that opens the variant before the open one",
+    "string": "Предыдущий вариант"
+  },
+  "qyMjmk": {
+    "context": "",
+    "string": "Редактор запросов"
+  },
+  "rAJe+i": {
+    "context": "",
+    "string": "Ошибка отрисовки расширения"
+  },
+  "rAoOl6": {
+    "context": "voucher picker option summary for percentage vouchers",
+    "string": "Скидка {value}%"
+  },
+  "rBfhy3": {
+    "context": "",
+    "string": "С фоном"
+  },
+  "rKg5l5": {
+    "context": "",
+    "string": "Неизвестный способ оплаты"
+  },
+  "rU4xig": {
+    "context": "",
+    "string": "Нумерованный список"
+  },
+  "rVzp0i": {
+    "context": "",
+    "string": "Без заголовков"
+  },
+  "riqffW": {
+    "context": "",
+    "string": "Объединить фрагменты в запрос (Shift-Ctrl-M)"
+  },
+  "roSQMa": {
+    "context": "install page overview field",
+    "string": "Ссылки"
+  },
+  "rpz4BK": {
+    "context": "toast text when data could not be loaded because the answer was not readable, such as an error page",
+    "string": "Сервер прислал ответ, который панель управления не может прочитать. Обновите страницу, чтобы попробовать снова."
+  },
+  "rrQA6H": {
+    "context": "legal footer link to Saleor Privacy Policy",
+    "string": "Политика конфиденциальности"
+  },
+  "rtmtQa": {
+    "context": "",
+    "string": "Выбрать активную операцию"
+  },
+  "sMubuZ": {
+    "context": "rich text editor prompt asking for a link to embed",
+    "string": "Вставьте ссылку на видео YouTube или Vimeo, запись или другую страницу, которую можно встроить"
+  },
+  "sfF32h": {
+    "context": "support link label below sign-in card",
+    "string": "Связаться с поддержкой"
+  },
+  "shLDoH": {
+    "context": "voucher picker option summary for shipping vouchers",
+    "string": "Бесплатная доставка"
+  },
+  "soCLV+": {
+    "context": "",
+    "string": "Чек-лист"
+  },
+  "sq1btl": {
+    "context": "",
+    "string": "Подпись"
+  },
+  "sqP2Sp": {
+    "context": "aria-label for back button to sign in screen",
+    "string": "Вернуться ко входу"
+  },
+  "stFhe8": {
+    "context": "",
+    "string": "Страна платежного адреса"
+  },
+  "t+3/Tz": {
+    "context": "",
+    "string": "Некорректная дата"
+  },
+  "t+BvXw": {
+    "context": "",
+    "string": "Вставленная ссылка некорректна."
+  },
+  "t5Og1p": {
+    "context": "heading on password reset confirmation page",
+    "string": "Проверьте электронную почту"
+  },
+  "t9Ir1W": {
+    "context": "voucher picker option for a voucher without a name",
+    "string": "Ваучер без названия"
+  },
+  "tEOE/N": {
+    "context": "",
+    "string": "Не помните текущий пароль?"
+  },
+  "tH1Z76": {
+    "context": "install page section title",
+    "string": "Обзор"
+  },
+  "tr0YPg": {
+    "context": "",
+    "string": "Переменные"
+  },
+  "tyssDm": {
+    "context": "",
+    "string": "ID клиента"
+  },
+  "u/3eW3": {
+    "context": "",
+    "string": "Отправить ссылку для сброса"
+  },
+  "uIgWIr": {
+    "context": "",
+    "string": "Выберите язык"
+  },
+  "uRdxRu": {
+    "context": "install page section title",
+    "string": "Вебхуки"
+  },
+  "uW3+xR": {
+    "context": "toast heading when an action got an answer that was not readable, such as an error page",
+    "string": "Неожиданный ответ от сервера"
+  },
+  "uaNMpp": {
+    "context": "",
+    "string": "Числовой"
+  },
+  "usvI6J": {
+    "context": "link in draft order summary that opens the voucher dialog",
+    "string": "Добавить ваучер"
+  },
+  "v15oA0": {
+    "context": "heading shown in place of a page whose code could not be downloaded",
+    "string": "Не удалось открыть эту страницу"
+  },
+  "vEQBIa": {
+    "context": "",
+    "string": "Заголовок 5"
+  },
+  "vMyXdU": {
+    "context": "toast body after sending a password reset link to another staff member",
+    "string": "Сотрудник получит письмо со ссылкой для установки нового пароля. Текущий пароль сотрудника будет действовать до этого."
+  },
+  "vXqbtu": {
+    "context": "rich text editor, bulleted list style",
+    "string": "Маркированный"
+  },
+  "vilKnI": {
+    "context": "rich text editor inline toolbar button that makes the selected link open in a new tab",
+    "string": "Открыть в новой вкладке"
+  },
+  "w19eTC": {
+    "context": "",
+    "string": "Удалить строку"
+  },
+  "w6VwEw": {
+    "context": "label of the voucher picker in the draft order voucher dialog",
+    "string": "Ваучер"
+  },
+  "wFMlsH": {
+    "context": "",
+    "string": "Дата обновления"
+  },
+  "wSZR47": {
+    "context": "",
+    "string": "Отправить"
+  },
+  "wXHLnB": {
+    "context": "place of the open variant among the product's variants, shown next to previous and next buttons, e.g. 3 of 24",
+    "string": "{position} из {total}"
+  },
+  "wmFdws": {
+    "context": "",
+    "string": "Переместить выше"
+  },
+  "wpiMMk": {
+    "context": "install page link to the app support page",
+    "string": "Поддержка"
+  },
+  "wqT5JO": {
+    "context": "",
+    "string": "Прикрепить токен"
+  },
+  "wxcmPB": {
+    "context": "",
+    "string": "По центру"
+  },
+  "wyIZp9": {
+    "context": "",
+    "string": "Начать с"
+  },
+  "xypzXx": {
+    "context": "",
+    "string": "Обозреватель GraphiQL"
+  },
+  "yL6LN/": {
+    "context": "voucher status when its usage limit is used up",
+    "string": "Исчерпан"
+  },
+  "yUvR0h": {
+    "context": "",
+    "string": "Причина возврата средств"
+  },
+  "ypc1po": {
+    "context": "connection banner text when the browser has no network connection",
+    "string": "Сессия сохраняется, а несохранённые изменения остаются на этой странице. Мы восстановим соединение, когда появится сеть."
+  },
+  "ywK9kD": {
+    "context": "",
+    "string": "Текущий пароль неверен"
+  },
+  "z0nB21": {
+    "context": "promotion rule error when a fixed reward has more decimals than the channel currency allows",
+    "string": "Используйте не более {places, plural, one {# знака после запятой} few {# знаков после запятой} many {# знаков после запятой} other {# знака после запятой}} для {currency}."
+  },
+  "zILOYY": {
+    "context": "",
+    "string": "Телефон адреса доставки"
+  },
+  "zL7WfX": {
+    "context": "aria label of the section navigation on the install page",
+    "string": "Разделы манифеста приложения"
+  },
+  "zYlJxn": {
+    "context": "link that swaps the code text field back to the voucher picker",
+    "string": "Поиск ваучеров"
+  },
+  "zZuZ+4": {
+    "context": "install page link to the app homepage",
+    "string": "Главная"
   }
 }
