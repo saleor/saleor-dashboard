@@ -13,9 +13,11 @@ import { type ExtensionInstallFormData, type Manifest } from "../types";
 export const useInstallApp = ({
   getValues,
   manifest,
+  onInstallStarted,
 }: {
   getValues: UseFormGetValues<ExtensionInstallFormData>;
   manifest: Manifest;
+  onInstallStarted: () => void;
 }) => {
   const intl = useIntl();
   const notify = useNotifier();
@@ -31,6 +33,8 @@ export const useInstallApp = ({
       const installationData = data?.appInstall?.appInstallation;
 
       if (data.appInstall?.errors.length === 0) {
+        onInstallStarted();
+
         if (installationData) {
           setActiveInstallations(activeInstallations => [
             ...activeInstallations,

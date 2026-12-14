@@ -1,3 +1,5 @@
+import { urlHost } from "@dashboard/components/ProductAnalytics/sanitizeAnalyticsUrl";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { WindowTitle } from "@dashboard/components/WindowTitle";
 import { ExtensionsUrls } from "@dashboard/extensions/urls";
 import {
@@ -24,6 +26,7 @@ export const AddCustomExtensionWebhook = ({ appId }: CustomAppWebhookCreateProps
   const navigate = useNavigator();
   const notify = useNotifier();
   const intl = useIntl();
+  const { trackEvent } = useAnalytics();
   const { data } = useAppQuery({
     variables: { id: appId, hasManagedAppsPermission: true },
   });
@@ -41,16 +44,17 @@ export const AddCustomExtensionWebhook = ({ appId }: CustomAppWebhookCreateProps
       }
     },
   });
-  const handleSubmit = (data: WebhookFormData) =>
-    extractMutationErrors(
+  const handleSubmit = async (data: WebhookFormData) => {
+    const asyncEvents = data.asyncEvents.includes(WebhookEventTypeAsyncEnum.ANY_EVENTS)
+      ? [WebhookEventTypeAsyncEnum.ANY_EVENTS]
+      : data.asyncEvents;
+    const errors = await extractMutationErrors(
       webhookCreate({
         variables: {
           input: {
             app: appId,
             syncEvents: data.syncEvents,
-            asyncEvents: data.asyncEvents.includes(WebhookEventTypeAsyncEnum.ANY_EVENTS)
-              ? [WebhookEventTypeAsyncEnum.ANY_EVENTS]
-              : data.asyncEvents,
+            asyncEvents,
             isActive: data.isActive,
             name: data.name,
             secretKey: data.secretKey,
@@ -61,6 +65,19 @@ export const AddCustomExtensionWebhook = ({ appId }: CustomAppWebhookCreateProps
         },
       }),
     );
+
+    trackEvent("custom_extension_webhook_created", {
+      async_events: asyncEvents,
+      sync_events: data.syncEvents,
+      // Never the headers themselves: they carry bearer tokens.
+      has_custom_headers: !!data.customHeaders && data.customHeaders !== "{}",
+      has_subscription_query: !!data.subscriptionQuery,
+      target_host: urlHost(data.targetUrl),
+      result: errors.length === 0 ? "success" : "error",
+    });
+
+    return errors;
+  };
 
   return (
     <>

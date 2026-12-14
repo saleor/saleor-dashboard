@@ -4,9 +4,11 @@ import SearchInput from "@dashboard/components/AppLayout/ListFilters/components/
 import { TopNav } from "@dashboard/components/AppLayout/TopNav";
 import { DashboardCard } from "@dashboard/components/Card";
 import { ListPageLayout } from "@dashboard/components/Layouts/List/Root";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { EXTENSIONS_DOCS_URL } from "@dashboard/links";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { Info } from "lucide-react";
+import { useEffect } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { headerTitles, messages } from "../../messages";
@@ -17,6 +19,15 @@ import { useExtensionsFilter } from "./hooks/useExtenstionsFilter";
 
 export const ExploreExtensions = () => {
   const intl = useIntl();
+  const { trackEvent } = useAnalytics();
+
+  useEffect(
+    function trackExploreViewed() {
+      trackEvent("extensions_explore_viewed");
+    },
+    [trackEvent],
+  );
+
   const { extensions, loading, error, isFallback } = useExploreExtensions();
   const extensionsHelpLabel = intl.formatMessage(contextualLinks.extensions, {
     extensions: intl.formatMessage(contextualLinks.extensionsDocs),

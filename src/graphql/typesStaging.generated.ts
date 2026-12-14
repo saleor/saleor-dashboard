@@ -276,17 +276,9 @@ export enum AppErrorCode {
 }
 
 export type AppExtensionFilterInput = {
-  /**
-   * Plain-text mount name (case insensitive)
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Plain-text mount name (case insensitive) */
   mountName?: InputMaybe<Array<Scalars['String']['input']>>;
-  /**
-   * Plain-text target name (case insensitive)
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Plain-text target name (case insensitive) */
   targetName?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -557,8 +549,6 @@ export type AttributeCreateInput = {
    * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
    *
    * A maximum of 100 reference types can be specified.
-   *
-   * Added in Saleor 3.22.
    */
   referenceTypes?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** Internal representation of an attribute name. */
@@ -725,8 +715,6 @@ export type AttributeUpdateInput = {
    * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
    *
    * A maximum of 100 reference types can be specified.
-   *
-   * Added in Saleor 3.22.
    */
   referenceTypes?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** IDs of values to be removed from this attribute. */
@@ -806,11 +794,7 @@ export type AttributeValueInput = {
   numeric?: InputMaybe<Scalars['String']['input']>;
   /** Plain text content. */
   plainText?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * ID of the referenced entity for single reference attribute.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** ID of the referenced entity for single reference attribute. */
   reference?: InputMaybe<Scalars['ID']['input']>;
   /** List of entity IDs that will be used as references. */
   references?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -903,6 +887,12 @@ export type AttributeWhereInput = {
   /** A list of conditions of which at least one must be met. */
   OR?: InputMaybe<Array<AttributeWhereInput>>;
   entityType?: InputMaybe<AttributeEntityTypeEnumFilterInput>;
+  /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   inCategory?: InputMaybe<Scalars['ID']['input']>;
   inCollection?: InputMaybe<Scalars['ID']['input']>;
@@ -940,11 +930,7 @@ export type BulkAttributeValueInput = {
   numeric?: InputMaybe<Scalars['String']['input']>;
   /** Plain text content. */
   plainText?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * ID of the referenced entity for single reference attribute.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** ID of the referenced entity for single reference attribute. */
   reference?: InputMaybe<Scalars['ID']['input']>;
   /** List of entity IDs that will be used as references. */
   references?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -1424,11 +1410,7 @@ export type CheckoutSettingsInput = {
    * Added in Saleor 3.23.
    */
   allowLegacyGiftCardUse?: InputMaybe<Scalars['Boolean']['input']>;
-  /**
-   * Settings for automatic completion of fully paid checkouts.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Settings for automatic completion of fully paid checkouts. */
   automaticCompletion?: InputMaybe<CheckoutAutoCompleteInput>;
   /**
    * Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `authorize_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount.
@@ -2891,6 +2873,23 @@ export type ExternalNotificationTriggerInput = {
   /** The list of customers or orders node IDs that will be serialized and included in the notification payload. */
   ids: Array<Scalars['ID']['input']>;
 };
+
+/**
+ * Type of an object that can be looked up by its external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+export enum ExternalReferenceTypeEnum {
+  ATTRIBUTE = 'ATTRIBUTE',
+  CATEGORY = 'CATEGORY',
+  COLLECTION = 'COLLECTION',
+  ORDER = 'ORDER',
+  PRODUCT = 'PRODUCT',
+  PRODUCT_VARIANT = 'PRODUCT_VARIANT',
+  PROMOTION = 'PROMOTION',
+  VOUCHER = 'VOUCHER',
+  WAREHOUSE = 'WAREHOUSE'
+}
 
 export enum FileTypesEnum {
   CSV = 'CSV',
@@ -5649,11 +5648,7 @@ export type OrderGrantRefundCreateInput = {
   lines?: InputMaybe<Array<OrderGrantRefundCreateLineInput>>;
   /** Reason of the granted refund. */
   reason?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * ID of a `Page` (Model) to reference in reason.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** ID of a `Page` (Model) to reference in reason. */
   reasonReference?: InputMaybe<Scalars['ID']['input']>;
   /**
    * The ID of the transaction item related to the granted refund. If `amount` provided in the input, the transaction.chargedAmount needs to be equal or greater than provided `amount`.If `amount` is not provided in the input and calculated automatically by Saleor, the `min(calculatedAmount, transaction.chargedAmount)` will be used. Field required starting from Saleor 3.21.
@@ -5705,11 +5700,7 @@ export type OrderGrantRefundUpdateInput = {
   grantRefundForShipping?: InputMaybe<Scalars['Boolean']['input']>;
   /** Reason of the granted refund. */
   reason?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * ID of a `Page` (Model) to reference in reason.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** ID of a `Page` (Model) to reference in reason. */
   reasonReference?: InputMaybe<Scalars['ID']['input']>;
   /** Lines to remove from granted refund. */
   removeLines?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -5965,11 +5956,7 @@ export enum OrderSortField {
   PAYMENT = 'PAYMENT',
   /** Sort orders by rank. Note: This option is available only with the `search` filter. */
   RANK = 'RANK',
-  /**
-   * Sort orders by order status.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Sort orders by order status. */
   STATUS = 'STATUS'
 }
 
@@ -6435,11 +6422,7 @@ export type PaymentMethodDetailsFilterInput = {
   type?: InputMaybe<PaymentMethodTypeEnumFilterInput>;
 };
 
-/**
- * Details of the payment method used for the transaction. One of `card`, `other`, or `giftCard` is required.
- *
- * Added in Saleor 3.22.
- */
+/** Details of the payment method used for the transaction. One of `card`, `other`, or `giftCard` is required. */
 export type PaymentMethodDetailsInput = {
   /** Details of the card payment method used for the transaction. */
   card?: InputMaybe<CardPaymentMethodDetailsInput>;
@@ -7032,6 +7015,12 @@ export type ProductInput = {
 export type ProductMediaCreateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
   /** Represents an image file in a multipart request. */
   image?: InputMaybe<Scalars['Upload']['input']>;
   /** Represents an URL to an external media. */
@@ -7065,6 +7054,12 @@ export enum ProductMediaType {
 export type ProductMediaUpdateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductOrder = {
@@ -7471,12 +7466,14 @@ export type ProductVariantWhereInput = {
   AND?: InputMaybe<Array<ProductVariantWhereInput>>;
   /** A list of conditions of which at least one must be met. */
   OR?: InputMaybe<Array<ProductVariantWhereInput>>;
-  /**
-   * Filter by attributes associated with the variant.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Filter by attributes associated with the variant. */
   attributes?: InputMaybe<Array<AssignedAttributeWhereInput>>;
+  /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   metadata?: InputMaybe<Array<MetadataFilter>>;
   /** Filter by product SKU. */
@@ -7658,8 +7655,14 @@ export type PromotionRuleCreateInput = {
    * Note: this API is currently in Feature Preview and can be subject to changes at later point.
    */
   orderPredicate?: InputMaybe<OrderPredicateInput>;
-  /** The ID of the promotion that rule belongs to. */
-  promotion: Scalars['ID']['input'];
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
+  promotion?: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * External ID of the promotion that rule belongs to.
+   *
+   * Added in Saleor 3.23.
+   */
+  promotionExternalReference?: InputMaybe<Scalars['String']['input']>;
   /**
    * Defines the reward type of the promotion rule.
    *
@@ -7877,11 +7880,7 @@ export enum RefundSettingsErrorCode {
 }
 
 export type RefundSettingsUpdateInput = {
-  /**
-   * The ID of a model type, that will be used to reference refund reasons. All models with of this type will be accepted as refund reasons.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** The ID of a model type, that will be used to reference refund reasons. All models with of this type will be accepted as refund reasons. */
   refundReasonReferenceType: Scalars['ID']['input'];
 };
 
@@ -8215,11 +8214,7 @@ export type ShopSettingsInput = {
    * Added in Saleor 3.23.
    */
   passwordLoginMode?: InputMaybe<PasswordLoginModeEnum>;
-  /**
-   * When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned. */
   preserveAllAddressFields?: InputMaybe<Scalars['Boolean']['input']>;
   /**
    * Shop private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
@@ -8241,8 +8236,6 @@ export type ShopSettingsInput = {
   useLegacyShippingZoneStockAvailability?: InputMaybe<Scalars['Boolean']['input']>;
   /**
    * Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent.
-   *
-   * Added in Saleor 3.22.
    * @deprecated Field no longer supported
    */
   useLegacyUpdateWebhookEmission?: InputMaybe<Scalars['Boolean']['input']>;
@@ -8692,11 +8685,7 @@ export type TransactionCreateInput = {
   metadata?: InputMaybe<Array<MetadataInput>>;
   /** Payment name of the transaction. */
   name?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * Details of the payment method used for the transaction.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Details of the payment method used for the transaction. */
   paymentMethodDetails?: InputMaybe<PaymentMethodDetailsInput>;
   /**
    * Payment private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
@@ -8803,11 +8792,7 @@ export type TransactionFilterInput = {
   metadata?: InputMaybe<MetadataFilterInput>;
   /** Filter by payment method details used to pay for the order. */
   paymentMethodDetails?: InputMaybe<PaymentMethodDetailsFilterInput>;
-  /**
-   * Filter by PSP reference of transactions.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Filter by PSP reference of transactions. */
   pspReference?: InputMaybe<StringFilterInput>;
 };
 
@@ -8935,11 +8920,7 @@ export type TransactionUpdateInput = {
   metadata?: InputMaybe<Array<MetadataInput>>;
   /** Payment name of the transaction. */
   name?: InputMaybe<Scalars['String']['input']>;
-  /**
-   * Details of the payment method used for the transaction.
-   *
-   * Added in Saleor 3.22.
-   */
+  /** Details of the payment method used for the transaction. */
   paymentMethodDetails?: InputMaybe<PaymentMethodDetailsInput>;
   /**
    * Payment private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.

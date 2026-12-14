@@ -1,3 +1,4 @@
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { ExtensionsUrls } from "@dashboard/extensions/urls";
 import { AppErrorCode, type PermissionEnum, useAppCreateMutation } from "@dashboard/graphql";
 import useNavigator from "@dashboard/hooks/useNavigator";
@@ -19,6 +20,7 @@ export const useHandleCreateAppSubmit = ({
   const notify = useNotifier();
 
   const navigate = useNavigator();
+  const { trackEvent } = useAnalytics();
 
   const [createApp] = useAppCreateMutation({
     onCompleted: data => {
@@ -90,15 +92,21 @@ export const useHandleCreateAppSubmit = ({
   });
 
   const submitCreateApp: SubmitHandler<CustomExtensionFormData> = async data => {
-    await createApp({
+    const permissions = Object.entries(data.permissions)
+      .filter(([_, value]) => value)
+      .map(([key]) => key as PermissionEnum);
+    const result = await createApp({
       variables: {
         input: {
           name: data.appName,
-          permissions: Object.entries(data.permissions)
-            .filter(([_, value]) => value)
-            .map(([key]) => key as PermissionEnum),
+          permissions,
         },
       },
+    });
+
+    trackEvent("custom_extension_created", {
+      permission_count: permissions.length,
+      result: result.data?.appCreate?.errors?.length === 0 ? "success" : "error",
     });
   };
 

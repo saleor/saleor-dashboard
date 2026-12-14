@@ -576,8 +576,24 @@ export type AttributeCreateInput = {
   inputType?: InputMaybe<AttributeInputTypeEnum>;
   /** Whether the attribute is for variants only. */
   isVariantOnly?: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Fields required to update the attribute metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Name of an attribute displayed in the interface. */
   name: Scalars['String']['input'];
+  /**
+   * Fields required to update the attribute private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /**
    * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
    *
@@ -803,8 +819,24 @@ export type AttributeUpdateInput = {
   filterableInStorefront?: InputMaybe<Scalars['Boolean']['input']>;
   /** Whether the attribute is for variants only. */
   isVariantOnly?: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Fields required to update the attribute metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Name of an attribute displayed in the interface. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the attribute private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /**
    * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
    *
@@ -992,6 +1024,12 @@ export type AttributeWhereInput = {
   /** A list of conditions of which at least one must be met. */
   OR?: InputMaybe<Array<AttributeWhereInput>>;
   entityType?: InputMaybe<AttributeEntityTypeEnumFilterInput>;
+  /**
+   * Filter by external reference.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<StringFilterInput>;
   /**
    * Whether the attribute can be filtered in dashboard.
    * @deprecated This flag is not used by Saleor. Keep the logic in the dashboard or use `Attribute` metadata instead.
@@ -3067,6 +3105,23 @@ export type ExternalNotificationTriggerInput = {
   /** The list of customers or orders node IDs that will be serialized and included in the notification payload. */
   ids: Array<Scalars['ID']['input']>;
 };
+
+/**
+ * Type of an object that can be looked up by its external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+export enum ExternalReferenceTypeEnum {
+  ATTRIBUTE = 'ATTRIBUTE',
+  CATEGORY = 'CATEGORY',
+  COLLECTION = 'COLLECTION',
+  ORDER = 'ORDER',
+  PRODUCT = 'PRODUCT',
+  PRODUCT_VARIANT = 'PRODUCT_VARIANT',
+  PROMOTION = 'PROMOTION',
+  VOUCHER = 'VOUCHER',
+  WAREHOUSE = 'WAREHOUSE'
+}
 
 export enum FileTypesEnum {
   CSV = 'CSV',
@@ -7313,6 +7368,12 @@ export type ProductInput = {
 export type ProductMediaCreateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
   /** Represents an image file in a multipart request. */
   image?: InputMaybe<Scalars['Upload']['input']>;
   /** Represents an URL to an external media. */
@@ -7346,6 +7407,12 @@ export enum ProductMediaType {
 export type ProductMediaUpdateInput = {
   /** Alt text for a product media. */
   alt?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * External ID of this product media.
+   *
+   * Added in Saleor 3.23.
+   */
+  externalReference?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductOrder = {
@@ -7922,8 +7989,24 @@ export type PromotionCreateInput = {
    * Added in Saleor 3.23.
    */
   externalReference?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the promotion metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Promotion name. */
   name: Scalars['String']['input'];
+  /**
+   * Fields required to update the promotion private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /** List of promotion rules. */
   rules?: InputMaybe<Array<PromotionRuleInput>>;
   /** The start date of the promotion in ISO 8601 format. */
@@ -7989,8 +8072,14 @@ export type PromotionRuleCreateInput = {
    * Note: this API is currently in Feature Preview and can be subject to changes at later point.
    */
   orderPredicate?: InputMaybe<OrderPredicateInput>;
-  /** The ID of the promotion that rule belongs to. */
-  promotion: Scalars['ID']['input'];
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
+  promotion?: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * External ID of the promotion that rule belongs to.
+   *
+   * Added in Saleor 3.23.
+   */
+  promotionExternalReference?: InputMaybe<Scalars['String']['input']>;
   /**
    * Defines the reward type of the promotion rule.
    *
@@ -8180,8 +8269,24 @@ export type PromotionUpdateInput = {
    * Added in Saleor 3.23.
    */
   externalReference?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the promotion metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Promotion name. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the promotion private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /** The start date of the promotion in ISO 8601 format. */
   startDate?: InputMaybe<Scalars['DateTime']['input']>;
 };
@@ -9604,12 +9709,28 @@ export type VoucherInput = {
    * Added in Saleor 3.23.
    */
   externalReference?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the voucher metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Minimal quantity of checkout items required to apply the voucher. */
   minCheckoutItemsQuantity?: InputMaybe<Scalars['Int']['input']>;
   /** Voucher name. */
   name?: InputMaybe<Scalars['String']['input']>;
   /** Voucher can be used only by staff user. */
   onlyForStaff?: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Fields required to update the voucher private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /** Products discounted by the voucher. */
   products?: InputMaybe<Array<Scalars['ID']['input']>>;
   /**
@@ -9697,8 +9818,24 @@ export type WarehouseCreateInput = {
   email?: InputMaybe<Scalars['String']['input']>;
   /** External ID of the warehouse. */
   externalReference?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the warehouse metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Warehouse name. */
   name: Scalars['String']['input'];
+  /**
+   * Fields required to update the warehouse private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /**
    * Shipping zones supported by the warehouse.
    * @deprecated Providing the zone ids will raise a ValidationError.
@@ -9750,8 +9887,24 @@ export type WarehouseUpdateInput = {
   externalReference?: InputMaybe<Scalars['String']['input']>;
   /** Visibility of warehouse stocks. */
   isPrivate?: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Fields required to update the warehouse metadata. Can be read by any API client authorized to read the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  metadata?: InputMaybe<Array<MetadataInput>>;
   /** Warehouse name. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * Fields required to update the warehouse private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+   *
+   * Warning: never store sensitive information, including financial data such as credit card details.
+   *
+   * Added in Saleor 3.23.
+   */
+  privateMetadata?: InputMaybe<Array<MetadataInput>>;
   /** Warehouse slug. */
   slug?: InputMaybe<Scalars['String']['input']>;
 };

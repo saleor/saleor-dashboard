@@ -7,7 +7,10 @@ import { SidebarUnpinButton } from "./components/SidebarUnpinButton";
 import { FAVORITES_TARGET_ID } from "./constants";
 import { type ResolvedNavigationPin } from "./types";
 
-const toMenuItem = (pin: ResolvedNavigationPin): SidebarMenuItem => ({
+const toMenuItem = (
+  pin: ResolvedNavigationPin,
+  onPinOpened?: (pin: ResolvedNavigationPin) => void,
+): SidebarMenuItem => ({
   id: `navigation-pin-${pin.target}-${pin.id}`,
   label: pin.name,
   url: pageListUrlWithPageType({ id: pin.id }),
@@ -15,6 +18,7 @@ const toMenuItem = (pin: ResolvedNavigationPin): SidebarMenuItem => ({
   // Without this a user who cannot open the model list would get a link that bounces them.
   permissions: [PermissionEnum.MANAGE_PAGES],
   type: "item",
+  onClick: onPinOpened ? () => onPinOpened(pin) : undefined,
   // Organization pins are not the viewer's to remove — they are managed from the model list.
   endAdornment:
     pin.scope === "user" ? <SidebarUnpinButton pinId={pin.id} pinName={pin.name} /> : undefined,
@@ -23,6 +27,7 @@ const toMenuItem = (pin: ResolvedNavigationPin): SidebarMenuItem => ({
 interface InjectOptions {
   favoritesLabel: string;
   favoritesIcon: SidebarMenuItem["icon"];
+  onPinOpened?: (pin: ResolvedNavigationPin) => void;
 }
 
 /**
@@ -33,7 +38,7 @@ interface InjectOptions {
 export const injectNavigationPins = (
   menuItems: SidebarMenuItem[],
   pins: ResolvedNavigationPin[],
-  { favoritesLabel, favoritesIcon }: InjectOptions,
+  { favoritesLabel, favoritesIcon, onPinOpened }: InjectOptions,
 ): SidebarMenuItem[] => {
   if (pins.length === 0) {
     return menuItems;
@@ -57,7 +62,7 @@ export const injectNavigationPins = (
       type: "itemGroup" as const,
       children: [
         ...children.slice(0, insertAt),
-        ...sectionPins.map(toMenuItem),
+        ...sectionPins.map(pin => toMenuItem(pin, onPinOpened)),
         ...children.slice(insertAt),
       ],
     };
@@ -80,7 +85,7 @@ export const injectNavigationPins = (
     type: "itemGroup",
     // A favorites section that starts collapsed defeats the point of pinning.
     defaultExpanded: true,
-    children: favoritePins.map(toMenuItem),
+    children: favoritePins.map(pin => toMenuItem(pin, onPinOpened)),
   };
 
   return [favorites, ...withSectionPins];

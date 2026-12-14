@@ -7,6 +7,8 @@ import { useInstallApp } from "./hooks/useInstallApp";
 import { InstallCustomExtension } from "./InstallCustomExtension";
 import { type Manifest } from "./types";
 
+const mockTrackEvent = jest.fn();
+
 jest.mock("react-router-dom", () => ({
   Link: jest.fn(({ children }) => <div>{children}</div>),
 }));
@@ -16,6 +18,9 @@ jest.mock("@dashboard/theme/hook", () => ({
 
 jest.mock("./hooks/useFetchManifest");
 jest.mock("./hooks/useInstallApp");
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
 jest.mock("@dashboard/components/Savebar");
 
 jest.useFakeTimers();

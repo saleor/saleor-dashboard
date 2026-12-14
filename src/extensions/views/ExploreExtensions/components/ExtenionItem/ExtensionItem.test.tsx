@@ -4,6 +4,12 @@ import type * as React from "react";
 
 import { ExtensionItem } from "./ExtenionItem";
 
+const mockTrackEvent = jest.fn();
+
+jest.mock("@dashboard/components/ProductAnalytics/useAnalytics", () => ({
+  useAnalytics: (): { trackEvent: jest.Mock } => ({ trackEvent: mockTrackEvent }),
+}));
+
 jest.mock("@dashboard/hooks/useNavigator", () => ({
   __esModule: true,
   default: jest.fn(() => jest.fn()),

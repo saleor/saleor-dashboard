@@ -93,6 +93,7 @@ describe("useExtensionPreferences", () => {
     );
     expect(mockTrackEvent).toHaveBeenCalledWith("extension_preference_changed", {
       action: "hide",
+      app_identifier: "a",
       extension_origin: "unknown",
       mount: "unknown",
       result: "success",

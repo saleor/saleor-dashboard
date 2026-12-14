@@ -7,6 +7,7 @@ describe("getNavigationPinChangedProperties", () => {
       action: "pin",
       result: "success",
       scope: "organization",
+      source: "model_list",
       target: "modeling",
     });
 
@@ -15,6 +16,7 @@ describe("getNavigationPinChangedProperties", () => {
       action: "pin",
       result: "success",
       scope: "organization",
+      source: "model_list",
       target: "modeling",
     });
     expect(result).not.toHaveProperty("modelTypeId");

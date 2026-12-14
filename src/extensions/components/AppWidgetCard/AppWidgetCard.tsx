@@ -1,8 +1,10 @@
 import { DashboardCard } from "@dashboard/components/Card";
 import { Link } from "@dashboard/components/Link";
+import { useAnalytics } from "@dashboard/components/ProductAnalytics/useAnalytics";
 import { AppAvatar } from "@dashboard/extensions/components/AppAvatar/AppAvatar";
 import { widgetMessages } from "@dashboard/extensions/messages";
 import { ExtensionsUrls } from "@dashboard/extensions/urls";
+import { getAppWidgetLinkClickedProperties } from "@dashboard/extensions/widgetAnalytics";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { type ReactNode } from "react";
@@ -30,6 +32,7 @@ export const AppWidgetCard = ({
 }: AppWidgetCardProps) => {
   const navigate = useNavigator();
   const intl = useIntl();
+  const { trackEvent } = useAnalytics();
   const logo = extension.app.brand?.logo.default;
   const appPageUrl = ExtensionsUrls.resolveViewManifestExtensionUrl(extension.app.id, {});
   const fallbackTitle = intl.formatMessage(widgetMessages.fallbackTitle);
@@ -57,7 +60,13 @@ export const AppWidgetCard = ({
             aria-label={ariaLabel}
             title={tooltipTitle}
             data-test-id="app-widget-card-header-link"
-            onClick={() => navigate(appPageUrl)}
+            onClick={() => {
+              trackEvent(
+                "app_widget_link_clicked",
+                getAppWidgetLinkClickedProperties(extension, "widget_header"),
+              );
+              navigate(appPageUrl);
+            }}
           >
             <AppAvatar
               variant="plain"

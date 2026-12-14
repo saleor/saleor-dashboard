@@ -21,6 +21,7 @@ interface AnalyticsPreferenceKeyInput extends PreferenceKeyInput {
 
 interface ExtensionPreferenceAnalyticsProperties {
   action: "hide" | "pin" | "show" | "unpin";
+  app_identifier: string;
   extension_origin: "saleor" | "third_party" | "unknown";
   mount: string;
   surface: ExtensionPreferenceSurface;
@@ -160,6 +161,7 @@ export const useExtensionPreferences = (
       preferencesRef.current = setPreferenceInMap(preferencesRef.current, key, next);
       pendingAnalyticsEventsRef.current.push({
         action,
+        app_identifier: extension.app.identifier ?? "unknown",
         extension_origin:
           extension.isSaleorOfficial === undefined
             ? "unknown"

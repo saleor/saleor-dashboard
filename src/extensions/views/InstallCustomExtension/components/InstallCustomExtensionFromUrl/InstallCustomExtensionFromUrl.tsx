@@ -16,6 +16,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import { previousPagePath } from "../../consts";
 import { useFetchManifest } from "../../hooks/useFetchManifest";
+import { useInstallAnalytics } from "../../hooks/useInstallAnalytics";
 import { useInstallApp } from "../../hooks/useInstallApp";
 import { useInstallChecks } from "../../hooks/useInstallChecks";
 import { useLoadQueryParamsToForm } from "../../hooks/useLoadQueryParamsToForm";
@@ -62,12 +63,20 @@ export const InstallCustomExtensionFromUrl = ({
     params,
   });
 
+  const checks = useInstallChecks({ manifest, manifestUrl: lastFetchedManifestUrl });
+
+  const { trackInstallStarted } = useInstallAnalytics({
+    source: "link",
+    manifest,
+    manifestUrl: lastFetchedManifestUrl,
+    canInstall: checks.canInstall,
+  });
+
   const { submitInstallApp, isSubmittingInstallation } = useInstallApp({
     getValues,
     manifest,
+    onInstallStarted: trackInstallStarted,
   });
-
-  const checks = useInstallChecks({ manifest, manifestUrl: lastFetchedManifestUrl });
 
   return (
     <DetailPageLayout gridTemplateColumns={1}>
