@@ -4815,8 +4815,24 @@ export type OptionalAttributeCreateInput = {
   inputType?: AttributeCreateInput['inputType'] | undefined;
   /** Whether the attribute is for variants only. */
   isVariantOnly?: AttributeCreateInput['isVariantOnly'] | undefined;
+  /**
+ * Fields required to update the attribute metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Name of an attribute displayed in the interface. */
   name?: AttributeCreateInput['name'] | undefined;
+  /**
+ * Fields required to update the attribute private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
  * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
  *
@@ -5236,8 +5252,24 @@ export type OptionalAttributeUpdateInput = {
   filterableInStorefront?: AttributeUpdateInput['filterableInStorefront'] | undefined;
   /** Whether the attribute is for variants only. */
   isVariantOnly?: AttributeUpdateInput['isVariantOnly'] | undefined;
+  /**
+ * Fields required to update the attribute metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Name of an attribute displayed in the interface. */
   name?: AttributeUpdateInput['name'] | undefined;
+  /**
+ * Fields required to update the attribute private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
  * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
  *
@@ -5974,6 +6006,12 @@ export type OptionalAttributeWhereInput = {
   /** A list of conditions of which at least one must be met. */
   OR?: Maybe<OptionalAttributeWhereInput[]> | undefined;
   entityType?: Maybe<OptionalAttributeEntityTypeEnumFilterInput> | undefined;
+  /**
+ * Filter by external reference.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: Maybe<OptionalStringFilterInput> | undefined;
   /** Whether the attribute can be filtered in dashboard. */
   filterableInDashboard?: AttributeWhereInput['filterableInDashboard'] | undefined;
   ids?: AttributeWhereInput['ids'] | undefined;
@@ -26247,6 +26285,12 @@ export type OptionalProductMedia = {
   __typename?: 'ProductMedia';
   /** The alt text of the media. */
   alt?: ProductMedia['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMedia['externalReference'] | undefined;
   /** The unique ID of the product media. */
   id?: ProductMedia['id'] | undefined;
   /** List of public metadata items. Can be accessed without permissions. */
@@ -26350,6 +26394,12 @@ export type OptionalProductMediaCreateInput = {
   __typename?: 'ProductMediaCreateInput';
   /** Alt text for a product media. */
   alt?: ProductMediaCreateInput['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMediaCreateInput['externalReference'] | undefined;
   /** Represents an image file in a multipart request. */
   image?: ProductMediaCreateInput['image'] | undefined;
   /** Represents an URL to an external media. */
@@ -26627,6 +26677,12 @@ export type OptionalProductMediaUpdateInput = {
   __typename?: 'ProductMediaUpdateInput';
   /** Alt text for a product media. */
   alt?: ProductMediaUpdateInput['alt'] | undefined;
+  /**
+ * External ID of this product media.
+ *
+ * Added in Saleor 3.23.
+ */
+  externalReference?: ProductMediaUpdateInput['externalReference'] | undefined;
 };
 
 /**
@@ -29141,8 +29197,24 @@ export type OptionalPromotionCreateInput = {
  * Added in Saleor 3.23.
  */
   externalReference?: PromotionCreateInput['externalReference'] | undefined;
+  /**
+ * Fields required to update the promotion metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Promotion name. */
   name?: PromotionCreateInput['name'] | undefined;
+  /**
+ * Fields required to update the promotion private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** List of promotion rules. */
   rules?: Maybe<OptionalPromotionRuleInput[]> | undefined;
   /** The start date of the promotion in ISO 8601 format. */
@@ -29511,8 +29583,14 @@ export type OptionalPromotionRuleCreateInput = {
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderPredicate?: Maybe<OptionalOrderPredicateInput> | undefined;
-  /** The ID of the promotion that rule belongs to. */
+  /** The ID of the promotion that rule belongs to. Required unless `promotionExternalReference` is provided. */
   promotion?: PromotionRuleCreateInput['promotion'] | undefined;
+  /**
+ * External ID of the promotion that rule belongs to.
+ *
+ * Added in Saleor 3.23.
+ */
+  promotionExternalReference?: PromotionRuleCreateInput['promotionExternalReference'] | undefined;
   /**
  * Defines the reward type of the promotion rule.
  *
@@ -30275,8 +30353,24 @@ export type OptionalPromotionUpdateInput = {
  * Added in Saleor 3.23.
  */
   externalReference?: PromotionUpdateInput['externalReference'] | undefined;
+  /**
+ * Fields required to update the promotion metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Promotion name. */
   name?: PromotionUpdateInput['name'] | undefined;
+  /**
+ * Fields required to update the promotion private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** The start date of the promotion in ISO 8601 format. */
   startDate?: PromotionUpdateInput['startDate'] | undefined;
 };
@@ -34156,6 +34250,18 @@ export type OptionalStockBulkResult = {
   errors?: Maybe<OptionalStockBulkUpdateError[]> | undefined;
   /** Stock data. */
   stock?: Maybe<OptionalStock> | undefined;
+  /**
+ * Variant external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+ *
+ * Added in Saleor 3.23.
+ */
+  variantExternalReference?: StockBulkResult['variantExternalReference'] | undefined;
+  /**
+ * Warehouse external reference provided in the corresponding input row. Returned also when the row failed, so the result can be matched with the input.
+ *
+ * Added in Saleor 3.23.
+ */
+  warehouseExternalReference?: StockBulkResult['warehouseExternalReference'] | undefined;
 };
 
 /**
@@ -38213,12 +38319,28 @@ export type OptionalVoucherInput = {
  * Added in Saleor 3.23.
  */
   externalReference?: VoucherInput['externalReference'] | undefined;
+  /**
+ * Fields required to update the voucher metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Minimal quantity of checkout items required to apply the voucher. */
   minCheckoutItemsQuantity?: VoucherInput['minCheckoutItemsQuantity'] | undefined;
   /** Voucher name. */
   name?: VoucherInput['name'] | undefined;
   /** Voucher can be used only by staff user. */
   onlyForStaff?: VoucherInput['onlyForStaff'] | undefined;
+  /**
+ * Fields required to update the voucher private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Products discounted by the voucher. */
   products?: VoucherInput['products'] | undefined;
   /**
@@ -38590,8 +38712,24 @@ export type OptionalWarehouseCreateInput = {
   email?: WarehouseCreateInput['email'] | undefined;
   /** External ID of the warehouse. */
   externalReference?: WarehouseCreateInput['externalReference'] | undefined;
+  /**
+ * Fields required to update the warehouse metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Warehouse name. */
   name?: WarehouseCreateInput['name'] | undefined;
+  /**
+ * Fields required to update the warehouse private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Shipping zones supported by the warehouse. */
   shippingZones?: WarehouseCreateInput['shippingZones'] | undefined;
   /** Warehouse slug. */
@@ -38865,8 +39003,24 @@ export type OptionalWarehouseUpdateInput = {
   externalReference?: WarehouseUpdateInput['externalReference'] | undefined;
   /** Visibility of warehouse stocks. */
   isPrivate?: WarehouseUpdateInput['isPrivate'] | undefined;
+  /**
+ * Fields required to update the warehouse metadata. Can be read by any API client authorized to read the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Warehouse name. */
   name?: WarehouseUpdateInput['name'] | undefined;
+  /**
+ * Fields required to update the warehouse private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
+ *
+ * Warning: never store sensitive information, including financial data such as credit card details.
+ *
+ * Added in Saleor 3.23.
+ */
+  privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Warehouse slug. */
   slug?: WarehouseUpdateInput['slug'] | undefined;
 };
