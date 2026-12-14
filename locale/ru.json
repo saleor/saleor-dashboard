@@ -138,10 +138,11 @@
   },
   "4qe6hO": {
     "context": "product stock, section header",
-    "string": "Инвентарь"
+    "string": "Склад"
   },
   "vuKrlW": {
-    "string": "Наличие"
+    "context": "",
+    "string": "Запас"
   },
   "YFQBs1": {
     "context": "product availability date label",
@@ -1218,7 +1219,8 @@
     "string": "Адрес доставки"
   },
   "3d1RXL": {
-    "string": "У этого клиента еще нет адресов"
+    "context": "",
+    "string": "У этого клиента ещё нет адресов"
   },
   "biVFKU": {
     "context": "subsection header",
@@ -1747,7 +1749,7 @@
   },
   "KqbfFa": {
     "context": "expiry date selection info message",
-    "string": "Можно задать срок действия подарочных карт по истечении определённого времени после покупки. Учтите, что в некоторых странах срок действия подарочных карт запрещён законом."
+    "string": "Можно задать срок действия подарочных карт по истечении определенного времени после покупки. Учтите, что в некоторых странах срок действия подарочных карт запрещен законом."
   },
   "1J/bhZ": {
     "context": "expiry date section header",
@@ -1767,7 +1769,7 @@
   },
   "fLhj3a": {
     "context": "gift card history message",
-    "string": "Срок действия подарочной карты обновлён"
+    "string": "Срок действия подарочной карты обновлен"
   },
   "jDovoJ": {
     "context": "gift card history message",
@@ -1815,11 +1817,11 @@
   },
   "Zj/7QZ": {
     "context": "details title",
-    "string": "Подробности"
+    "string": "Детали"
   },
   "//k1GX": {
     "context": "expired on label",
-    "string": "Истёк {date}"
+    "string": "Истек {date}"
   },
   "Jo01VZ": {
     "context": "bought by label",
@@ -2072,7 +2074,7 @@
   },
   "lzdvwp": {
     "context": "field is optional",
-    "string": "По желанию"
+    "string": "Необязательно"
   },
   "Ta9j04": {
     "context": "orders section name",
@@ -2096,7 +2098,7 @@
   },
   "D4W/LE": {
     "context": "dialog header",
-    "string": "Изменить адрес выставления счёта клиента"
+    "string": "Изменить адрес выставления счета клиента"
   },
   "RzDYi8": {
     "context": "checkbox label",
@@ -2164,7 +2166,7 @@
   },
   "uD93er": {
     "context": "dialog header",
-    "string": "Изменённый клиент"
+    "string": "Измененный клиент"
   },
   "VrFy8e": {
     "string": "Нет заметок от клиента"
@@ -2403,7 +2405,7 @@
   },
   "ubasgL": {
     "context": "order history message",
-    "string": "Заказ был подтверждён"
+    "string": "Заказ был подтвержден"
   },
   "2yV+s8": {
     "context": "order history message",
@@ -2431,7 +2433,7 @@
   },
   "D3WUc/": {
     "context": "order history message",
-    "string": "Заказ возвращён средствами: {refundedBy}"
+    "string": "Заказ возвращен средствами: {refundedBy}"
   },
   "PcPMjC": {
     "context": "order history message",
@@ -2663,7 +2665,7 @@
   },
   "i56GGQ": {
     "context": "order refund amount",
-    "string": "Стоимость заменённых товаров"
+    "string": "Стоимость замененных товаров"
   },
   "bgO+7G": {
     "context": "order return amount button",
@@ -2775,7 +2777,7 @@
   },
   "XQBVEJ": {
     "context": "order return error description when cannot refund",
-    "string": "Возникла проблема при возврате средств за товары. Средства за товары не возвращены. Попробуйте еще раз."
+    "string": "Возникла проблема при возврате средств за товары. Средства за товары не возвращены. Попробуйте ещё раз."
   },
   "l9Lwjh": {
     "context": "order return error title when cannot refund",
@@ -2818,7 +2820,7 @@
   },
   "26BKkX": {
     "context": "order status",
-    "string": "Частично возвращён"
+    "string": "Частично возвращен"
   },
   "6D+yYX": {
     "string": "Статус платежа"
@@ -3061,7 +3063,7 @@
   },
   "ve/Sph": {
     "context": "there are more elements of list that are hidden",
-    "string": "и еще {number}"
+    "string": "и ещё {number}"
   },
   "64aYF0": {
     "context": "informations about product organization, header",
@@ -3657,7 +3659,7 @@
   },
   "+do3gl": {
     "context": "input helper text",
-    "string": "Это число задаёт количество товаров в позиции оформления заказа, которое можно купить. Настройку можно переопределить для каждого варианта. Если значение не заполнено, ограничений нет."
+    "string": "Это число задает количество товаров в позиции оформления заказа, которое можно купить. Настройку можно переопределить для каждого варианта. Если значение не заполнено, ограничений нет."
   },
   "QclvqG": {
     "context": "input label",
@@ -3845,7 +3847,8 @@
     "string": "Распродажи"
   },
   "etP0+D": {
-    "string": "Купоны"
+    "context": "",
+    "string": "Ваучеры"
   },
   "ikRuLs": {
     "context": "translation progress",
@@ -3908,7 +3911,7 @@
   },
   "+x84Ji": {
     "context": "order status",
-    "string": "Не подтверждён"
+    "string": "Не подтвержден"
   },
   "vN3qdA": {
     "context": "button",
@@ -4256,7 +4259,7 @@
   },
   "+470FM": {
     "context": "voucher status expired",
-    "string": "Истёк"
+    "string": "Истек"
   },
   "+BeaTn": {
     "context": "voucher detail menu, reopens the Finish setting up this voucher card after dismiss",
@@ -4308,7 +4311,7 @@
   },
   "+SYLEL": {
     "context": "refunded fulfillment, section header",
-    "string": "Возвращены средства"
+    "string": "Возвращено"
   },
   "+SlRlz": {
     "context": "attribute entity type helper in embedded create form",
@@ -4320,7 +4323,7 @@
   },
   "+VC8bY": {
     "context": "channel payments mark as paid title",
-    "string": "«Отметить как оплаченный» создаёт"
+    "string": "«Отметить как оплаченный» создает"
   },
   "+Vvntt": {
     "context": "channel order setting description for gift cards",
@@ -4504,7 +4507,7 @@
   },
   "/DzBc6": {
     "context": "section description",
-    "string": "Стратегия задаёт предпочтительные склады для распределения запаса и резервирования."
+    "string": "Стратегия задает предпочтительные склады для распределения запаса и резервирования."
   },
   "/FYtVx": {
     "context": "review row title",
@@ -4552,7 +4555,7 @@
   },
   "/S1aL9": {
     "context": "dialog header",
-    "string": "Управление закреплёнными разделами организации"
+    "string": "Управление закрепленными разделами организации"
   },
   "/U8FUp": {
     "context": "",
@@ -4596,11 +4599,11 @@
   },
   "/mtpmv": {
     "context": "channel payments setting description for transaction flow",
-    "string": "Что платёжные приложения должны делать при оформлении заказа."
+    "string": "Что платежные приложения должны делать при оформлении заказа."
   },
   "/n3uYt": {
     "context": "channel inventory allocation option description",
-    "string": "Берёт запас с первого склада в списке, затем переходит к следующим. Используйте, если одно местоположение должно всегда отгружаться первым."
+    "string": "Берет запас с первого склада в списке, затем переходит к следующим. Используйте, если одно местоположение должно всегда отгружаться первым."
   },
   "/nZy6A": {
     "context": "page subtitle",
@@ -4692,7 +4695,7 @@
   },
   "07l721": {
     "context": "product type has-variants toggle description",
-    "string": "Включите, чтобы продавать несколько версий товара, например разных размеров или цветов. Когда параметр выключен, Saleor всё равно создаёт один вариант."
+    "string": "Включите, чтобы продавать несколько версий товара, например разных размеров или цветов. Когда параметр выключен, Saleor всё равно создает один вариант."
   },
   "07nmyw": {
     "context": "quick pick label for United States, Canada, and Mexico",
@@ -4768,7 +4771,7 @@
   },
   "0R1EEd": {
     "context": "staff notification description",
-    "string": "Отправляется пользователям из {alertsLink}, когда клиент завершает оформление заказа. Черновики заказов, завершённые в панели администратора, не учитываются."
+    "string": "Отправляется пользователям из {alertsLink}, когда клиент завершает оформление заказа. Черновики заказов, завершенные в панели администратора, не учитываются."
   },
   "0Sq+Ey": {
     "context": "button opening the model type icon picker",
@@ -4812,7 +4815,7 @@
   },
   "0a93bd": {
     "context": "success message after unassigning attributes from a model type",
-    "string": "Тип модели обновлён"
+    "string": "Тип модели обновлен"
   },
   "0aPT4I": {
     "context": "warehouse setup checklist title",
@@ -4860,7 +4863,7 @@
   },
   "0ix6PR": {
     "context": "",
-    "string": "Заказ отменён"
+    "string": "Заказ отменен"
   },
   "0j4/kV": {
     "context": "discount reason input label",
@@ -4888,7 +4891,7 @@
   },
   "0rdBWd": {
     "context": "voucher redemptions schedule status when ended",
-    "string": "Период погашения завершён {date}."
+    "string": "Период погашения завершен {date}."
   },
   "0tk2Vm": {
     "context": "staff emails settings page title",
@@ -4904,7 +4907,7 @@
   },
   "0xMUfd": {
     "context": "",
-    "string": "По запросу \"{query}\" ничего не найдено"
+    "string": "По запросу «{query}» ничего не найдено"
   },
   "1/bAgt": {
     "context": "discount type fixed",
@@ -4960,7 +4963,7 @@
   },
   "1BjZBQ": {
     "context": "save button disabled tooltip on shipping rate create",
-    "string": "Задайте цены для назначенных каналов, чтобы сохранить"
+    "string": "Укажите цены для назначенных каналов, чтобы сохранить"
   },
   "1H+V6k": {
     "context": "error message",
@@ -5040,7 +5043,7 @@
   },
   "1jGDif": {
     "context": "voucher fixed amount spreadsheet paste hint",
-    "string": "Можно вставить данные из таблицы. Выделите поле и вставьте столбец значений, чтобы заполнить суммы по всему списку."
+    "string": "Можно вставить данные из таблицы. Выберите поле и вставьте столбец значений, чтобы заполнить суммы по списку."
   },
   "1m5f0E": {
     "context": "product detail page menu, opens product type configuration",
@@ -5176,7 +5179,7 @@
   },
   "2eZn56": {
     "context": "customer gift cards empty state placeholder",
-    "string": "Этот клиент еще не погасил ни одной подарочной карты. Новые карты появятся здесь после использования при оформлении заказа."
+    "string": "Этот клиент ещё не погасил ни одной подарочной карты. Новые карты появятся здесь после использования при оформлении заказа."
   },
   "2enMlh": {
     "context": "voucher scope tile title",
@@ -5372,7 +5375,7 @@
   },
   "3Yn1Qe": {
     "context": "create shipping for channel",
-    "string": "Создать доставку"
+    "string": "Создать способ доставки"
   },
   "3a5wL8": {
     "context": "",
@@ -5476,7 +5479,7 @@
   },
   "43QkTW": {
     "context": "Transaction capture button - charge preauthorized transaction amount",
-    "string": "Списать"
+    "string": "Списание"
   },
   "43USpF": {
     "context": "settings search alias",
@@ -5688,7 +5691,7 @@
   },
   "5JUEIh": {
     "context": "field label, refund amount",
-    "string": "Сумма возврата"
+    "string": "Сумма возврата средств"
   },
   "5KS3f4": {
     "context": "",
@@ -5880,7 +5883,7 @@
   },
   "62h68f": {
     "context": "channel delivery create dropdown item",
-    "string": "Создать доставку"
+    "string": "Создать способ доставки"
   },
   "62nsdy": {
     "context": "",
@@ -5900,7 +5903,7 @@
   },
   "66ZnLi": {
     "context": "cannot cancel order dialog explanation",
-    "string": "Для этого заказа все еще созданы выполнения заказов. Сначала отмените выполнения заказов, затем отмените заказ."
+    "string": "Для этого заказа все ещё созданы выполнения заказов. Сначала отмените выполнения заказов, затем отмените заказ."
   },
   "68Wuv1": {
     "context": "search results",
@@ -5920,7 +5923,7 @@
   },
   "6GLJUd": {
     "context": "error toast when deleting a staff notification recipient fails",
-    "string": "Не удалось удалить получателя. Попробуйте еще раз."
+    "string": "Не удалось удалить получателя. Попробуйте ещё раз."
   },
   "6GTAm2": {
     "context": "order history message",
@@ -5972,7 +5975,7 @@
   },
   "6SL46U": {
     "context": "",
-    "string": "автор: {author}"
+    "string": "от {author}"
   },
   "6ScZk5": {
     "context": "order transaction refund summary disabled shipping tooltip content",
@@ -6020,7 +6023,7 @@
   },
   "6ZnMfQ": {
     "context": "card header and checkbox label",
-    "string": "Использовать устаревший учет запасов по зонам доставки"
+    "string": "Использовать устаревший учёт запасов по зонам доставки"
   },
   "6ZubLQ": {
     "context": "",
@@ -6088,7 +6091,7 @@
   },
   "6mdMYB": {
     "context": "account settings empty state action, opens the models list",
-    "string": "Посмотреть модели"
+    "string": "Показать модели"
   },
   "6orx1c": {
     "context": "",
@@ -6240,7 +6243,7 @@
   },
   "7JlauX": {
     "context": "",
-    "string": "Изучить"
+    "string": "Обзор"
   },
   "7L3jpR": {
     "context": "notifications settings hub title",
@@ -6408,7 +6411,7 @@
   },
   "8Cve4h": {
     "context": "checkbox label",
-    "string": "Отправить клиенту письмо о выполнении заказа"
+    "string": "Отправлять клиенту письмо о выполнении заказа"
   },
   "8F9Nsz": {
     "context": "channel inventory assign CTA short label",
@@ -6432,7 +6435,7 @@
   },
   "8JEG80": {
     "context": "warning when authorized is less than total",
-    "string": "Оставшейся авторизации не хватает на покрытие остатка. Для {shortfall} потребуется отдельный платёж."
+    "string": "Оставшейся авторизации не хватает на покрытие остатка. Для {shortfall} потребуется отдельный платеж."
   },
   "8JpLUB": {
     "context": "warehouse channels assign dialog",
@@ -6504,7 +6507,7 @@
   },
   "8a7vg2": {
     "context": "",
-    "string": "Сотрудник приглашён"
+    "string": "Сотрудник приглашен"
   },
   "8aZT0W": {
     "context": "Save composition segment for warehouse name and email",
@@ -6512,7 +6515,7 @@
   },
   "8cQf6w": {
     "context": "dialog description when navigating away from dirty variants grid",
-    "string": "Сохраните или отмените несохранённые изменения вариантов перед продолжением. Новые строки необходимо сохранить, прежде чем можно будет искать или перейти на другую страницу."
+    "string": "Сохраните или отмените несохраненные изменения вариантов перед продолжением. Новые строки необходимо сохранить, прежде чем можно будет искать или перейти на другую страницу."
   },
   "8jgfPX": {
     "context": "automatic completion disabled info message",
@@ -6824,7 +6827,7 @@
   },
   "9uqfGj": {
     "context": "",
-    "string": "Вариант обновлён"
+    "string": "Вариант обновлен"
   },
   "9vKIIg": {
     "context": "assign warehouse dialog search placeholder",
@@ -6836,7 +6839,7 @@
   },
   "A+g/VP": {
     "context": "",
-    "string": "Несохранённый пресет"
+    "string": "Несохраненный пресет"
   },
   "A/BBdr": {
     "context": "bulk publish stock disabled without channel warehouses",
@@ -6864,7 +6867,7 @@
   },
   "A6eUgr": {
     "context": "hides the PDP schematic for all product types until restored from the page menu",
-    "string": "Скрыть"
+    "string": "Закрыть"
   },
   "A6mmoM": {
     "context": "Reassurance under verification badge when API reports stock but the channel has no shipping zones in direct mode",
@@ -6956,7 +6959,7 @@
   },
   "AS39WJ": {
     "context": "success toast after assigning products; category is a singular FK so assign moves",
-    "string": "Товар перенесён в эту категорию"
+    "string": "Товар перенесен в эту категорию"
   },
   "AULKso": {
     "context": "voucher discount scope section hint",
@@ -6992,7 +6995,7 @@
   },
   "Ad9EZ1": {
     "context": "",
-    "string": "Товар обновлён"
+    "string": "Товар обновлен"
   },
   "AdOnH8": {
     "context": "order value restrictions helper",
@@ -7088,7 +7091,7 @@
   },
   "B5/YE0": {
     "context": "",
-    "string": "Профиль обновлён"
+    "string": "Профиль обновлен"
   },
   "B77MSl": {
     "context": "empty state for variant attributes on a product type",
@@ -7252,7 +7255,7 @@
   },
   "BhLnBj": {
     "context": "bulk publish review warning about variants left without a channel listing",
-    "string": "{count, plural, one {# вариант не имеет здесь цены и остаётся неразмещённым} few {# варианта не имеют здесь цены и остаются неразмещёнными} many {# вариантов не имеют здесь цены и остаются неразмещёнными} other {# варианта не имеют здесь цены и остаются неразмещёнными}}. Укажите цену, чтобы опубликовать {count, plural, one {it} few {them} many {them} other {them}}."
+    "string": "{count, plural, one {# вариант не имеет здесь цены и остается неразмещенным} few {# варианта не имеют здесь цены и остаются неразмещенными} many {# вариантов не имеют здесь цены и остаются неразмещенными} other {# варианта не имеют здесь цены и остаются неразмещенными}}. Укажите цену, чтобы опубликовать {count, plural, one {it} few {them} many {them} other {them}}."
   },
   "BikTYV": {
     "context": "Collection is visible in channel without scheduled date",
@@ -7280,11 +7283,11 @@
   },
   "BrRGIJ": {
     "context": "Tooltip body for the direct-stock-mode-only badge in the webhook event picker. Quotes the exact label of the toggle on the site-settings page so the admin recognizes it when they click through.",
-    "string": "Срабатывает только пока в настройках сайта отключён параметр «Использовать устаревшую доступность запасов в зонах доставки». Иначе подписка не создаёт доставок."
+    "string": "Срабатывает только пока в настройках сайта отключен параметр «Использовать устаревшую доступность запасов в зонах доставки». Иначе подписка не создает доставок."
   },
   "BtsJ+e": {
     "context": "empty state message when no login method is available",
-    "string": "Вход по паролю отключён. Обратитесь к администратору, чтобы настроить внешний способ аутентификации или включить вход по паролю."
+    "string": "Вход по паролю отключен. Обратитесь к администратору, чтобы настроить внешний способ аутентификации или включить вход по паролю."
   },
   "BvGp1I": {
     "context": "",
@@ -7308,7 +7311,7 @@
   },
   "ByYtFB": {
     "context": "",
-    "string": "Токен недействителен или истёк. Проверьте токен в URL"
+    "string": "Токен недействителен или истек. Проверьте токен в URL"
   },
   "Byk4pC": {
     "context": "unit after expireOrdersAfter input",
@@ -7384,7 +7387,7 @@
   },
   "C7n+ew": {
     "context": "address removed from a customer's address book, success toast",
-    "string": "Адрес удалён"
+    "string": "Адрес удален"
   },
   "C87+/n": {
     "context": "button to select all product media items",
@@ -7392,7 +7395,7 @@
   },
   "C9+sei": {
     "context": "channel payment gateways section subtitle",
-    "string": "Платёжные приложения отвечают за учётные данные провайдера и обработку платежей при оформлении заказа. Настройки платежей канала выше определяют поведение списания и авторизации."
+    "string": "Платежные приложения отвечают за учетные данные провайдера и обработку платежей при оформлении заказа. Настройки платежей канала выше определяют поведение списания и авторизации."
   },
   "C9cgck": {
     "context": "",
@@ -7400,7 +7403,7 @@
   },
   "CCjH3M": {
     "context": "",
-    "string": "Настройки возвратов средств"
+    "string": "Настройки возвратов средств и товаров"
   },
   "CFG1Ix": {
     "context": "shipping zone",
@@ -7456,7 +7459,7 @@
   },
   "CQTTke": {
     "context": "",
-    "string": "Запрос возврата средств отправлен платёжному провайдеру"
+    "string": "Запрос возврата средств отправлен платежному провайдеру"
   },
   "CTASiY": {
     "context": "gift card resend dialog email field label",
@@ -7500,7 +7503,7 @@
   },
   "CfuWsg": {
     "context": "mark as paid payment option description",
-    "string": "Устаревший объект, сохранённый для устаревших платёжных плагинов."
+    "string": "Устаревший объект, сохраненный для устаревших платежных плагинов."
   },
   "Cganz5": {
     "context": "configuration section name for orders and fulfillment settings",
@@ -7532,7 +7535,7 @@
   },
   "Cmu1M8": {
     "context": "Product cannot be purchased by customers",
-    "string": "Недоступен для покупки"
+    "string": "Нельзя купить"
   },
   "CmxKIg": {
     "context": "window title",
@@ -7548,7 +7551,7 @@
   },
   "CnDveJ": {
     "context": "Save composition segment for product type name and kind",
-    "string": "Общее"
+    "string": "общие"
   },
   "CrY98m": {
     "context": "button, marks order as paid (legacy payments)",
@@ -7592,7 +7595,7 @@
   },
   "D+Nw8P": {
     "context": "customer email verification status",
-    "string": "Не подтверждён"
+    "string": "Не подтвержден"
   },
   "D+OuoX": {
     "context": "setup task description when stock missing",
@@ -7640,11 +7643,11 @@
   },
   "DAdjTt": {
     "context": "warehouse delete dialog when the channel count is known and above zero",
-    "string": "Он будет удалён из {count, plural, one {# канала} few {# каналов} many {# каналов} other {# каналов}}."
+    "string": "Он будет удален из {count, plural, one {# канала} few {# каналов} many {# каналов} other {# каналов}}."
   },
   "DBuWYc": {
     "context": "voucher list status after end date",
-    "string": "Завершён"
+    "string": "Завершен"
   },
   "DDYrvn": {
     "context": "",
@@ -7740,7 +7743,7 @@
   },
   "E+n6Pt": {
     "context": "",
-    "string": "Права доступа не изменятся. Панель управления перенаправит на страницу расширения и сообщит ему, что запрос отклонён."
+    "string": "Права доступа не изменятся. Панель управления перенаправит на страницу расширения и сообщит ему, что запрос отклонен."
   },
   "E+nSVG": {
     "context": "",
@@ -7836,7 +7839,7 @@
   },
   "EVHRls": {
     "context": "channel details section nav item",
-    "string": "Общее"
+    "string": "Общие"
   },
   "EXqb2l": {
     "context": "",
@@ -7888,7 +7891,7 @@
   },
   "Eli6K6": {
     "context": "Expanded help for channel setup",
-    "string": "Saleor продаёт через каналы (например, рынки). Каждому каналу нужен склад и доставка, если вы её осуществляете, прежде чем клиенты смогут оформить заказ."
+    "string": "Saleor продает через каналы (например, рынки). Каждому каналу нужен склад и доставка, если вы её осуществляете, прежде чем клиенты смогут оформить заказ."
   },
   "Em4Fzl": {
     "context": "bulk publish price validation",
@@ -7928,7 +7931,7 @@
   },
   "EyIpfs": {
     "context": "mark as paid transaction option description",
-    "string": "Подходит для современных платёжных приложений. Выбирайте этот вариант, если вы всё ещё используете устаревшие платёжные плагины."
+    "string": "Подходит для современных платежных приложений. Выбирайте этот вариант, если вы всё ещё используете устаревшие платежные плагины."
   },
   "F/JMp6": {
     "context": "authorize status full",
@@ -8156,7 +8159,7 @@
   },
   "FpcXEj": {
     "context": "collection background image alt text field helper",
-    "string": "Опишите изображение для программ экранного доступа, например «Летняя баннерная реклама с изображением пляжа.»"
+    "string": "Опишите изображение для программ экранного доступа, например: «Баннер летней распродажи с пляжем»."
   },
   "Ftz7VI": {
     "context": "input label, transaction amount",
@@ -8172,7 +8175,7 @@
   },
   "Fwt3tF": {
     "context": "Save composition segment for dirty channel availability (publish, AFP, listings, add/remove)",
-    "string": "{count, plural, one {# канал изменён} few {# канала изменено} many {# каналов изменено} other {# канала изменено}}"
+    "string": "{count, plural, one {# канал изменен} few {# канала изменено} many {# каналов изменено} other {# канала изменено}}"
   },
   "Fx7aD4": {
     "context": "bulk publish stock single warehouse radio description",
@@ -8324,7 +8327,7 @@
   },
   "GVGaij": {
     "context": "",
-    "string": "Тип модели обновлён"
+    "string": "Тип модели обновлен"
   },
   "GXxpRA": {
     "context": "channel detail title secondary meta after status pill",
@@ -8412,7 +8415,7 @@
   },
   "GuYTfQ": {
     "context": "card description",
-    "string": "Расширьте или ограничьте разрешения расширения для доступа к определенной части системы Saleor."
+    "string": "Расширьте или ограничьте разрешения расширения для доступа к отдельным частям системы Saleor."
   },
   "GufXy5": {
     "context": "",
@@ -8644,7 +8647,7 @@
   },
   "Hwp65F": {
     "context": "",
-    "string": "Черновик завершён"
+    "string": "Черновик завершен"
   },
   "HyMpO2": {
     "context": "",
@@ -8740,7 +8743,7 @@
   },
   "IEkGwG": {
     "context": "success message after unassigning attributes from a product type",
-    "string": "Тип товара обновлён"
+    "string": "Тип товара обновлен"
   },
   "IH3Xn2": {
     "context": "Banner title after partial product save failure",
@@ -8816,11 +8819,11 @@
   },
   "IW4YT7": {
     "context": "delete app",
-    "string": "Удаление этого расширения приведёт к отказу от его установки. Если вы оплачиваете подписку на расширение, не забудьте отписаться от него в Saleor Marketplace."
+    "string": "Удаление этого расширения приведет к отказу от его установки. Если вы оплачиваете подписку на расширение, не забудьте отписаться от него в Saleor Marketplace."
   },
   "IWP25U": {
     "context": "",
-    "string": "Невозможно оформить подтверждённый возврат средств по этому заказу. Ни в одной из транзакций сумма не была авторизована или списана."
+    "string": "Невозможно оформить подтвержденный возврат средств по этому заказу. Ни в одной из транзакций сумма не была авторизована или списана."
   },
   "IX6V42": {
     "context": "order line price override reason",
@@ -8864,7 +8867,7 @@
   },
   "Io6O//": {
     "context": "setup review row title for installed payment apps",
-    "string": "Платёжные шлюзы"
+    "string": "Платежные шлюзы"
   },
   "IqFUJl": {
     "context": "",
@@ -8972,7 +8975,7 @@
   },
   "JSr+vB": {
     "context": "settings search alias",
-    "string": "неподтверждённые"
+    "string": "неподтвержденные"
   },
   "JTjg1r": {
     "context": "onboarding step title",
@@ -8988,11 +8991,11 @@
   },
   "JUx8L3": {
     "context": "variant attribute row switch when shoppers do not pick this attribute",
-    "string": "Выбор варианта отключён"
+    "string": "Выбор варианта отключен"
   },
   "JV3DcT": {
     "context": "success notification when product media gallery order is saved",
-    "string": "Порядок медиа обновлён"
+    "string": "Порядок медиа обновлен"
   },
   "JW+A2b": {
     "context": "shipping zone warehouses collapsed in the default stock mode",
@@ -9192,7 +9195,7 @@
   },
   "KYMCYg": {
     "context": "",
-    "string": "Тариф доставки удалён"
+    "string": "Тариф доставки удален"
   },
   "KYtsk7": {
     "context": "transaction refund card label in line expanded panel",
@@ -9200,7 +9203,7 @@
   },
   "Kb8Mdm": {
     "context": "channel payment gateways section title",
-    "string": "Платёжные шлюзы"
+    "string": "Платежные шлюзы"
   },
   "KehG2Y": {
     "context": "variable chips legend",
@@ -9208,7 +9211,7 @@
   },
   "Kf/GoV": {
     "context": "order return reason card, reason textarea label",
-    "string": "Комментарий с причиной"
+    "string": "Комментарий к причине"
   },
   "Kfuqfq": {
     "context": "transfer funds button",
@@ -9220,7 +9223,7 @@
   },
   "KgabNG": {
     "context": "bulk publish product already listed badge",
-    "string": "Уже размещён"
+    "string": "Уже размещен"
   },
   "Kk84F1": {
     "context": "success toast description after saving a customer type change",
@@ -9264,7 +9267,7 @@
   },
   "KwvZpP": {
     "context": "zero payment apps status",
-    "string": "Нет платёжных приложений"
+    "string": "Нет платежных приложений"
   },
   "Kx56FE": {
     "context": "customer recent orders table column: sales channel",
@@ -9280,7 +9283,7 @@
   },
   "KzpsXH": {
     "context": "fallback when transaction refund failure has no provider message",
-    "string": "Платёжный провайдер не завершил этот возврат средств. Откройте возврат средств, чтобы изучить его и повторить попытку."
+    "string": "Платежный провайдер не завершил этот возврат средств. Откройте возврат средств, чтобы изучить его и повторить попытку."
   },
   "L/ZbnW": {
     "context": "fulfillment status waiting for approval",
@@ -9320,7 +9323,7 @@
   },
   "LCHIys": {
     "context": "channel delivery card header when no zones",
-    "string": "Необходимо для продажи"
+    "string": "Необходимо для продаж"
   },
   "LCNVrx": {
     "context": "inline link label to customer emails / SMTP app",
@@ -9340,7 +9343,7 @@
   },
   "LJPHdt": {
     "context": "cancelled fulfillment, section header",
-    "string": "Возвращено и отправлено обратно"
+    "string": "Возвращены средства и товар"
   },
   "LJqVaO": {
     "context": "automatic completion cut-off date earlier warning message",
@@ -9504,11 +9507,11 @@
   },
   "M3xQ+S": {
     "context": "PDP schematic label for product attributes on the storefront",
-    "string": "Сведения о товаре"
+    "string": "Детали товара"
   },
   "M61TN/": {
     "context": "product type shippable",
-    "string": "Доставляемый"
+    "string": "Доступен для доставки"
   },
   "M6mWHL": {
     "context": "tooltip helper text",
@@ -9516,7 +9519,7 @@
   },
   "M8ME4X": {
     "context": "shown under expire orders when auto-confirm is enabled",
-    "string": "Пока включён параметр {autoConfirm}, это не действует: заказы сразу становятся {unfulfilled} и никогда не достигают состояния {unconfirmed}, к которому относится это правило."
+    "string": "Пока включен параметр {autoConfirm}, это не действует: заказы сразу становятся {unfulfilled} и никогда не достигают состояния {unconfirmed}, к которому относится это правило."
   },
   "M8sTdd": {
     "context": "bulk publish review table stock column",
@@ -9528,7 +9531,7 @@
   },
   "MB+UTU": {
     "context": "collapse canceled fulfillments in timeline view",
-    "string": "Скрыть отменённые отправления"
+    "string": "Скрыть отмененные отгрузки"
   },
   "MDLYPO": {
     "context": "fallback widget title when extension label and app name are missing",
@@ -9544,7 +9547,7 @@
   },
   "MFPCsL": {
     "context": "expand canceled fulfillments in timeline view",
-    "string": "Показать {count, plural, one {# отменённую отправку} few {# отменённые отправления} many {# отменённых отправлений} other {# отменённых отправлений}}"
+    "string": "Показать {count, plural, one {# отмененную отгрузку} few {# отмененные отгрузки} many {# отмененных отгрузок} other {# отмененных отгрузок}}"
   },
   "MFPmoe": {
     "context": "channel list setup hint",
@@ -9556,7 +9559,7 @@
   },
   "MFirbo": {
     "context": "Button label to dismiss all problems for an app",
-    "string": "Скрыть все проблемы, сообщённые приложением"
+    "string": "Скрыть все проблемы, сообщенные приложением"
   },
   "MH1qA1": {
     "context": "",
@@ -9676,7 +9679,7 @@
   },
   "MqF/Kg": {
     "context": "dialog content",
-    "string": "Убедитесь, что хотите аннулировать этот платёж?"
+    "string": "Убедитесь, что хотите аннулировать этот платеж?"
   },
   "MqFTyz": {
     "context": "product type detail cogs menu, opens the delete-confirmation dialog",
@@ -9700,7 +9703,7 @@
   },
   "MzXzjL": {
     "context": "",
-    "string": "Склад удалён"
+    "string": "Склад удален"
   },
   "N+Omth": {
     "context": "create attribute from model type, button",
@@ -9844,15 +9847,15 @@
   },
   "NmK6zy": {
     "context": "",
-    "string": "Платёж"
+    "string": "Платеж"
   },
   "NmXWPM": {
     "context": "",
-    "string": "Укажите сумму возврата средств напрямую. Дополнительные расчёты выполняться не будут."
+    "string": "Укажите сумму возврата средств напрямую. Дополнительные расчеты выполняться не будут."
   },
   "Nmbt6C": {
     "context": "custom extension page create, callout message",
-    "string": "Недоступные разрешения — те, которые превышают ваши собственные права доступа. У расширений не может быть больше разрешений, чем у их создателя. Обратитесь к администратору, чтобы он создал это расширение для вас или выдал вашей учётной записи необходимые разрешения"
+    "string": "Недоступные разрешения — те, которые превышают ваши собственные права доступа. У расширений не может быть больше разрешений, чем у их создателя. Обратитесь к администратору, чтобы он создал это расширение для вас или выдал вашей учетной записи необходимые разрешения"
   },
   "Nn8H6/": {
     "context": "voucher list discount offer summary column",
@@ -9892,7 +9895,7 @@
   },
   "Nyxzpe": {
     "context": "onboarding step description",
-    "string": "Saleor включает GraphQL Playground — интерактивный редактор GraphQL, который даёт доступ к API вашего экземпляра Saleor через веб-браузер. Playground позволит быстро ознакомиться с API, выполнить пробные операции и отправить первые запросы и мутации."
+    "string": "Saleor включает GraphQL Playground — интерактивный редактор GraphQL, который дает доступ к API вашего экземпляра Saleor через веб-браузер. Playground позволит быстро ознакомиться с API, выполнить пробные операции и отправить первые запросы и мутации."
   },
   "O+3CZK": {
     "context": "",
@@ -9912,7 +9915,7 @@
   },
   "O4a1K+": {
     "context": "channel payments release funds label",
-    "string": "Освобождать удерживаемые средства по истёкшим заказам"
+    "string": "Освобождать удерживаемые средства по истекшим заказам"
   },
   "O59gJ5": {
     "context": "warehouse channels card description",
@@ -9960,7 +9963,7 @@
   },
   "OMD3t+": {
     "context": "PDP schematic legend for selectable variant attributes",
-    "string": "Атрибуты варианта с включённым <em>выбором варианта</em>. Покупатели выбирают эти атрибуты, а вы задаёте значения для каждого варианта."
+    "string": "Атрибуты варианта с включенным <em>выбором варианта</em>. Покупатели выбирают эти атрибуты, а вы задаете значения для каждого варианта."
   },
   "ONl3Bh": {
     "context": "consequence of blocking storefront traffic",
@@ -10024,7 +10027,7 @@
   },
   "OeIWeD": {
     "context": "",
-    "string": "Вебхук обновлён"
+    "string": "Вебхук обновлен"
   },
   "OjNTfe": {
     "context": "built-in attribute list filter preset",
@@ -10096,7 +10099,7 @@
   },
   "Oy1LhB": {
     "context": "button error state label",
-    "string": "Попробовать снова"
+    "string": "Повторить"
   },
   "OyxX4P": {
     "context": "settings search alias",
@@ -10180,7 +10183,7 @@
   },
   "PHT8z1": {
     "context": "extension form permissions section header",
-    "string": "Разрешения"
+    "string": "Права доступа"
   },
   "PJGv35": {
     "context": "section description",
@@ -10316,7 +10319,7 @@
   },
   "Q0SbHA": {
     "context": "helper under channel default country",
-    "string": "Страна по умолчанию для расчета налога, если в оформлении заказа еще нет адреса."
+    "string": "Страна по умолчанию для расчета налога, если в оформлении заказа ещё нет адреса."
   },
   "Q2GiTL": {
     "context": "settings search alias",
@@ -10424,7 +10427,7 @@
   },
   "QgQ0NB": {
     "context": "channel inventory card description",
-    "string": "Склады, из которых этот канал может резервировать запас. Без хотя бы одного склада оформление заказа не сможет распределить запас для товаров с учетом остатков."
+    "string": "Склады, из которых этот канал может резервировать запас. Без хотя бы одного склада оформление заказа не сможет распределить запас для товаров с учётом остатков."
   },
   "Qhb89u": {
     "context": "Warning when no countries covered",
@@ -10488,7 +10491,7 @@
   },
   "R06XZQ": {
     "context": "tooltip explanation for before-discounts subtotal amount",
-    "string": "Сумма итогов по каждой позиции заказа без учета скидок"
+    "string": "Сумма итогов по каждой позиции заказа без учёта скидок"
   },
   "R1ot+e": {
     "context": "Exit form dialog body on product update page",
@@ -10628,7 +10631,7 @@
   },
   "RiQ0v1": {
     "context": "installed extensions section name",
-    "string": "Установленные"
+    "string": "Установлено"
   },
   "RjDmqa": {
     "context": "toast title after resending staff invite",
@@ -10664,7 +10667,7 @@
   },
   "Rt95cf": {
     "context": "Info when channel has no shipping zones in direct stock-availability mode",
-    "string": "Нет зон доставки для «{channelName}»"
+    "string": "Для канала «{channelName}» нет зон доставки"
   },
   "Ruw3iJ": {
     "context": "activate customer dialog, confirm button label",
@@ -10804,7 +10807,7 @@
   },
   "SM+yG0": {
     "context": "input label",
-    "string": "SKU (единица учета запасов)"
+    "string": "SKU (единица учёта запасов)"
   },
   "SMTX1t": {
     "context": "",
@@ -10848,7 +10851,7 @@
   },
   "SV0FRm": {
     "context": "attribute is filterable in storefront",
-    "string": "Доступен для фильтрации на витрине"
+    "string": "Фильтруется в витрине"
   },
   "SW4GYL": {
     "context": "Button label to dismiss a single app problem",
@@ -10928,7 +10931,7 @@
   },
   "Szr2Je": {
     "context": "bulk issue gift cards settings section header",
-    "string": "Опции"
+    "string": "Параметры"
   },
   "T+b/LD": {
     "context": "product type shipping toggle description",
@@ -11060,7 +11063,7 @@
   },
   "TSHyul": {
     "context": "entity background image alt text field helper",
-    "string": "Опишите изображение для программ экранного доступа, например: \"Баннер летней распродажи с пляжной сценой.\""
+    "string": "Опишите изображение для программ экранного доступа, например: «Баннер летней распродажи с пляжем»."
   },
   "TTVPyd": {
     "context": "dialog subheading",
@@ -11112,7 +11115,7 @@
   },
   "Tenl9A": {
     "context": "grant refund, refund card toggle",
-    "string": "Возврат средств за доставку: {currency} {amount}"
+    "string": "Возврат средств за отгрузку: {currency} {amount}"
   },
   "TfzIXS": {
     "context": "tax classes card header",
@@ -11284,7 +11287,7 @@
   },
   "URUNhT": {
     "context": "",
-    "string": "Добавление разрешения даёт расширению больший доступ к вашим данным."
+    "string": "Добавление разрешения дает расширению больший доступ к вашим данным."
   },
   "UVDfTs": {
     "context": "discount type shipping",
@@ -11336,7 +11339,7 @@
   },
   "UjzI96": {
     "context": "Transaction capture button label while a capture request is in flight",
-    "string": "Идёт списание средств"
+    "string": "Идет списание средств"
   },
   "UoEmX9": {
     "context": "notification",
@@ -11512,7 +11515,7 @@
   },
   "VYK2nN": {
     "context": "",
-    "string": "Информация о товаре"
+    "string": "Детали товара"
   },
   "VYhySD": {
     "context": "setup task description when shipping voucher has no countries",
@@ -11628,7 +11631,7 @@
   },
   "W/lDQA": {
     "context": "",
-    "string": "Тип модели удалён"
+    "string": "Тип модели удален"
   },
   "W2OIhn": {
     "context": "",
@@ -11660,7 +11663,7 @@
   },
   "W75xMz": {
     "context": "attribute is visible in storefront",
-    "string": "Виден на витрине"
+    "string": "Видимо в витрине"
   },
   "WAcPLa": {
     "context": "settings search alias",
@@ -11704,7 +11707,7 @@
   },
   "WMNtD2": {
     "context": "",
-    "string": "Расширение получит доступ к новым разрешениям. С этого момента оно сможет использовать их для выполнения операций, разрешённых этими разрешениями. Перед подтверждением убедитесь, что доверяете расширению."
+    "string": "Расширение получит доступ к новым разрешениям. С этого момента оно сможет использовать их для выполнения операций, разрешенных этими разрешениями. Перед подтверждением убедитесь, что доверяете расширению."
   },
   "WNwbEi": {
     "context": "bulk publish confirm stock single warehouse detail",
@@ -11996,7 +11999,7 @@
   },
   "Xa8ZOn": {
     "context": "Badge shown when channel has unsaved changes",
-    "string": "изменён"
+    "string": "изменен"
   },
   "XaOLzw": {
     "context": "bulk publish confirm no cost prices",
@@ -12008,7 +12011,7 @@
   },
   "XbX2Ta": {
     "context": "Checkbox label for scheduling publication for a future date",
-    "string": "Запланировать публикацию позже"
+    "string": "Запланировать на потом"
   },
   "XcwOQt": {
     "context": "ripple video announcement CTA to install Saleor Pulse",
@@ -12032,7 +12035,7 @@
   },
   "XixXDN": {
     "context": "bulk publish picker filter helper",
-    "string": "Отключите, чтобы включить товары, уже размещённые в каналах, и обновить их цены и запас."
+    "string": "Отключите, чтобы включить товары, уже размещенные в каналах, и обновить их цены и запас."
   },
   "XkJr/+": {
     "context": "bulk publish confirm step intro",
@@ -12536,7 +12539,7 @@
   },
   "Zx1w1e": {
     "context": "",
-    "string": "изменено"
+    "string": "изменен"
   },
   "Zyjb/g": {
     "context": "gift card resend dialog custom recipient radio option",
@@ -12636,7 +12639,7 @@
   },
   "aJm/by": {
     "context": "Taxes section title",
-    "string": "Классы налогов"
+    "string": "Налоговые классы"
   },
   "aKSUWR": {
     "context": "",
@@ -12652,7 +12655,7 @@
   },
   "aNNB2B": {
     "context": "promotion save composition segment for name/description/type",
-    "string": "общий"
+    "string": "общие"
   },
   "aNWfW2": {
     "context": "PDP schematic label for variant option pickers",
@@ -12792,7 +12795,7 @@
   },
   "b2Nzq4": {
     "context": "setup review row description when payment apps are installed",
-    "string": "Установленные платежные приложения все еще необходимо настроить для оформления заказа."
+    "string": "Установленные платежные приложения все ещё необходимо настроить для оформления заказа."
   },
   "b5F3lD": {
     "context": "bullet: invites and password resets stop",
@@ -12828,7 +12831,7 @@
   },
   "bDBiac": {
     "context": "dropdown or column label",
-    "string": "Класс налога"
+    "string": "Налоговый класс"
   },
   "bFb5U5": {
     "context": "attribute label field in embedded create form",
@@ -12848,7 +12851,7 @@
   },
   "bIttOt": {
     "context": "customer overview, AOV tooltip",
-    "string": "Средний доход от товаров на один заказ в этом канале за последние {windowSize} заказов. Без учета доставки и налога."
+    "string": "Средний доход от товаров на один заказ в этом канале за последние {windowSize} заказов. Без учёта доставки и налога."
   },
   "bJ8HZb": {
     "context": "bulk publish cost price validation",
@@ -12868,7 +12871,7 @@
   },
   "bKrF/Q": {
     "context": "Dismiss all currently visible toast notifications",
-    "string": "Скрыть"
+    "string": "Закрыть"
   },
   "bPshhv": {
     "context": "",
@@ -13016,7 +13019,7 @@
   },
   "bsxEP7": {
     "context": "dialog title when navigating away from dirty variants grid",
-    "string": "Несохранённые изменения"
+    "string": "Несохраненные изменения"
   },
   "byCwum": {
     "context": "gift card detail page, activity timeline section title",
@@ -13160,11 +13163,11 @@
   },
   "cOki0G": {
     "context": "",
-    "string": "Что произойдёт, если отклонить?"
+    "string": "Что произойдет, если отклонить?"
   },
   "cPAc45": {
     "context": "column picker search no results message",
-    "string": "Ничего не найдено"
+    "string": "Результатов не найдено"
   },
   "cPEhZO": {
     "context": "view menu option to group attribute list by product or model type",
@@ -13180,7 +13183,7 @@
   },
   "cSLXjT": {
     "context": "gift card history message",
-    "string": "Баланс подарочной карты изменён"
+    "string": "Баланс подарочной карты изменен"
   },
   "cVjewM": {
     "context": "label for radio button",
@@ -13208,7 +13211,7 @@
   },
   "ce2kVF": {
     "context": "",
-    "string": "Открыть в платёжном провайдере"
+    "string": "Открыть в платежном провайдере"
   },
   "ce5Hp1": {
     "context": "",
@@ -13264,7 +13267,7 @@
   },
   "cwjmte": {
     "context": "fulfillment status refunded",
-    "string": "Возврат средств выполнен"
+    "string": "Возвращено"
   },
   "cyR7Kh": {
     "context": "",
@@ -13308,7 +13311,7 @@
   },
   "d1PvC8": {
     "context": "checkbox",
-    "string": "Вернуть средства за возвращённые позиции"
+    "string": "Вернуть средства за возвращенные позиции"
   },
   "d3IQVN": {
     "context": "warning when client-side validation rejects product media files before upload",
@@ -13372,7 +13375,7 @@
   },
   "dIDTp2": {
     "context": "Save composition segment for distinct variants with staged grid edits (count is variants, not edit operations)",
-    "string": "{count, plural, one {изменён # вариант} few {изменено # варианта} many {изменено # вариантов} other {изменено # варианта}}"
+    "string": "{count, plural, one {изменен # вариант} few {изменено # варианта} many {изменено # вариантов} other {изменено # варианта}}"
   },
   "dKeMgI": {
     "context": "Product save pipeline step failed",
@@ -13448,7 +13451,7 @@
   },
   "diq8M5": {
     "context": "payment apps list truncated warning",
-    "string": "Показаны первые 100 расширений. Откройте установленные расширения, чтобы увидеть платёжные приложения сверх этого ограничения."
+    "string": "Показаны первые 100 расширений. Откройте установленные расширения, чтобы увидеть платежные приложения сверх этого ограничения."
   },
   "djhz70": {
     "context": "order-level validation error in address edit dialog",
@@ -13480,7 +13483,7 @@
   },
   "du3VQz": {
     "context": "warehouse address notice when pickup is enabled",
-    "string": "Клиенты забирают заказы по этому адресу. Изменение адреса означает, что покупателям, уже выбравшим это место, придётся выбрать его снова."
+    "string": "Клиенты забирают заказы по этому адресу. Изменение адреса означает, что покупателям, уже выбравшим это место, придется выбрать его снова."
   },
   "dvpwuq": {
     "context": "inline error when sender email format is invalid",
@@ -13488,7 +13491,7 @@
   },
   "dxCVWI": {
     "context": "error message",
-    "string": "Нельзя запросить счёт для черновика заказа"
+    "string": "Нельзя запросить счет для черновика заказа"
   },
   "dzfHno": {
     "context": "error when assigning a duplicate staff notification recipient",
@@ -13544,7 +13547,7 @@
   },
   "eB6oHa": {
     "context": "Message when product is not in any channel",
-    "string": "Товар не размещён ни в одном канале"
+    "string": "Товар не размещен ни в одном канале"
   },
   "eCA3n1": {
     "context": "Health check label for isAvailableForPurchase field",
@@ -13552,7 +13555,7 @@
   },
   "eCczRa": {
     "context": "validation message",
-    "string": "В этом разделе уже размещено максимальное количество закреплённых элементов ({max})."
+    "string": "В этом разделе уже размещено максимальное количество закрепленных элементов ({max})."
   },
   "eEXfCE": {
     "context": "gift card detail cogs menu, opens the delete-confirmation dialog",
@@ -13576,7 +13579,7 @@
   },
   "eROU3z": {
     "context": "voucher status after end date (filter; matches list Status column)",
-    "string": "Завершён"
+    "string": "Завершен"
   },
   "eRqx44": {
     "context": "",
@@ -13672,7 +13675,7 @@
   },
   "epB7b7": {
     "context": "fulfillment status replaced",
-    "string": "Заменён"
+    "string": "Заменено"
   },
   "epXIss": {
     "context": "customer types section name",
@@ -13724,7 +13727,7 @@
   },
   "f2vH1L": {
     "context": "Expanded help for go-live setup",
-    "string": "Пока этот шаг не выполнен, товар остаётся черновиком и недоступен для покупки. Даты публикации можно задать позже в разделе «Доступность»."
+    "string": "Пока этот шаг не выполнен, товар остается черновиком и недоступен для покупки. Даты публикации можно задать позже в разделе «Доступность»."
   },
   "f4mftg": {
     "context": "bullet: can re-enable later",
@@ -13740,7 +13743,7 @@
   },
   "fBYGRk": {
     "context": "Expanded help for inventory setup",
-    "string": "Для товаров с учётом запаса нужен запас на складе, привязанном к каналу продаж. Если вы не ведёте учёт запаса, отключите его для варианта."
+    "string": "Для товаров с учётом запаса нужен запас на складе, привязанном к каналу продаж. Если вы не ведете учёт запаса, отключите его для варианта."
   },
   "fDc5ys": {
     "context": "order transaction refund summary label",
@@ -13856,7 +13859,7 @@
   },
   "fnXUHh": {
     "context": "variant attribute row switch when shoppers pick this attribute",
-    "string": "Выбор варианта включён"
+    "string": "Выбор варианта включен"
   },
   "fpafCx": {
     "context": "deleted multiple attributes",
@@ -13872,7 +13875,7 @@
   },
   "fqXQq6": {
     "context": "",
-    "string": "Запрос на списание средств отправлен платёжному провайдеру"
+    "string": "Запрос на списание средств отправлен платежному провайдеру"
   },
   "froISM": {
     "context": "",
@@ -13904,7 +13907,7 @@
   },
   "fxbjge": {
     "context": "Status when product is currently visible on storefront",
-    "string": "Виден сейчас"
+    "string": "Видимо сейчас"
   },
   "fz0ZMN": {
     "context": "count of installed payment apps",
@@ -13928,7 +13931,7 @@
   },
   "g2VphM": {
     "context": "",
-    "string": "Тип клиента удалён"
+    "string": "Тип клиента удален"
   },
   "g35CVS": {
     "context": "SMTP password helper",
@@ -13992,7 +13995,7 @@
   },
   "gIDsue": {
     "context": "staff deactivate confirmation — explains effect for merchants",
-    "string": "Деактивировать {email}? До повторной активации он не сможет входить в Dashboard. Учётная запись и разрешения сохранятся."
+    "string": "Деактивировать {email}? До повторной активации он не сможет входить в Dashboard. Учетная запись и разрешения сохранятся."
   },
   "gK7mIl": {
     "context": "",
@@ -14176,11 +14179,11 @@
   },
   "h9aBq7": {
     "context": "",
-    "string": "Пароль изменён"
+    "string": "Пароль изменен"
   },
   "hASogc": {
     "context": "",
-    "string": "Заказ обновлён"
+    "string": "Заказ обновлен"
   },
   "hAoqp6": {
     "context": "",
@@ -14284,7 +14287,7 @@
   },
   "hklWYW": {
     "context": "empty state",
-    "string": "Закреплённых элементов пока нет."
+    "string": "Закрепленных элементов пока нет."
   },
   "hks/QN": {
     "context": "shipping method channel listing missing",
@@ -14340,7 +14343,7 @@
   },
   "huLuhF": {
     "context": "channel details section nav item for installed payment apps",
-    "string": "Платёжные шлюзы"
+    "string": "Платежные шлюзы"
   },
   "hub+oz": {
     "context": "shipping method channel min order value aria label",
@@ -14356,7 +14359,7 @@
   },
   "hxuCJ7": {
     "context": "product variant pricing spreadsheet paste hint",
-    "string": "Можно вставить данные из таблицы. Выберите поле и вставьте строки, разделённые табуляцией, чтобы заполнить цены продажи и себестоимости по всему списку."
+    "string": "Можно вставить данные из таблицы. Выберите поле и вставьте строки, разделенные табуляцией, чтобы заполнить цены продажи и себестоимости по всему списку."
   },
   "hyAOPB": {
     "context": "",
@@ -14420,11 +14423,11 @@
   },
   "iIPThY": {
     "context": "onboarding title",
-    "string": "Начнём ({count}/{total})"
+    "string": "Начнем ({count}/{total})"
   },
   "iK8hZU": {
     "context": "activate app",
-    "string": "Вы уверены, что хотите активировать это расширение? После активации начнётся сбор событий."
+    "string": "Вы уверены, что хотите активировать это расширение? После активации начнется сбор событий."
   },
   "iKWz5z": {
     "context": "SKU label inside the line price breakdown modal subtitle",
@@ -14488,7 +14491,7 @@
   },
   "iWbl/h": {
     "context": "",
-    "string": "Возвращён частично"
+    "string": "Возвращен частично"
   },
   "iWmfMe": {
     "context": "button",
@@ -15004,7 +15007,7 @@
   },
   "kTfWcB": {
     "context": "a channel name followed by how many other channels, in warehouse shipping zone guidance",
-    "string": "{first} и еще {count}"
+    "string": "{first} и ещё {count}"
   },
   "kThWsq": {
     "context": "fulfillment refund amount in expanded shipment row",
@@ -15044,7 +15047,7 @@
   },
   "kfvvnM": {
     "context": "",
-    "string": "Предоставленная сумма не может превышать сумму списания по выбранной транзакции"
+    "string": "Указанная сумма не может превышать списанную сумму по выбранной транзакции"
   },
   "kgVqk1": {
     "context": "",
@@ -15064,7 +15067,7 @@
   },
   "kiEkK/": {
     "context": "channel catalog count of in-channel products with isPublished false",
-    "string": "Не опубликованы"
+    "string": "Не опубликовано"
   },
   "kkFOHD": {
     "context": "gift card history message",
@@ -15352,7 +15355,7 @@
   },
   "lsPIVu": {
     "context": "factor label when multiple order-level discounts contributed to a line; the per-record split is not stored by Saleor so we show the combined slice with the contributing records named below",
-    "string": "Скидки уровня заказа (объединённые)"
+    "string": "Скидки уровня заказа (объединенные)"
   },
   "ltSmln": {
     "context": "",
@@ -15380,7 +15383,7 @@
   },
   "lxgrqS": {
     "context": "PDP schematic when the type has options turned off",
-    "string": "Без выбора вариантов — продаётся как один вариант"
+    "string": "Без выбора вариантов — продается как один вариант"
   },
   "lybc+B": {
     "context": "checkbox label",
@@ -15500,7 +15503,7 @@
   },
   "mSxdrx": {
     "context": "section heading for notes in model type tab grouping help tooltip",
-    "string": "Примечания"
+    "string": "Заметки"
   },
   "mTEqYL": {
     "context": "NoChannels content",
@@ -15512,7 +15515,7 @@
   },
   "mWTgxo": {
     "context": "shipping method order value spreadsheet paste hint",
-    "string": "Можно вставить данные из таблицы. Выберите поле и вставьте строки, разделённые табуляцией, чтобы заполнить минимальные и максимальные значения во всём списке."
+    "string": "Можно вставить данные из таблицы. Выберите поле и вставьте строки, разделенные табуляцией, чтобы заполнить минимальные и максимальные значения во всём списке."
   },
   "mWYRZY": {
     "context": "order history message",
@@ -15520,7 +15523,7 @@
   },
   "mX5Y6A": {
     "context": "number of excluded postal code ranges",
-    "string": "{number, plural, one {# исключённый диапазон почтовых индексов} few {# исключённых диапазона почтовых индексов} many {# исключённых диапазонов почтовых индексов} other {# исключённых диапазона почтовых индексов}}"
+    "string": "{number, plural, one {# исключенный диапазон почтовых индексов} few {# исключенных диапазона почтовых индексов} many {# исключенных диапазонов почтовых индексов} other {# исключенных диапазона почтовых индексов}}"
   },
   "mZrAiu": {
     "context": "extension installation page, label for manifest URL input",
@@ -15532,7 +15535,7 @@
   },
   "meH8tQ": {
     "context": "account settings card header",
-    "string": "Закреплённые разделы навигации"
+    "string": "Закрепленные разделы навигации"
   },
   "mfz2Td": {
     "context": "setup task title",
@@ -15576,7 +15579,7 @@
   },
   "msbMCT": {
     "context": "Error when no variant is in channel",
-    "string": "В этом канале нет размещённых вариантов"
+    "string": "В этом канале нет размещенных вариантов"
   },
   "mvDujQ": {
     "context": "Description when product is visible in listings",
@@ -15628,7 +15631,7 @@
   },
   "n8tEIV": {
     "context": "customer overview, last login tooltip",
-    "string": "Последний раз этот клиент входил в свою учётную запись."
+    "string": "Последний раз этот клиент входил в свою учетную запись."
   },
   "n95/GF": {
     "context": "review row title",
@@ -15644,7 +15647,7 @@
   },
   "nAm4XY": {
     "context": "customer detail sidebar, section header",
-    "string": "Внешняя ссылка"
+    "string": "Внешний идентификатор"
   },
   "nBzIBG": {
     "context": "",
@@ -15756,7 +15759,7 @@
   },
   "ng0ZDW": {
     "context": "label, input for amount to refund in transaction",
-    "string": "Сумма возврата"
+    "string": "Сумма возврата средств"
   },
   "ng7bVJ": {
     "context": "button and tooltip, shrinks the main nav to an icon rail",
@@ -15812,7 +15815,7 @@
   },
   "ntFB+V": {
     "context": "channel payment gateways empty state",
-    "string": "Установите приложение для приёма платежей, чтобы принимать карточные и другие платежи при оформлении заказа в этом канале."
+    "string": "Установите приложение для приема платежей, чтобы принимать карточные и другие платежи при оформлении заказа в этом канале."
   },
   "nvpGUR": {
     "context": "shipping method types help example row three result",
@@ -15832,7 +15835,7 @@
   },
   "o+5eA9": {
     "context": "attribute detail sidebar card title for type assignments",
-    "string": "Применение"
+    "string": "Использование"
   },
   "o+OjmT": {
     "context": "bulk publish review stock hint",
@@ -15872,7 +15875,7 @@
   },
   "oC8ex3": {
     "context": "product type kind option description",
-    "string": "Продаётся как товар; при покупке выдаётся подарочная карта, которую клиент может использовать."
+    "string": "Продается как товар; при покупке выдается подарочная карта, которую клиент может использовать."
   },
   "oEE4gd": {
     "context": "Product save pipeline step label",
@@ -15932,7 +15935,7 @@
   },
   "oPaVXi": {
     "context": "mark as paid payment option label",
-    "string": "Платёж"
+    "string": "Платеж"
   },
   "oRfxTZ": {
     "context": "customer type default status pill",
@@ -15944,7 +15947,7 @@
   },
   "oTb9cg": {
     "context": "",
-    "string": "Товар удалён из категории"
+    "string": "Товар удален из категории"
   },
   "oUM6fi": {
     "context": "",
@@ -16008,7 +16011,7 @@
   },
   "of/+iV": {
     "context": "transaction event type, refund was reversed, funds are back to store account",
-    "string": "Возврат средств отменён"
+    "string": "Возврат средств отменен"
   },
   "ofGciN": {
     "context": "bulk publish stock single assigned warehouse info",
@@ -16192,7 +16195,7 @@
   },
   "pMXWrd": {
     "context": "Label for available for purchase toggle",
-    "string": "Доступен для покупки"
+    "string": "Доступно для покупки"
   },
   "pNxrLQ": {
     "context": "",
@@ -16236,7 +16239,7 @@
   },
   "pV9VOI": {
     "context": "fulfillment refund column tooltip in line matrix",
-    "string": "Единицы, возвращённые через записи о выполнении заказа. Сумма рассчитана по цене единицы в позиции."
+    "string": "Единицы, возвращенные через записи о выполнении заказа. Сумма рассчитана по цене единицы в позиции."
   },
   "pWClYm": {
     "context": "card title",
@@ -16268,7 +16271,7 @@
   },
   "peYlsZ": {
     "context": "voucher list used of limit column",
-    "string": "Активации"
+    "string": "Погашения"
   },
   "pepgIN": {
     "context": "",
@@ -16304,7 +16307,7 @@
   },
   "pmzMmq": {
     "context": "bulk publish stock toggle description",
-    "string": "Задаёт количество для каждого варианта. Отключите, чтобы опубликовать, не затрагивая склад."
+    "string": "Задает количество для каждого варианта. Отключите, чтобы опубликовать, не затрагивая склад."
   },
   "ppUdc+": {
     "context": "bulk publish default stock helper",
@@ -16312,7 +16315,7 @@
   },
   "pq/k18": {
     "context": "voucher scope tile description",
-    "string": "Отменяет стоимость доставки. Можно ограничить определёнными странами."
+    "string": "Отменяет стоимость доставки. Можно ограничить определенными странами."
   },
   "pq4QXb": {
     "context": "promotion schedule card intro",
@@ -16324,7 +16327,7 @@
   },
   "puRlnN": {
     "context": "card subtitle",
-    "string": "Введённые цены"
+    "string": "Введенные цены"
   },
   "puYVLm": {
     "context": "relative time in hours",
@@ -16388,7 +16391,7 @@
   },
   "q5Lfp4": {
     "context": "tooltip",
-    "string": "Заказ содержит товары с включённой опцией «Отслеживать запас»."
+    "string": "Заказ содержит товары с включенной опцией «Отслеживать запас»."
   },
   "q7FuiD": {
     "context": "setup task CTA",
@@ -16576,7 +16579,7 @@
   },
   "qcTYIh": {
     "context": "Save composition segment for product name, SEO, organization, and description",
-    "string": "подробности"
+    "string": "детали"
   },
   "qeAmFa": {
     "context": "section description",
@@ -16644,7 +16647,7 @@
   },
   "qtSRwh": {
     "context": "Title for the draft list of generator-staged variants awaiting Save",
-    "string": "{count, plural, one {# новый вариант (не сохранён)} few {# новых варианта (не сохранены)} many {# новых вариантов (не сохранены)} other {# новых вариантов (не сохранены)}}"
+    "string": "{count, plural, one {# новый вариант (не сохранен)} few {# новых варианта (не сохранены)} many {# новых вариантов (не сохранены)} other {# новых вариантов (не сохранены)}}"
   },
   "qvaap2": {
     "context": "order detail page, top-bar metadata button tooltip",
@@ -16676,7 +16679,7 @@
   },
   "r/sk/h": {
     "context": "number of included postal code ranges",
-    "string": "{number, plural, one {# включённый диапазон почтовых индексов} few {# включённых диапазона почтовых индексов} many {# включённых диапазонов почтовых индексов} other {# включённых диапазонов почтовых индексов}}"
+    "string": "{number, plural, one {# включенный диапазон почтовых индексов} few {# включенных диапазона почтовых индексов} many {# включенных диапазонов почтовых индексов} other {# включенных диапазонов почтовых индексов}}"
   },
   "r0blTm": {
     "context": "ripple action to open Saleor Pulse when already installed",
@@ -16740,7 +16743,7 @@
   },
   "rHRoia": {
     "context": "",
-    "string": "Тип клиента обновлён"
+    "string": "Тип клиента обновлен"
   },
   "rKk1Fx": {
     "context": "matrix column header",
@@ -16748,7 +16751,7 @@
   },
   "rLnEAj": {
     "context": "Health check error when product not available",
-    "string": "Не удаётся проверить"
+    "string": "Не удается проверить"
   },
   "rNAI8p": {
     "context": "staff notification title",
@@ -16796,7 +16799,7 @@
   },
   "rccigC": {
     "context": "option label prefix for using a typed email address",
-    "string": "Использовать эл. почту:"
+    "string": "Используйте email:"
   },
   "reogdY": {
     "context": "Message when no errors or warnings, but more than one info-level advisory exists",
@@ -17024,7 +17027,7 @@
   },
   "sqz22u": {
     "context": "footer when redeem blockers are done",
-    "string": "Обязательные шаги завершены."
+    "string": "Обязательные шаги выполнены."
   },
   "srtbbS": {
     "context": "gift card currency mismatch with delivery channel callout",
@@ -17136,7 +17139,7 @@
   },
   "tQA//+": {
     "context": "customer overview, recent net sales tooltip",
-    "string": "Сумма выручки от товаров по последним {windowSize} заказам клиента в этом канале. Без учета доставки и налога. Скидки уже применены."
+    "string": "Сумма выручки от товаров по последним {windowSize} заказам клиента в этом канале. Без учёта доставки и налога. Скидки уже применены."
   },
   "tQnYA/": {
     "context": "voucher details section intro",
@@ -17148,7 +17151,7 @@
   },
   "tS2K/N": {
     "context": "radio option for capturing order total",
-    "string": "Сумма заказа"
+    "string": "Итого по заказу"
   },
   "tSmJPv": {
     "context": "Tooltip explanation for direct stock-availability mode",
@@ -17400,7 +17403,7 @@
   },
   "uRTj1Q": {
     "context": "error message",
-    "string": "Счёт не найден"
+    "string": "Счет не найден"
   },
   "uRfta0": {
     "context": "Enable email confirmation",
@@ -17556,7 +17559,7 @@
   },
   "uxsZRg": {
     "context": "how many product references are checked",
-    "string": "{count, plural, one {# выбран} few {# выбрано} many {# выбрано} other {# выбрано}}"
+    "string": "{count, plural, one {выбран # элемент} few {выбрано # элемента} many {выбрано # элементов} other {выбрано # элемента}}"
   },
   "uyEWze": {
     "context": "command palette action",
@@ -17672,7 +17675,7 @@
   },
   "vG57x5": {
     "context": "card update success alert title",
-    "string": "Баланс карты обновлён"
+    "string": "Баланс карты обновлен"
   },
   "vHn/ii": {
     "context": "promotion save composition segment for active dates",
@@ -17736,7 +17739,7 @@
   },
   "vYMZxh": {
     "context": "delete custom app",
-    "string": "Удаление {name} приведёт к удалению всех данных и вебхуков, связанных с этим расширением."
+    "string": "Удаление {name} приведет к удалению всех данных и вебхуков, связанных с этим расширением."
   },
   "vYRPvL": {
     "context": "subsection listing staff notification emails",
@@ -17792,7 +17795,7 @@
   },
   "vmX9L4": {
     "context": "loading state label on the load more variants button",
-    "string": "Загрузка"
+    "string": "Загрузка ещё"
   },
   "vo4bI1": {
     "context": "channel activate confirmation dialog title",
@@ -17812,7 +17815,7 @@
   },
   "vqu+23": {
     "context": "success notifier message",
-    "string": "Черновик сохранён"
+    "string": "Черновик сохранен"
   },
   "vsSdHA": {
     "context": "Description for status when product has availability issues",
@@ -17868,7 +17871,7 @@
   },
   "w3gxER": {
     "context": "",
-    "string": "Трек-номер обновлён"
+    "string": "Трек-номер обновлен"
   },
   "w4TUT+": {
     "context": "customer metadata dialog header",
@@ -18236,7 +18239,7 @@
   },
   "xWtZEw": {
     "context": "expand canceled shipments in line expanded panel",
-    "string": "Показать отмененные отправления: {count, plural, one {# отправление} few {# отправления} many {# отправлений} other {# отправления}}"
+    "string": "Показать {count, plural, one {# отмененную отгрузку} few {# отмененные отгрузки} many {# отмененных отгрузок} other {# отмененных отгрузок}}"
   },
   "xbgJHS": {
     "context": "gift card detail page, top-bar metadata button tooltip",
@@ -18388,7 +18391,7 @@
   },
   "y9464e": {
     "context": "CTA to learn about Saleor Pulse for open-source users",
-    "string": "Посмотреть Pulse"
+    "string": "Изучить Pulse"
   },
   "yAFaVK": {
     "context": "Webhook details synchronous events",
@@ -18544,7 +18547,7 @@
   },
   "z45PdE": {
     "context": "order status",
-    "string": "Истёк"
+    "string": "Истек"
   },
   "z4dBU1": {
     "context": "voucher shipping countries callout",
@@ -18640,7 +18643,7 @@
   },
   "zN0Eub": {
     "context": "info message when hasVariants is false but variant attributes exist",
-    "string": "Для этого типа товара определено {count, plural, one {# атрибут варианта} few {# атрибута варианта} many {# атрибутов варианта} other {# атрибута варианта}}, но параметр «Тип товара использует атрибуты варианта» отключён. Откройте тип товара {productTypeLink}, чтобы включить атрибуты варианта."
+    "string": "Для этого типа товара определено {count, plural, one {# атрибут варианта} few {# атрибута варианта} many {# атрибутов варианта} other {# атрибута варианта}}, но параметр «Тип товара использует атрибуты варианта» отключен. Откройте тип товара {productTypeLink}, чтобы включить атрибуты варианта."
   },
   "zP3Rb6": {
     "context": "customer detail cogs menu, deactivates the customer account",
@@ -18724,7 +18727,7 @@
   },
   "zf48rQ": {
     "context": "sum of captured amount of all transactions",
-    "string": "Всего захвачено"
+    "string": "Всего списано"
   },
   "zfSKyx": {
     "context": "",
@@ -18768,7 +18771,7 @@
   },
   "zmKgYS": {
     "context": "order header date, same year and older than yesterday",
-    "string": "Размещён {date} в {time}"
+    "string": "Размещен {date} в {time}"
   },
   "znbVYT": {
     "context": "product available for purchase date",
@@ -19148,7 +19151,7 @@
   },
   "AoqLcK": {
     "context": "",
-    "string": "Дата счёта"
+    "string": "Дата счета"
   },
   "B21NxF": {
     "context": "",
@@ -19316,7 +19319,7 @@
   },
   "IPcSvX": {
     "context": "connection banner text when requests to the Saleor API get no answer",
-    "string": "Сеанс сохраняется, несохранённые изменения остаются на этой странице. Пробуем переподключиться…"
+    "string": "Сеанс сохраняется, несохраненные изменения остаются на этой странице. Пробуем переподключиться…"
   },
   "Id3pvW": {
     "context": "",
@@ -19336,7 +19339,7 @@
   },
   "JP4Xv6": {
     "context": "support link label when Saleor API is unreachable",
-    "string": "Обратитесь в поддержку"
+    "string": "Связаться с поддержкой"
   },
   "Jdpg/W": {
     "context": "toast text when data could not be loaded because the server refused the request, such as a proxy or firewall",
@@ -19484,7 +19487,7 @@
   },
   "QNTwRh": {
     "context": "section description",
-    "string": "Юридическое название, адрес и телефон вашей компании. Витрины и приложения могут их показывать; например, приложение Customer Emails использует этот адрес в подписях писем, если его собственное оформление не задаёт другой."
+    "string": "Юридическое название, адрес и телефон вашей компании. Витрины и приложения могут их показывать; например, приложение Customer Emails использует этот адрес в подписях писем, если его собственное оформление не задает другой."
   },
   "QOGxSK": {
     "context": "",
@@ -19992,7 +19995,7 @@
   },
   "qlXIKX": {
     "context": "",
-    "string": "Блок не может быть корректно отображён."
+    "string": "Блок не может быть корректно отображен."
   },
   "qvIlFa": {
     "context": "button that opens the variant before the open one",
@@ -20204,7 +20207,7 @@
   },
   "ypc1po": {
     "context": "connection banner text when the browser has no network connection",
-    "string": "Сессия сохраняется, а несохранённые изменения остаются на этой странице. Мы восстановим соединение, когда появится сеть."
+    "string": "Сессия сохраняется, а несохраненные изменения остаются на этой странице. Мы восстановим соединение, когда появится сеть."
   },
   "ywK9kD": {
     "context": "",
