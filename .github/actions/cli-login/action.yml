@@ -11,7 +11,9 @@ runs:
     - name: Install Saleor CLI
       shell: bash
       working-directory: .github/scripts
-      run: |
+      # Adds a fixed workspace path; no workflow calling this runs on a trigger that
+      # checks out untrusted code with secrets (pull_request_target, workflow_run).
+      run: | # zizmor: ignore[github-env]
         pnpm install --frozen-lockfile
         echo "$GITHUB_WORKSPACE/.github/scripts/node_modules/.bin" >> "$GITHUB_PATH"
 

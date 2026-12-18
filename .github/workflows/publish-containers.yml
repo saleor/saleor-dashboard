@@ -24,7 +24,7 @@ jobs:
           # github.repository is already in owner/repo format required
           # by GHCR; normalize it to lowercase.
           GHCR_IMAGE_NAME="${GH_REPO,,}"
-          echo "image_name=$GHCR_IMAGE_NAME" >> $GITHUB_OUTPUT
+          echo "image_name=$GHCR_IMAGE_NAME" >> "$GITHUB_OUTPUT"
 
       # Required by docker/metadata-action
       - name: Checkout
@@ -44,7 +44,7 @@ jobs:
           # Non-semver refs (branch names, PR refs) are not valid candidates to become latest.
           if ! [[ "$CURRENT_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Tag inferred from this run ('$CURRENT_TAG') is not a semver release - can't be tagged as latest."
-            echo "IS_LATEST=false" >> $GITHUB_OUTPUT
+            echo "IS_LATEST=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -54,9 +54,9 @@ jobs:
           echo "Selected: $CURRENT_TAG, Latest: $CURRENT_LATEST"
 
           if [[ "$CURRENT_TAG" == "$HIGHEST" ]]; then
-            echo "IS_LATEST=true" >> $GITHUB_OUTPUT
+            echo "IS_LATEST=true" >> "$GITHUB_OUTPUT"
           else
-            echo "IS_LATEST=false" >> $GITHUB_OUTPUT
+            echo "IS_LATEST=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Docker metadata
@@ -118,8 +118,18 @@ jobs:
     outputs:
       slack-webhook-url: ${{ steps.load-secrets.outputs.SLACK_WEBHOOK_URL }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions/install-op-cli
+          persist-credentials: false
+
+      - name: Install 1Password CLI
+        uses: ./.github/actions/install-op-cli
+
       - name: Load secrets
         uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4.0.0
+        with:
+          version: "2.43.0"
         id: load-secrets
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
