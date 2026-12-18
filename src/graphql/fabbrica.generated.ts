@@ -2021,8 +2021,6 @@ export type OptionalAddressInput = {
   /**
  * Determine if the address should be validated. By default, Saleor accepts only address inputs matching ruleset from [Google Address Data]{https://chromium-i18n.appspot.com/ssl-address), using [i18naddress](https://github.com/mirumee/google-i18n-address) library. Some mutations may require additional permissions to use the the field. More info about permissions can be found in relevant mutation.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   skipValidation?: AddressInput['skipValidation'] | undefined;
@@ -2277,17 +2275,9 @@ export type OptionalApp = {
   author?: App['author'] | undefined;
   /** App's brand data. */
   brand?: Maybe<OptionalAppBrand> | undefined;
-  /**
- * Circuit breaker last state change date.
- *
- * Added in Saleor 3.21.
- */
+  /** Circuit breaker last state change date. */
   breakerLastStateChange?: App['breakerLastStateChange'] | undefined;
-  /**
- * Circuit breaker state, if open, sync webhooks operation is disrupted.
- *
- * Added in Saleor 3.21.
- */
+  /** Circuit breaker state, if open, sync webhooks operation is disrupted. */
   breakerState?: App['breakerState'] | undefined;
   /** URL to iframe with the configuration for the app. */
   configurationUrl?: App['configurationUrl'] | undefined;
@@ -2309,11 +2299,7 @@ export type OptionalApp = {
   homepageUrl?: App['homepageUrl'] | undefined;
   /** The ID of the app. */
   id?: App['id'] | undefined;
-  /**
- * Canonical app ID from the manifest
- *
- * Added in Saleor 3.19.
- */
+  /** Canonical app ID from the manifest */
   identifier?: App['identifier'] | undefined;
   /** Determine if app will be set active or not. */
   isActive?: App['isActive'] | undefined;
@@ -2345,8 +2331,6 @@ export type OptionalApp = {
   privateMetafields?: App['privateMetafields'] | undefined;
   /**
  * List of problems associated with this app.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: AUTHENTICATED_APP, MANAGE_APPS.
  */
@@ -2650,25 +2634,13 @@ export type OptionalAppExtension = {
   identifier?: AppExtension['identifier'] | undefined;
   /** Label of the extension to show in the dashboard. */
   label?: AppExtension['label'] | undefined;
-  /**
- * Name of the extension mount point in the dashboard. Value returned in UPPERCASE.
- *
- * Added in Saleor 3.22.
- */
+  /** Name of the extension mount point in the dashboard. Value returned in UPPERCASE. */
   mountName?: AppExtension['mountName'] | undefined;
   /** List of the app extension's permissions. */
   permissions?: OptionalPermission[] | undefined;
-  /**
- * App extension settings.
- *
- * Added in Saleor 3.22.
- */
+  /** App extension settings. */
   settings?: AppExtension['settings'] | undefined;
-  /**
- * Name of the extension target in the dashboard. Value returned in UPPERCASE.
- *
- * Added in Saleor 3.22.
- */
+  /** Name of the extension target in the dashboard. Value returned in UPPERCASE. */
   targetName?: AppExtension['targetName'] | undefined;
   /** URL of a view where extension's iframe is placed. */
   url?: AppExtension['url'] | undefined;
@@ -2726,17 +2698,9 @@ export const defineAppExtensionCountableEdgeFactory: DefineTypeFactoryInterface<
 
 export type OptionalAppExtensionFilterInput = {
   __typename?: 'AppExtensionFilterInput';
-  /**
- * Plain-text mount name (case insensitive)
- *
- * Added in Saleor 3.22.
- */
+  /** Plain-text mount name (case insensitive) */
   mountName?: AppExtensionFilterInput['mountName'] | undefined;
-  /**
- * Plain-text target name (case insensitive)
- *
- * Added in Saleor 3.22.
- */
+  /** Plain-text target name (case insensitive) */
   targetName?: AppExtensionFilterInput['targetName'] | undefined;
 };
 
@@ -2795,11 +2759,7 @@ export const defineAppFilterInputFactory: DefineTypeFactoryInterface<
 
 export type OptionalAppInput = {
   __typename?: 'AppInput';
-  /**
- * Canonical app ID. If not provided, the identifier will be generated based on app.id.
- *
- * Added in Saleor 3.19.
- */
+  /** Canonical app ID. If not provided, the identifier will be generated based on app.id. */
   identifier?: AppInput['identifier'] | undefined;
   /** Name of the app. */
   name?: AppInput['name'] | undefined;
@@ -2964,25 +2924,13 @@ export type OptionalAppManifestExtension = {
   identifier?: AppManifestExtension['identifier'] | undefined;
   /** Label of the extension to show in the dashboard. */
   label?: AppManifestExtension['label'] | undefined;
-  /**
- * Name of the extension mount point in the dashboard. Value returned in UPPERCASE.
- *
- * Added in Saleor 3.22.
- */
+  /** Name of the extension mount point in the dashboard. Value returned in UPPERCASE. */
   mountName?: AppManifestExtension['mountName'] | undefined;
   /** List of the app extension's permissions. */
   permissions?: OptionalPermission[] | undefined;
-  /**
- * App extension settings.
- *
- * Added in Saleor 3.22.
- */
+  /** App extension settings. */
   settings?: AppManifestExtension['settings'] | undefined;
-  /**
- * Name of the extension target in the dashboard. Value returned in UPPERCASE.
- *
- * Added in Saleor 3.22.
- */
+  /** Name of the extension target in the dashboard. Value returned in UPPERCASE. */
   targetName?: AppManifestExtension['targetName'] | undefined;
   /** URL of a view where extension's iframe is placed. */
   url?: AppManifestExtension['url'] | undefined;
@@ -3043,62 +2991,28 @@ export const defineAppManifestWebhookFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a problem associated with an app.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a problem associated with an app. */
 export type OptionalAppProblem = {
   __typename?: 'AppProblem';
-  /**
- * Number of occurrences.
- *
- * Added in Saleor 3.22.
- */
+  /** Number of occurrences. */
   count?: AppProblem['count'] | undefined;
-  /**
- * The date and time when the problem was created.
- *
- * Added in Saleor 3.22.
- */
+  /** The date and time when the problem was created. */
   createdAt?: AppProblem['createdAt'] | undefined;
   /**
  * Dismissal information. Null if the problem has not been dismissed.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: AUTHENTICATED_APP, MANAGE_APPS.
  */
   dismissed?: Maybe<OptionalAppProblemDismissed> | undefined;
-  /**
- * The ID of the app problem.
- *
- * Added in Saleor 3.22.
- */
+  /** The ID of the app problem. */
   id?: AppProblem['id'] | undefined;
-  /**
- * Whether the problem has reached critical threshold.
- *
- * Added in Saleor 3.22.
- */
+  /** Whether the problem has reached critical threshold. */
   isCritical?: AppProblem['isCritical'] | undefined;
-  /**
- * Key identifying the type of problem.
- *
- * Added in Saleor 3.22.
- */
+  /** Key identifying the type of problem. */
   key?: AppProblem['key'] | undefined;
-  /**
- * The problem message.
- *
- * Added in Saleor 3.22.
- */
+  /** The problem message. */
   message?: AppProblem['message'] | undefined;
-  /**
- * The date and time when the problem was last updated.
- *
- * Added in Saleor 3.22.
- */
+  /** The date and time when the problem was last updated. */
   updatedAt?: AppProblem['updatedAt'] | undefined;
 };
 
@@ -3115,8 +3029,6 @@ export const defineAppProblemFactory: DefineTypeFactoryInterface<
 
 /**
  * Add a problem to the calling app.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: AUTHENTICATED_APP.
  */
@@ -3184,8 +3096,6 @@ export const defineAppProblemCreateInputFactory: DefineTypeFactoryInterface<
 
 /**
  * Dismiss problems for an app.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: MANAGE_APPS, AUTHENTICATED_APP.
  */
@@ -3306,31 +3216,19 @@ export const defineAppProblemDismissInputFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Dismissal information for an app problem.
- *
- * Added in Saleor 3.22.
- */
+/** Dismissal information for an app problem. */
 export type OptionalAppProblemDismissed = {
   __typename?: 'AppProblemDismissed';
-  /**
- * Whether the problem was dismissed by an App or a User.
- *
- * Added in Saleor 3.22.
- */
+  /** Whether the problem was dismissed by an App or a User. */
   by?: AppProblemDismissed['by'] | undefined;
   /**
  * The user who dismissed this problem. Null if dismissed by an app or the user was deleted.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: MANAGE_STAFF.
  */
   user?: Maybe<OptionalUser> | undefined;
   /**
  * Email of the user who dismissed this problem. Preserved even if the user is deleted.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: AUTHENTICATED_STAFF_USER.
  */
@@ -3350,8 +3248,6 @@ export const defineAppProblemDismissedFactory: DefineTypeFactoryInterface<
 
 /**
  * Re-enable sync webhooks for provided app. Can be used to manually re-enable sync webhooks for the app before the cooldown period ends.
- *
- * Added in Saleor 3.21.
  *
  * Requires one of the following permissions: MANAGE_APPS.
  */
@@ -3715,11 +3611,7 @@ export const defineAssignNavigationFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents an attribute assigned to an object.
- *
- * Added in Saleor 3.22.
- */
+/** Represents an attribute assigned to an object. */
 export type OptionalAssignedAttribute = OptionalAssignedBooleanAttribute | OptionalAssignedDateAttribute | OptionalAssignedDateTimeAttribute | OptionalAssignedFileAttribute | OptionalAssignedMultiCategoryReferenceAttribute | OptionalAssignedMultiChoiceAttribute | OptionalAssignedMultiCollectionReferenceAttribute | OptionalAssignedMultiPageReferenceAttribute | OptionalAssignedMultiProductReferenceAttribute | OptionalAssignedMultiProductVariantReferenceAttribute | OptionalAssignedNumericAttribute | OptionalAssignedPlainTextAttribute | OptionalAssignedSingleCategoryReferenceAttribute | OptionalAssignedSingleChoiceAttribute | OptionalAssignedSingleCollectionReferenceAttribute | OptionalAssignedSinglePageReferenceAttribute | OptionalAssignedSingleProductReferenceAttribute | OptionalAssignedSingleProductVariantReferenceAttribute | OptionalAssignedSwatchAttribute | OptionalAssignedTextAttribute;
 
 export type OptionalAssignedAttributeReferenceInput = {
@@ -3797,11 +3689,7 @@ export const defineAssignedAttributeWhereInputFactory: DefineTypeFactoryInterfac
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a boolean attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a boolean attribute. */
 export type OptionalAssignedBooleanAttribute = {
   __typename?: 'AssignedBooleanAttribute';
   /** Attribute assigned to an object. */
@@ -3821,11 +3709,7 @@ export const defineAssignedBooleanAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a single choice value of the attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a single choice value of the attribute. */
 export type OptionalAssignedChoiceAttributeValue = {
   __typename?: 'AssignedChoiceAttributeValue';
   /** Name of a value displayed in the interface. */
@@ -3847,11 +3731,7 @@ export const defineAssignedChoiceAttributeValueFactory: DefineTypeFactoryInterfa
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a date attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a date attribute. */
 export type OptionalAssignedDateAttribute = {
   __typename?: 'AssignedDateAttribute';
   /** Attribute assigned to an object. */
@@ -3871,11 +3751,7 @@ export const defineAssignedDateAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a date time attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a date time attribute. */
 export type OptionalAssignedDateTimeAttribute = {
   __typename?: 'AssignedDateTimeAttribute';
   /** Attribute assigned to an object. */
@@ -3895,11 +3771,7 @@ export const defineAssignedDateTimeAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents file attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents file attribute. */
 export type OptionalAssignedFileAttribute = {
   __typename?: 'AssignedFileAttribute';
   /** Attribute assigned to an object. */
@@ -3919,11 +3791,7 @@ export const defineAssignedFileAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents multi category reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents multi category reference attribute. */
 export type OptionalAssignedMultiCategoryReferenceAttribute = {
   __typename?: 'AssignedMultiCategoryReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -3943,11 +3811,7 @@ export const defineAssignedMultiCategoryReferenceAttributeFactory: DefineTypeFac
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a multi choice attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a multi choice attribute. */
 export type OptionalAssignedMultiChoiceAttribute = {
   __typename?: 'AssignedMultiChoiceAttribute';
   /** Attribute assigned to an object. */
@@ -3967,11 +3831,7 @@ export const defineAssignedMultiChoiceAttributeFactory: DefineTypeFactoryInterfa
   {}
 > = defineTypeFactory;
 
-/**
- * Represents multi collection reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents multi collection reference attribute. */
 export type OptionalAssignedMultiCollectionReferenceAttribute = {
   __typename?: 'AssignedMultiCollectionReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -3991,11 +3851,7 @@ export const defineAssignedMultiCollectionReferenceAttributeFactory: DefineTypeF
   {}
 > = defineTypeFactory;
 
-/**
- * Represents multi page reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents multi page reference attribute. */
 export type OptionalAssignedMultiPageReferenceAttribute = {
   __typename?: 'AssignedMultiPageReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4015,11 +3871,7 @@ export const defineAssignedMultiPageReferenceAttributeFactory: DefineTypeFactory
   {}
 > = defineTypeFactory;
 
-/**
- * Represents multi product reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents multi product reference attribute. */
 export type OptionalAssignedMultiProductReferenceAttribute = {
   __typename?: 'AssignedMultiProductReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4039,11 +3891,7 @@ export const defineAssignedMultiProductReferenceAttributeFactory: DefineTypeFact
   {}
 > = defineTypeFactory;
 
-/**
- * Represents multi product variant reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents multi product variant reference attribute. */
 export type OptionalAssignedMultiProductVariantReferenceAttribute = {
   __typename?: 'AssignedMultiProductVariantReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4063,11 +3911,7 @@ export const defineAssignedMultiProductVariantReferenceAttributeFactory: DefineT
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a numeric value of an attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a numeric value of an attribute. */
 export type OptionalAssignedNumericAttribute = {
   __typename?: 'AssignedNumericAttribute';
   /** Attribute assigned to an object. */
@@ -4087,11 +3931,7 @@ export const defineAssignedNumericAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents plain text attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents plain text attribute. */
 export type OptionalAssignedPlainTextAttribute = {
   __typename?: 'AssignedPlainTextAttribute';
   /** Attribute assigned to an object. */
@@ -4113,11 +3953,7 @@ export const defineAssignedPlainTextAttributeFactory: DefineTypeFactoryInterface
   {}
 > = defineTypeFactory;
 
-/**
- * Represents single category reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents single category reference attribute. */
 export type OptionalAssignedSingleCategoryReferenceAttribute = {
   __typename?: 'AssignedSingleCategoryReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4137,11 +3973,7 @@ export const defineAssignedSingleCategoryReferenceAttributeFactory: DefineTypeFa
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a single choice attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a single choice attribute. */
 export type OptionalAssignedSingleChoiceAttribute = {
   __typename?: 'AssignedSingleChoiceAttribute';
   /** Attribute assigned to an object. */
@@ -4161,11 +3993,7 @@ export const defineAssignedSingleChoiceAttributeFactory: DefineTypeFactoryInterf
   {}
 > = defineTypeFactory;
 
-/**
- * Represents single collection reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents single collection reference attribute. */
 export type OptionalAssignedSingleCollectionReferenceAttribute = {
   __typename?: 'AssignedSingleCollectionReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4185,11 +4013,7 @@ export const defineAssignedSingleCollectionReferenceAttributeFactory: DefineType
   {}
 > = defineTypeFactory;
 
-/**
- * Represents single page reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents single page reference attribute. */
 export type OptionalAssignedSinglePageReferenceAttribute = {
   __typename?: 'AssignedSinglePageReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4209,11 +4033,7 @@ export const defineAssignedSinglePageReferenceAttributeFactory: DefineTypeFactor
   {}
 > = defineTypeFactory;
 
-/**
- * Represents single product reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents single product reference attribute. */
 export type OptionalAssignedSingleProductReferenceAttribute = {
   __typename?: 'AssignedSingleProductReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4233,11 +4053,7 @@ export const defineAssignedSingleProductReferenceAttributeFactory: DefineTypeFac
   {}
 > = defineTypeFactory;
 
-/**
- * Represents single product variant reference attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents single product variant reference attribute. */
 export type OptionalAssignedSingleProductVariantReferenceAttribute = {
   __typename?: 'AssignedSingleProductVariantReferenceAttribute';
   /** Attribute assigned to an object. */
@@ -4257,11 +4073,7 @@ export const defineAssignedSingleProductVariantReferenceAttributeFactory: Define
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a swatch attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a swatch attribute. */
 export type OptionalAssignedSwatchAttribute = {
   __typename?: 'AssignedSwatchAttribute';
   /** Attribute assigned to an object. */
@@ -4281,11 +4093,7 @@ export const defineAssignedSwatchAttributeFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a single swatch value.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a single swatch value. */
 export type OptionalAssignedSwatchAttributeValue = {
   __typename?: 'AssignedSwatchAttributeValue';
   /** File associated with the attribute. */
@@ -4296,11 +4104,7 @@ export type OptionalAssignedSwatchAttributeValue = {
   name?: AssignedSwatchAttributeValue['name'] | undefined;
   /** Slug of the selected swatch value. */
   slug?: AssignedSwatchAttributeValue['slug'] | undefined;
-  /**
- * Translation of the name.
- *
- * Added in Saleor 3.22.
- */
+  /** Translation of the name. */
   translation?: AssignedSwatchAttributeValue['translation'] | undefined;
 };
 
@@ -4315,11 +4119,7 @@ export const defineAssignedSwatchAttributeValueFactory: DefineTypeFactoryInterfa
   {}
 > = defineTypeFactory;
 
-/**
- * Represents text attribute.
- *
- * Added in Saleor 3.22.
- */
+/** Represents text attribute. */
 export type OptionalAssignedTextAttribute = {
   __typename?: 'AssignedTextAttribute';
   /** Attribute assigned to an object. */
@@ -4406,11 +4206,7 @@ export type OptionalAttribute = {
   productTypes?: OptionalProductTypeCountableConnection | undefined;
   /** A list of product types that use this attribute as a product variant attribute. */
   productVariantTypes?: OptionalProductTypeCountableConnection | undefined;
-  /**
- * The reference types (product or page type) that are used to narrow down the choices of reference objects.
- *
- * Added in Saleor 3.22.
- */
+  /** The reference types (product or page type) that are used to narrow down the choices of reference objects. */
   referenceTypes?: Maybe<OptionalReferenceType[]> | undefined;
   /** Internal representation of an attribute name. */
   slug?: Attribute['slug'] | undefined;
@@ -4837,8 +4633,6 @@ export type OptionalAttributeCreateInput = {
  * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
  *
  * A maximum of 100 reference types can be specified.
- *
- * Added in Saleor 3.22.
  */
   referenceTypes?: AttributeCreateInput['referenceTypes'] | undefined;
   /** Internal representation of an attribute name. */
@@ -5274,8 +5068,6 @@ export type OptionalAttributeUpdateInput = {
  * Specifies reference types to narrow down the choices of reference objects. Applicable only for `REFERENCE` and `SINGLE_REFERENCE` attributes with `PRODUCT`, `PRODUCT_VARIANT` and `PAGE` entity types. Accepts `ProductType` IDs for `PRODUCT` and `PRODUCT_VARIANT` entity types, and `PageType` IDs for `PAGE` entity type. If omitted, all objects of the selected entity type are available as attribute values.
  *
  * A maximum of 100 reference types can be specified.
- *
- * Added in Saleor 3.22.
  */
   referenceTypes?: AttributeUpdateInput['referenceTypes'] | undefined;
   /** IDs of values to be removed from this attribute. */
@@ -5717,11 +5509,7 @@ export type OptionalAttributeValueInput = {
   numeric?: AttributeValueInput['numeric'] | undefined;
   /** Plain text content. */
   plainText?: AttributeValueInput['plainText'] | undefined;
-  /**
- * ID of the referenced entity for single reference attribute.
- *
- * Added in Saleor 3.22.
- */
+  /** ID of the referenced entity for single reference attribute. */
   reference?: AttributeValueInput['reference'] | undefined;
   /** List of entity IDs that will be used as references. */
   references?: AttributeValueInput['references'] | undefined;
@@ -6063,11 +5851,7 @@ export type OptionalBulkAttributeValueInput = {
   numeric?: BulkAttributeValueInput['numeric'] | undefined;
   /** Plain text content. */
   plainText?: BulkAttributeValueInput['plainText'] | undefined;
-  /**
- * ID of the referenced entity for single reference attribute.
- *
- * Added in Saleor 3.22.
- */
+  /** ID of the referenced entity for single reference attribute. */
   reference?: BulkAttributeValueInput['reference'] | undefined;
   /** List of entity IDs that will be used as references. */
   references?: BulkAttributeValueInput['references'] | undefined;
@@ -6199,11 +5983,7 @@ export const defineCardInputFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a card payment method used for a transaction.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a card payment method used for a transaction. */
 export type OptionalCardPaymentMethodDetails = {
   __typename?: 'CardPaymentMethodDetails';
   /** Card brand. */
@@ -6691,11 +6471,7 @@ export type OptionalCategoryTranslatableContent = {
   seoDescription?: CategoryTranslatableContent['seoDescription'] | undefined;
   /** SEO title to translate. */
   seoTitle?: CategoryTranslatableContent['seoTitle'] | undefined;
-  /**
- * Slug to translate.
- *
- * Added in Saleor 3.21.
- */
+  /** Slug to translate. */
   slug?: CategoryTranslatableContent['slug'] | undefined;
   /** Returns translated category fields for the given language code. */
   translation?: Maybe<OptionalCategoryTranslation> | undefined;
@@ -6768,11 +6544,7 @@ export type OptionalCategoryTranslation = {
   seoDescription?: CategoryTranslation['seoDescription'] | undefined;
   /** Translated SEO title. */
   seoTitle?: CategoryTranslation['seoTitle'] | undefined;
-  /**
- * Translated category slug.
- *
- * Added in Saleor 3.21.
- */
+  /** Translated category slug. */
   slug?: CategoryTranslation['slug'] | undefined;
   /** Represents the category fields to translate. */
   translatableContent?: Maybe<OptionalCategoryTranslatableContent> | undefined;
@@ -6946,8 +6718,6 @@ export type OptionalChannel = {
   stockSettings?: OptionalStockSettings | undefined;
   /**
  * Channel specific tax configuration.
- *
- * Added in Saleor 3.20.
  *
  * Requires one of the following permissions: AUTHENTICATED_STAFF_USER, AUTHENTICATED_APP.
  */
@@ -7473,11 +7243,7 @@ export type OptionalCheckout = {
   chargeStatus?: Checkout['chargeStatus'] | undefined;
   /** The date and time when the checkout was created. */
   created?: Checkout['created'] | undefined;
-  /**
- * The customer note for the checkout.
- *
- * Added in Saleor 3.21.
- */
+  /** The customer note for the checkout. */
   customerNote?: Checkout['customerNote'] | undefined;
   /**
  * The delivery method selected for this checkout.
@@ -7602,8 +7368,6 @@ export type OptionalCheckout = {
   user?: Maybe<OptionalUser> | undefined;
   /**
  * The voucher assigned to the checkout.
- *
- * Added in Saleor 3.18.
  *
  * Requires one of the following permissions: MANAGE_DISCOUNTS.
  */
@@ -7901,8 +7665,6 @@ export type OptionalCheckoutCreateInput = {
  * Checkout public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
- *
- * Added in Saleor 3.21.
  */
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
@@ -7911,21 +7673,11 @@ export type OptionalCheckoutCreateInput = {
  * Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
- *
- * Added in Saleor 3.21.
  */
   privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
-  /**
- * Indicates whether the billing address should be saved to the user’s address book upon checkout completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the billing address should be saved to the user’s address book upon checkout completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to save the address. */
   saveBillingAddress?: CheckoutCreateInput['saveBillingAddress'] | undefined;
-  /**
- * Indicates whether the shipping address should be saved to the user’s address book upon checkout completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the shipping address should be saved to the user’s address book upon checkout completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to save the address. */
   saveShippingAddress?: CheckoutCreateInput['saveShippingAddress'] | undefined;
   /** The mailing address to where the checkout will be shipped. Note: the address will be ignored if the checkout doesn't contain shippable items. `skipValidation` requires HANDLE_CHECKOUTS and AUTHENTICATED_APP permissions. */
   shippingAddress?: Maybe<OptionalAddressInput> | undefined;
@@ -8026,8 +7778,6 @@ export const defineCheckoutCustomerDetachFactory: DefineTypeFactoryInterface<
 
 /**
  * Updates customer note in the existing checkout object.
- *
- * Added in Saleor 3.21.
  *
  * Triggers the following webhook events:
  * - CHECKOUT_UPDATED (async): A checkout was updated.
@@ -8323,8 +8073,6 @@ export type OptionalCheckoutLine = {
   /**
  * Determine if the line is a gift.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   isGift?: CheckoutLine['isGift'] | undefined;
@@ -8346,17 +8094,9 @@ export type OptionalCheckoutLine = {
  * Requires one of the following permissions: MANAGE_CHECKOUTS, HANDLE_CHECKOUTS.
  */
   priceOverrideReason?: CheckoutLine['priceOverrideReason'] | undefined;
-  /**
- * The sum of the checkout line price prior to promotion.
- *
- * Added in Saleor 3.21.
- */
+  /** The sum of the checkout line price prior to promotion. */
   priorTotalPrice?: Maybe<OptionalMoney> | undefined;
-  /**
- * The unit price of the checkout line prior to promotion.
- *
- * Added in Saleor 3.21.
- */
+  /** The unit price of the checkout line prior to promotion. */
   priorUnitPrice?: Maybe<OptionalMoney> | undefined;
   /** List of private metadata items. Requires staff permissions to access. */
   privateMetadata?: OptionalMetadataItem[] | undefined;
@@ -8554,9 +8294,7 @@ export type OptionalCheckoutLineUpdateInput = {
   /** ID of the line. */
   lineId?: CheckoutLineUpdateInput['lineId'] | undefined;
   /**
- * Checkout line public metadata. Will add and update keys. To delete keys use deleteMetadata mutation.
- *
- * Added in Saleor 3.21. Can be read by any API client authorized to read the object it's attached to.
+ * Checkout line public metadata. Will add and update keys. To delete keys use deleteMetadata mutation. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
@@ -8787,23 +8525,11 @@ export type OptionalCheckoutSettings = {
  * Added in Saleor 3.23.
  */
   allowLegacyGiftCardUse?: CheckoutSettings['allowLegacyGiftCardUse'] | undefined;
-  /**
- * The date time defines the earliest checkout creation date on which fully paid checkouts can begin to be automatically completed.
- *
- * Added in Saleor 3.22.
- */
+  /** The date time defines the earliest checkout creation date on which fully paid checkouts can begin to be automatically completed. */
   automaticCompletionCutOffDate?: CheckoutSettings['automaticCompletionCutOffDate'] | undefined;
-  /**
- * The time in minutes to wait after a checkout is fully paid before automatically completing it.
- *
- * Added in Saleor 3.22.
- */
+  /** The time in minutes to wait after a checkout is fully paid before automatically completing it. */
   automaticCompletionDelay?: CheckoutSettings['automaticCompletionDelay'] | undefined;
-  /**
- * Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `charge_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount.
- *
- * Added in Saleor 3.20.
- */
+  /** Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `charge_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount. */
   automaticallyCompleteFullyPaidCheckouts?: CheckoutSettings['automaticallyCompleteFullyPaidCheckouts'] | undefined;
   /** Default `true`. Determines if the checkout mutations should use legacy error flow. In legacy flow, all mutations can raise an exception unrelated to the requested action - (e.g. out-of-stock exception when updating checkoutShippingAddress.) If `false`, the errors will be aggregated in `checkout.problems` field. Some of the `problems` can block the finalizing checkout process. The legacy flow will be removed in Saleor 4.0. The flow with `checkout.problems` will be the default one. */
   useLegacyErrorFlow?: CheckoutSettings['useLegacyErrorFlow'] | undefined;
@@ -8828,17 +8554,9 @@ export type OptionalCheckoutSettingsInput = {
  * Added in Saleor 3.23.
  */
   allowLegacyGiftCardUse?: CheckoutSettingsInput['allowLegacyGiftCardUse'] | undefined;
-  /**
- * Settings for automatic completion of fully paid checkouts.
- *
- * Added in Saleor 3.22.
- */
+  /** Settings for automatic completion of fully paid checkouts. */
   automaticCompletion?: Maybe<OptionalCheckoutAutoCompleteInput> | undefined;
-  /**
- * Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `authorize_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount.
- *
- * Added in Saleor 3.20.
- */
+  /** Default `false`. Determines if the paid checkouts should be automatically completed. This setting applies only to checkouts where payment was processed through transactions.When enabled, the checkout will be automatically completed once the checkout `authorize_status` reaches `FULL`. This occurs when the total sum of charged and authorized transaction amounts equals or exceeds the checkout's total amount. */
   automaticallyCompleteFullyPaidCheckouts?: CheckoutSettingsInput['automaticallyCompleteFullyPaidCheckouts'] | undefined;
   /** Default `true`. Determines if the checkout mutations should use legacy error flow. In legacy flow, all mutations can raise an exception unrelated to the requested action - (e.g. out-of-stock exception when updating checkoutShippingAddress.) If `false`, the errors will be aggregated in `checkout.problems` field. Some of the `problems` can block the finalizing checkout process. The legacy flow will be removed in Saleor 4.0. The flow with `checkout.problems` will be the default one. */
   useLegacyErrorFlow?: CheckoutSettingsInput['useLegacyErrorFlow'] | undefined;
@@ -9656,11 +9374,7 @@ export type OptionalCollectionTranslatableContent = {
   seoDescription?: CollectionTranslatableContent['seoDescription'] | undefined;
   /** SEO title to translate. */
   seoTitle?: CollectionTranslatableContent['seoTitle'] | undefined;
-  /**
- * Slug to translate
- *
- * Added in Saleor 3.21.
- */
+  /** Slug to translate */
   slug?: CollectionTranslatableContent['slug'] | undefined;
   /** Returns translated collection fields for the given language code. */
   translation?: Maybe<OptionalCollectionTranslation> | undefined;
@@ -9733,11 +9447,7 @@ export type OptionalCollectionTranslation = {
   seoDescription?: CollectionTranslation['seoDescription'] | undefined;
   /** Translated SEO title. */
   seoTitle?: CollectionTranslation['seoTitle'] | undefined;
-  /**
- * Translated collection slug.
- *
- * Added in Saleor 3.21.
- */
+  /** Translated collection slug. */
   slug?: CollectionTranslation['slug'] | undefined;
   /** Represents the collection fields to translate. */
   translatableContent?: Maybe<OptionalCollectionTranslatableContent> | undefined;
@@ -11458,11 +11168,7 @@ export type OptionalDiscountError = {
   message?: DiscountError['message'] | undefined;
   /** List of products IDs which causes the error. */
   products?: DiscountError['products'] | undefined;
-  /**
- * List of voucher codes which causes the error.
- *
- * Added in Saleor 3.18.
- */
+  /** List of voucher codes which causes the error. */
   voucherCodes?: DiscountError['voucherCodes'] | undefined;
 };
 
@@ -11608,43 +11314,27 @@ export type OptionalDraftOrderCreateInput = {
   discount?: DraftOrderCreateInput['discount'] | undefined;
   /** External ID of this order. */
   externalReference?: DraftOrderCreateInput['externalReference'] | undefined;
-  /**
- * Order language code.
- *
- * Added in Saleor 3.21.
- */
+  /** Order language code. */
   languageCode?: DraftOrderCreateInput['languageCode'] | undefined;
   /** Variant line input consisting of variant ID and quantity of products. */
   lines?: Maybe<OptionalOrderLineCreateInput[]> | undefined;
   /**
- * Order public metadata.
- *
- * Added in Saleor 3.21. Can be read by any API client authorized to read the object it's attached to.
+ * Order public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
- * Order private metadata.
- *
- * Added in Saleor 3.21. Requires permissions to modify and to read the metadata of the object it's attached to.
+ * Order private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** URL of a view where users should be redirected to see the order details. URL in RFC 1808 format. */
   redirectUrl?: DraftOrderCreateInput['redirectUrl'] | undefined;
-  /**
- * Indicates whether the billing address should be saved to the user’s address book upon draft order completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to not save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the billing address should be saved to the user’s address book upon draft order completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to not save the address. */
   saveBillingAddress?: DraftOrderCreateInput['saveBillingAddress'] | undefined;
-  /**
- * Indicates whether the shipping address should be saved to the user’s address book upon draft order completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to not save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the shipping address should be saved to the user’s address book upon draft order completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to not save the address. */
   saveShippingAddress?: DraftOrderCreateInput['saveShippingAddress'] | undefined;
   /** Shipping address of the customer. */
   shippingAddress?: Maybe<OptionalAddressInput> | undefined;
@@ -11656,11 +11346,7 @@ export type OptionalDraftOrderCreateInput = {
   userEmail?: DraftOrderCreateInput['userEmail'] | undefined;
   /** ID of the voucher associated with the order. */
   voucher?: DraftOrderCreateInput['voucher'] | undefined;
-  /**
- * A code of the voucher associated with the order.
- *
- * Added in Saleor 3.18.
- */
+  /** A code of the voucher associated with the order. */
   voucherCode?: DraftOrderCreateInput['voucherCode'] | undefined;
 };
 
@@ -11762,41 +11448,25 @@ export type OptionalDraftOrderInput = {
   discount?: DraftOrderInput['discount'] | undefined;
   /** External ID of this order. */
   externalReference?: DraftOrderInput['externalReference'] | undefined;
-  /**
- * Order language code.
- *
- * Added in Saleor 3.21.
- */
+  /** Order language code. */
   languageCode?: DraftOrderInput['languageCode'] | undefined;
   /**
- * Order public metadata.
- *
- * Added in Saleor 3.21. Can be read by any API client authorized to read the object it's attached to.
+ * Order public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
- * Order private metadata.
- *
- * Added in Saleor 3.21. Requires permissions to modify and to read the metadata of the object it's attached to.
+ * Order private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** URL of a view where users should be redirected to see the order details. URL in RFC 1808 format. */
   redirectUrl?: DraftOrderInput['redirectUrl'] | undefined;
-  /**
- * Indicates whether the billing address should be saved to the user’s address book upon draft order completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to not save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the billing address should be saved to the user’s address book upon draft order completion. Can only be set when a billing address is provided. If not specified along with the address, the default behavior is to not save the address. */
   saveBillingAddress?: DraftOrderInput['saveBillingAddress'] | undefined;
-  /**
- * Indicates whether the shipping address should be saved to the user’s address book upon draft order completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to not save the address.
- *
- * Added in Saleor 3.21.
- */
+  /** Indicates whether the shipping address should be saved to the user’s address book upon draft order completion.Can only be set when a shipping address is provided. If not specified along with the address, the default behavior is to not save the address. */
   saveShippingAddress?: DraftOrderInput['saveShippingAddress'] | undefined;
   /** Shipping address of the customer. */
   shippingAddress?: Maybe<OptionalAddressInput> | undefined;
@@ -11808,11 +11478,7 @@ export type OptionalDraftOrderInput = {
   userEmail?: DraftOrderInput['userEmail'] | undefined;
   /** ID of the voucher associated with the order. */
   voucher?: DraftOrderInput['voucher'] | undefined;
-  /**
- * A code of the voucher associated with the order.
- *
- * Added in Saleor 3.18.
- */
+  /** A code of the voucher associated with the order. */
   voucherCode?: DraftOrderInput['voucherCode'] | undefined;
 };
 
@@ -12469,8 +12135,6 @@ export const defineExportProductsInputFactory: DefineTypeFactoryInterface<
 
 /**
  * Export voucher codes to csv/xlsx file.
- *
- * Added in Saleor 3.18.
  *
  * Requires one of the following permissions: MANAGE_DISCOUNTS.
  *
@@ -13723,9 +13387,7 @@ export type OptionalGiftCardCreateInput = {
   /** Determine if gift card is active. */
   isActive?: GiftCardCreateInput['isActive'] | undefined;
   /**
- * Gift Card public metadata.
- *
- * Added in Saleor 3.21. Can be read by any API client authorized to read the object it's attached to.
+ * Gift Card public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
@@ -13733,9 +13395,7 @@ export type OptionalGiftCardCreateInput = {
   /** The gift card note from the staff member. */
   note?: GiftCardCreateInput['note'] | undefined;
   /**
- * Gift Card private metadata.
- *
- * Added in Saleor 3.21. Requires permissions to modify and to read the metadata of the object it's attached to.
+ * Gift Card private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
@@ -14514,17 +14174,13 @@ export type OptionalGiftCardUpdateInput = {
   /** The gift card expiry date. */
   expiryDate?: GiftCardUpdateInput['expiryDate'] | undefined;
   /**
- * Gift Card public metadata.
- *
- * Added in Saleor 3.21. Can be read by any API client authorized to read the object it's attached to.
+ * Gift Card public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
- * Gift Card private metadata.
- *
- * Added in Saleor 3.21. Requires permissions to modify and to read the metadata of the object it's attached to.
+ * Gift Card private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
@@ -16565,23 +16221,17 @@ export type OptionalMutation = {
   /**
  * Add a problem to the calling app.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: AUTHENTICATED_APP.
  */
   appProblemCreate?: Maybe<OptionalAppProblemCreate> | undefined;
   /**
  * Dismiss problems for an app.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: MANAGE_APPS, AUTHENTICATED_APP.
  */
   appProblemDismiss?: Maybe<OptionalAppProblemDismiss> | undefined;
   /**
  * Re-enable sync webhooks for provided app. Can be used to manually re-enable sync webhooks for the app before the cooldown period ends.
- *
- * Added in Saleor 3.21.
  *
  * Requires one of the following permissions: MANAGE_APPS.
  */
@@ -16908,8 +16558,6 @@ export type OptionalMutation = {
   checkoutCustomerDetach?: Maybe<OptionalCheckoutCustomerDetach> | undefined;
   /**
  * Updates customer note in the existing checkout object.
- *
- * Added in Saleor 3.21.
  *
  * Triggers the following webhook events:
  * - CHECKOUT_UPDATED (async): A checkout was updated.
@@ -17292,8 +16940,6 @@ export type OptionalMutation = {
   exportProducts?: Maybe<OptionalExportProducts> | undefined;
   /**
  * Export voucher codes to csv/xlsx file.
- *
- * Added in Saleor 3.18.
  *
  * Requires one of the following permissions: MANAGE_DISCOUNTS.
  *
@@ -18344,15 +17990,11 @@ export type OptionalMutation = {
   /**
  * Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: MANAGE_SETTINGS.
  */
   refundReasonReferenceClear?: Maybe<OptionalRefundReasonReferenceTypeClear> | undefined;
   /**
  * Update refund settings across all channels.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: MANAGE_SETTINGS.
  */
@@ -18843,8 +18485,6 @@ export type OptionalMutation = {
   /**
  * Deletes voucher codes.
  *
- * Added in Saleor 3.18.
- *
  * Requires one of the following permissions: MANAGE_DISCOUNTS.
  *
  * Triggers the following webhook events:
@@ -18948,11 +18588,7 @@ export const defineNameTranslationInputFactory: DefineTypeFactoryInterface<
 /** An object with an ID */
 export type OptionalNode = OptionalAddress | OptionalAllocation | OptionalApp | OptionalAppExtension | OptionalAppInstallation | OptionalAppProblem | OptionalAppToken | OptionalAttribute | OptionalAttributeTranslatableContent | OptionalAttributeTranslation | OptionalAttributeValue | OptionalAttributeValueTranslatableContent | OptionalAttributeValueTranslation | OptionalCategory | OptionalCategoryTranslatableContent | OptionalCategoryTranslation | OptionalChannel | OptionalCheckout | OptionalCheckoutLine | OptionalCollection | OptionalCollectionChannelListing | OptionalCollectionTranslatableContent | OptionalCollectionTranslation | OptionalCustomerEvent | OptionalCustomerType | OptionalEventDelivery | OptionalEventDeliveryAttempt | OptionalExportEvent | OptionalExportFile | OptionalFulfillment | OptionalFulfillmentLine | OptionalGiftCard | OptionalGiftCardEvent | OptionalGiftCardTag | OptionalGroup | OptionalInvoice | OptionalMenu | OptionalMenuItem | OptionalMenuItemTranslatableContent | OptionalMenuItemTranslation | OptionalOrder | OptionalOrderDiscount | OptionalOrderEvent | OptionalOrderLine | OptionalPage | OptionalPageTranslatableContent | OptionalPageTranslation | OptionalPageType | OptionalPayment | OptionalProduct | OptionalProductChannelListing | OptionalProductMedia | OptionalProductMediaTranslatableContent | OptionalProductMediaTranslation | OptionalProductTranslatableContent | OptionalProductTranslation | OptionalProductType | OptionalProductVariant | OptionalProductVariantChannelListing | OptionalProductVariantTranslatableContent | OptionalProductVariantTranslation | OptionalPromotion | OptionalPromotionCreatedEvent | OptionalPromotionEndedEvent | OptionalPromotionRule | OptionalPromotionRuleCreatedEvent | OptionalPromotionRuleDeletedEvent | OptionalPromotionRuleTranslatableContent | OptionalPromotionRuleTranslation | OptionalPromotionRuleUpdatedEvent | OptionalPromotionStartedEvent | OptionalPromotionTranslatableContent | OptionalPromotionTranslation | OptionalPromotionUpdatedEvent | OptionalSale | OptionalSaleChannelListing | OptionalSaleTranslatableContent | OptionalSaleTranslation | OptionalShippingMethod | OptionalShippingMethodChannelListing | OptionalShippingMethodPostalCodeRule | OptionalShippingMethodTranslatableContent | OptionalShippingMethodTranslation | OptionalShippingMethodType | OptionalShippingZone | OptionalShopTranslation | OptionalStaffNotificationRecipient | OptionalStock | OptionalTaxClass | OptionalTaxConfiguration | OptionalTransaction | OptionalTransactionEvent | OptionalTransactionItem | OptionalUser | OptionalVoucher | OptionalVoucherChannelListing | OptionalVoucherTranslatableContent | OptionalVoucherTranslation | OptionalWarehouse | OptionalWebhook;
 
-/**
- * An object with attributes.
- *
- * Added in Saleor 3.22.
- */
+/** An object with attributes. */
 export type OptionalObjectWithAttributes = OptionalPage | OptionalProduct | OptionalProductVariant | OptionalUser;
 
 export type OptionalObjectWithMetadata = OptionalAddress | OptionalApp | OptionalAttribute | OptionalCategory | OptionalChannel | OptionalCheckout | OptionalCheckoutLine | OptionalCollection | OptionalCustomerType | OptionalFulfillment | OptionalGiftCard | OptionalInvoice | OptionalMenu | OptionalMenuItem | OptionalOrder | OptionalOrderLine | OptionalPage | OptionalPageType | OptionalPayment | OptionalProduct | OptionalProductMedia | OptionalProductType | OptionalProductVariant | OptionalPromotion | OptionalSale | OptionalShippingMethod | OptionalShippingMethodType | OptionalShippingZone | OptionalShop | OptionalTaxClass | OptionalTaxConfiguration | OptionalTransactionItem | OptionalUser | OptionalVoucher | OptionalWarehouse;
@@ -19156,11 +18792,7 @@ export type OptionalOrder = {
   transactions?: OptionalTransactionItem[] | undefined;
   /** Translated discount name. */
   translatedDiscountName?: Order['translatedDiscountName'] | undefined;
-  /**
- * Undiscounted total price of shipping.
- *
- * Added in Saleor 3.19.
- */
+  /** Undiscounted total price of shipping. */
   undiscountedShippingPrice?: OptionalMoney | undefined;
   /** Undiscounted total amount of the order. */
   undiscountedTotal?: OptionalTaxedMoney | undefined;
@@ -19172,11 +18804,7 @@ export type OptionalOrder = {
   userEmail?: Order['userEmail'] | undefined;
   /** Voucher linked to the order. */
   voucher?: Maybe<OptionalVoucher> | undefined;
-  /**
- * Voucher code that was used for Order.
- *
- * Added in Saleor 3.18.
- */
+  /** Voucher code that was used for Order. */
   voucherCode?: Order['voucherCode'] | undefined;
   /** Weight of the order. */
   weight?: OptionalWeight | undefined;
@@ -19469,11 +19097,7 @@ export type OptionalOrderBulkCreateInput = {
   transactions?: Maybe<OptionalTransactionCreateInput[]> | undefined;
   /** Customer associated with the order. */
   user?: OptionalOrderBulkCreateUserInput | undefined;
-  /**
- * Code of a voucher associated with the order.
- *
- * Added in Saleor 3.18.
- */
+  /** Code of a voucher associated with the order. */
   voucherCode?: OrderBulkCreateInput['voucherCode'] | undefined;
   /** Weight of the order in kg. */
   weight?: OrderBulkCreateInput['weight'] | undefined;
@@ -19572,11 +19196,7 @@ export type OptionalOrderBulkCreateOrderLineInput = {
   privateMetadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** The name of the product. */
   productName?: OrderBulkCreateOrderLineInput['productName'] | undefined;
-  /**
- * The SKU of the product.
- *
- * Added in Saleor 3.18.
- */
+  /** The SKU of the product. */
   productSku?: OrderBulkCreateOrderLineInput['productSku'] | undefined;
   /** Number of items in the order line */
   quantity?: OrderBulkCreateOrderLineInput['quantity'] | undefined;
@@ -19606,23 +19226,11 @@ export type OptionalOrderBulkCreateOrderLineInput = {
   translatedVariantName?: OrderBulkCreateOrderLineInput['translatedVariantName'] | undefined;
   /** Price of the order line excluding applied discount. */
   undiscountedTotalPrice?: OptionalTaxedMoneyInput | undefined;
-  /**
- * Reason of the discount on order line.
- *
- * Added in Saleor 3.19.
- */
+  /** Reason of the discount on order line. */
   unitDiscountReason?: OrderBulkCreateOrderLineInput['unitDiscountReason'] | undefined;
-  /**
- * Type of the discount: fixed or percent
- *
- * Added in Saleor 3.19.
- */
+  /** Type of the discount: fixed or percent */
   unitDiscountType?: OrderBulkCreateOrderLineInput['unitDiscountType'] | undefined;
-  /**
- * Value of the discount. Can store fixed value or percent value
- *
- * Added in Saleor 3.19.
- */
+  /** Value of the discount. Can store fixed value or percent value */
   unitDiscountValue?: OrderBulkCreateOrderLineInput['unitDiscountValue'] | undefined;
   /** The external ID of the product variant. */
   variantExternalReference?: OrderBulkCreateOrderLineInput['variantExternalReference'] | undefined;
@@ -20001,11 +19609,7 @@ export type OptionalOrderDiscount = {
  * Requires one of the following permissions: MANAGE_ORDERS.
  */
   reason?: OrderDiscount['reason'] | undefined;
-  /**
- * The amount of discount applied to the order.
- *
- * Added in Saleor 3.21.
- */
+  /** The amount of discount applied to the order. */
   total?: OptionalMoney | undefined;
   /** Translated name of the applied discount. */
   translatedName?: OrderDiscount['translatedName'] | undefined;
@@ -20690,16 +20294,10 @@ export type OptionalOrderGrantRefundCreateInput = {
   lines?: Maybe<OptionalOrderGrantRefundCreateLineInput[]> | undefined;
   /** Reason of the granted refund. */
   reason?: OrderGrantRefundCreateInput['reason'] | undefined;
-  /**
- * ID of a `Page` (Model) to reference in reason.
- *
- * Added in Saleor 3.22.
- */
+  /** ID of a `Page` (Model) to reference in reason. */
   reasonReference?: OrderGrantRefundCreateInput['reasonReference'] | undefined;
   /**
  * The ID of the transaction item related to the granted refund. If `amount` provided in the input, the transaction.chargedAmount needs to be equal or greater than provided `amount`.If `amount` is not provided in the input and calculated automatically by Saleor, the `min(calculatedAmount, transaction.chargedAmount)` will be used. Field required starting from Saleor 3.21.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -20827,18 +20425,12 @@ export type OptionalOrderGrantRefundUpdateInput = {
   grantRefundForShipping?: OrderGrantRefundUpdateInput['grantRefundForShipping'] | undefined;
   /** Reason of the granted refund. */
   reason?: OrderGrantRefundUpdateInput['reason'] | undefined;
-  /**
- * ID of a `Page` (Model) to reference in reason.
- *
- * Added in Saleor 3.22.
- */
+  /** ID of a `Page` (Model) to reference in reason. */
   reasonReference?: OrderGrantRefundUpdateInput['reasonReference'] | undefined;
   /** Lines to remove from granted refund. */
   removeLines?: OrderGrantRefundUpdateInput['removeLines'] | undefined;
   /**
  * The ID of the transaction item related to the granted refund. If `amount` provided in the input, the transaction.chargedAmount needs to be equal or greater than provided `amount`.If `amount` is not provided in the input and calculated automatically by Saleor, the `min(calculatedAmount, transaction.chargedAmount)` will be used.Field will be required starting from Saleor 3.21.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -20918,37 +20510,17 @@ export type OptionalOrderGrantedRefund = {
   id?: OrderGrantedRefund['id'] | undefined;
   /** Lines assigned to the granted refund. */
   lines?: Maybe<OptionalOrderGrantedRefundLine[]> | undefined;
-  /**
- * Reason of the refund.
- *
- * Added in Saleor 3.22.
- */
+  /** Reason of the refund. */
   reason?: OrderGrantedRefund['reason'] | undefined;
-  /**
- * Reason Model (Page) reference for refund.
- *
- * Added in Saleor 3.22.
- */
+  /** Reason Model (Page) reference for refund. */
   reasonReference?: Maybe<OptionalPage> | undefined;
   /** If true, the refunded amount includes the shipping price.If false, the refunded amount does not include the shipping price. */
   shippingCostsIncluded?: OrderGrantedRefund['shippingCostsIncluded'] | undefined;
-  /**
- * Status of the granted refund calculated based on transactionItem assigned to granted refund.
- *
- * Added in Saleor 3.20.
- */
+  /** Status of the granted refund calculated based on transactionItem assigned to granted refund. */
   status?: OrderGrantedRefund['status'] | undefined;
-  /**
- * The transaction assigned to the granted refund.
- *
- * Added in Saleor 3.20.
- */
+  /** The transaction assigned to the granted refund. */
   transaction?: Maybe<OptionalTransactionItem> | undefined;
-  /**
- * List of refund events associated with the granted refund.
- *
- * Added in Saleor 3.20.
- */
+  /** List of refund events associated with the granted refund. */
   transactionEvents?: Maybe<OptionalTransactionEvent[]> | undefined;
   /** Time of last update. */
   updatedAt?: OrderGrantedRefund['updatedAt'] | undefined;
@@ -21005,18 +20577,12 @@ export type OptionalOrderLine = {
  * Requires one of the following permissions: MANAGE_PRODUCTS, MANAGE_ORDERS.
  */
   allocations?: Maybe<OptionalAllocation[]> | undefined;
-  /**
- * List of applied discounts
- *
- * Added in Saleor 3.21.
- */
+  /** List of applied discounts */
   discounts?: Maybe<OptionalOrderLineDiscount[]> | undefined;
   /** ID of the order line. */
   id?: OrderLine['id'] | undefined;
   /**
  * Determine if the line is a gift.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -21764,8 +21330,6 @@ export type OptionalOrderSettings = {
   /**
  * Time in hours after which the draft order line price will be refreshed.
  *
- * Added in Saleor 3.21.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   draftOrderLinePriceFreezePeriod?: OrderSettings['draftOrderLinePriceFreezePeriod'] | undefined;
@@ -21773,8 +21337,6 @@ export type OptionalOrderSettings = {
   expireOrdersAfter?: OrderSettings['expireOrdersAfter'] | undefined;
   /**
  * Determine if voucher applied on draft order should be count toward voucher usage.
- *
- * Added in Saleor 3.18.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -21790,8 +21352,6 @@ export type OptionalOrderSettings = {
  * - When legacy propagation is enabled, discounts from these vouchers are represented as `OrderDiscount` objects, attached to the order and returned in the `Order.discounts` field. Additionally, percentage-based vouchers are converted to fixed-value discounts.
  * - When legacy propagation is disabled, discounts are represented as `OrderLineDiscount` objects, attached to individual lines and returned in the `OrderLine.discounts` field. In this case, percentage-based vouchers retain their original type.
  * In future releases, `OrderLineDiscount` will become the default behavior, and this flag will be deprecated and removed.
- *
- * Added in Saleor 3.21.
  */
   useLegacyLineDiscountPropagation?: OrderSettings['useLegacyLineDiscountPropagation'] | undefined;
 };
@@ -21841,8 +21401,6 @@ export type OptionalOrderSettingsInput = {
   /**
  * Time in hours after which the draft order line price will be refreshed. Default value is 24 hours. Enter 0 or null to disable.
  *
- * Added in Saleor 3.21.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   draftOrderLinePriceFreezePeriod?: OrderSettingsInput['draftOrderLinePriceFreezePeriod'] | undefined;
@@ -21852,8 +21410,6 @@ export type OptionalOrderSettingsInput = {
  * Specify whether a coupon applied to draft orders will count toward voucher usage.
  *
  * Warning:  when switching this setting from `false` to `true`, the vouchers will be disconnected from all draft orders.
- *
- * Added in Saleor 3.18.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -21869,8 +21425,6 @@ export type OptionalOrderSettingsInput = {
  * - When legacy propagation is enabled, discounts from these vouchers are represented as `OrderDiscount` objects, attached to the order and returned in the `Order.discounts` field. Additionally, percentage-based vouchers are converted to fixed-value discounts.
  * - When legacy propagation is disabled, discounts are represented as `OrderLineDiscount` objects, attached to individual lines and returned in the `OrderLine.discounts` field. In this case, percentage-based vouchers retain their original type.
  * In future releases, `OrderLineDiscount` will become the default behavior, and this flag will be deprecated and removed.
- *
- * Added in Saleor 3.21.
  */
   useLegacyLineDiscountPropagation?: OrderSettingsInput['useLegacyLineDiscountPropagation'] | undefined;
 };
@@ -21997,24 +21551,16 @@ export type OptionalOrderUpdateInput = {
   billingAddress?: Maybe<OptionalAddressInput> | undefined;
   /** External ID of this order. */
   externalReference?: OrderUpdateInput['externalReference'] | undefined;
-  /**
- * Order language code.
- *
- * Added in Saleor 3.21.
- */
+  /** Order language code. */
   languageCode?: OrderUpdateInput['languageCode'] | undefined;
   /**
- * Order public metadata.
- *
- * Added in Saleor 3.21.Can be read by any API client authorized to read the object it's attached to.
+ * Order public metadata. Can be read by any API client authorized to read the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /**
- * Order private metadata.
- *
- * Added in Saleor 3.21.Requires permissions to modify and to read the metadata of the object it's attached to.
+ * Order private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
  *
  * Warning: never store sensitive information, including financial data such as credit card details.
  */
@@ -22205,11 +21751,7 @@ export const defineOrderWhereInputFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a payment method used for a transaction.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a payment method used for a transaction. */
 export type OptionalOtherPaymentMethodDetails = {
   __typename?: 'OtherPaymentMethodDetails';
   /** Name of the payment method. */
@@ -22247,17 +21789,9 @@ export const defineOtherPaymentMethodDetailsInputFactory: DefineTypeFactoryInter
 /** A static page that can be manually added by a shop operator through the dashboard. */
 export type OptionalPage = {
   __typename?: 'Page';
-  /**
- * Get a single attribute attached to page by attribute slug.
- *
- * Added in Saleor 3.22.
- */
+  /** Get a single attribute attached to page by attribute slug. */
   assignedAttribute?: Maybe<OptionalAssignedAttribute> | undefined;
-  /**
- * List of attributes assigned to this page.
- *
- * Added in Saleor 3.22.
- */
+  /** List of attributes assigned to this page. */
   assignedAttributes?: OptionalAssignedAttribute[] | undefined;
   /** Get a single attribute attached to page by attribute slug. */
   attribute?: Maybe<OptionalSelectedAttribute> | undefined;
@@ -22773,11 +22307,7 @@ export type OptionalPageTranslatableContent = {
   seoDescription?: PageTranslatableContent['seoDescription'] | undefined;
   /** SEO title to translate. */
   seoTitle?: PageTranslatableContent['seoTitle'] | undefined;
-  /**
- * Slug to translate.
- *
- * Added in Saleor 3.21.
- */
+  /** Slug to translate. */
   slug?: PageTranslatableContent['slug'] | undefined;
   /** Page title to translate. */
   title?: PageTranslatableContent['title'] | undefined;
@@ -22842,11 +22372,7 @@ export type OptionalPageTranslation = {
   seoDescription?: PageTranslation['seoDescription'] | undefined;
   /** Translated SEO title. */
   seoTitle?: PageTranslation['seoTitle'] | undefined;
-  /**
- * Translated page slug.
- *
- * Added in Saleor 3.21.
- */
+  /** Translated page slug. */
   slug?: PageTranslation['slug'] | undefined;
   /** Translated page title. */
   title?: PageTranslation['title'] | undefined;
@@ -24051,11 +23577,7 @@ export const definePaymentListGatewaysFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Represents a payment method used for a transaction.
- *
- * Added in Saleor 3.22.
- */
+/** Represents a payment method used for a transaction. */
 export type OptionalPaymentMethodDetails = OptionalCardPaymentMethodDetails | OptionalGiftCardPaymentMethodDetails | OptionalOtherPaymentMethodDetails;
 
 export type OptionalPaymentMethodDetailsCardFilterInput = {
@@ -24094,11 +23616,7 @@ export const definePaymentMethodDetailsFilterInputFactory: DefineTypeFactoryInte
   {}
 > = defineTypeFactory;
 
-/**
- * Details of the payment method used for the transaction. One of `card`, `other`, or `giftCard` is required.
- *
- * Added in Saleor 3.22.
- */
+/** Details of the payment method used for the transaction. One of `card`, `other`, or `giftCard` is required. */
 export type OptionalPaymentMethodDetailsInput = {
   __typename?: 'PaymentMethodDetailsInput';
   /** Details of the card payment method used for the transaction. */
@@ -24417,25 +23935,13 @@ export const definePaymentRefundEventFactory: DefineTypeFactoryInterface<
 /** Represents the channel-specific payment settings. */
 export type OptionalPaymentSettings = {
   __typename?: 'PaymentSettings';
-  /**
- * Specifies the earliest date on which funds for expired checkouts can begin to be released. Expired checkouts dated before this cut-off will not have their funds released. Additionally, no funds will be released for checkouts that are more than one year old, regardless of the cut-off date.
- *
- * Added in Saleor 3.20.
- */
+  /** Specifies the earliest date on which funds for expired checkouts can begin to be released. Expired checkouts dated before this cut-off will not have their funds released. Additionally, no funds will be released for checkouts that are more than one year old, regardless of the cut-off date. */
   checkoutReleaseFundsCutOffDate?: PaymentSettings['checkoutReleaseFundsCutOffDate'] | undefined;
-  /**
- * The time in hours after which funds for expired checkouts will be released.
- *
- * Added in Saleor 3.20.
- */
+  /** The time in hours after which funds for expired checkouts will be released. */
   checkoutTtlBeforeReleasingFunds?: PaymentSettings['checkoutTtlBeforeReleasingFunds'] | undefined;
   /** Determine the transaction flow strategy to be used. Include the selected option in the payload sent to the payment app, as a requested action for the transaction. */
   defaultTransactionFlowStrategy?: PaymentSettings['defaultTransactionFlowStrategy'] | undefined;
-  /**
- * Determine if the funds for expired checkouts should be released automatically.
- *
- * Added in Saleor 3.20.
- */
+  /** Determine if the funds for expired checkouts should be released automatically. */
   releaseFundsForExpiredCheckouts?: PaymentSettings['releaseFundsForExpiredCheckouts'] | undefined;
 };
 
@@ -24452,25 +23958,13 @@ export const definePaymentSettingsFactory: DefineTypeFactoryInterface<
 
 export type OptionalPaymentSettingsInput = {
   __typename?: 'PaymentSettingsInput';
-  /**
- * Specifies the earliest date on which funds for expired checkouts can begin to be released. Expired checkouts dated before this cut-off will not have their funds released. Additionally, no funds will be released for checkouts that are more than one year old, regardless of the cut-off date.
- *
- * Added in Saleor 3.20.
- */
+  /** Specifies the earliest date on which funds for expired checkouts can begin to be released. Expired checkouts dated before this cut-off will not have their funds released. Additionally, no funds will be released for checkouts that are more than one year old, regardless of the cut-off date. */
   checkoutReleaseFundsCutOffDate?: PaymentSettingsInput['checkoutReleaseFundsCutOffDate'] | undefined;
-  /**
- * The time in hours after which funds for expired checkouts will be released.
- *
- * Added in Saleor 3.20.
- */
+  /** The time in hours after which funds for expired checkouts will be released. */
   checkoutTtlBeforeReleasingFunds?: PaymentSettingsInput['checkoutTtlBeforeReleasingFunds'] | undefined;
   /** Determine the transaction flow strategy to be used. Include the selected option in the payload sent to the payment app, as a requested action for the transaction. */
   defaultTransactionFlowStrategy?: PaymentSettingsInput['defaultTransactionFlowStrategy'] | undefined;
-  /**
- * Determine if the funds for expired checkouts should be released automatically.
- *
- * Added in Saleor 3.20.
- */
+  /** Determine if the funds for expired checkouts should be released automatically. */
   releaseFundsForExpiredCheckouts?: PaymentSettingsInput['releaseFundsForExpiredCheckouts'] | undefined;
 };
 
@@ -25212,17 +24706,9 @@ export const definePriceRangeInputFactory: DefineTypeFactoryInterface<
 /** Represents an individual item for sale in the storefront. */
 export type OptionalProduct = {
   __typename?: 'Product';
-  /**
- * Get a single attribute attached to product by attribute slug.
- *
- * Added in Saleor 3.22.
- */
+  /** Get a single attribute attached to product by attribute slug. */
   assignedAttribute?: Maybe<OptionalAssignedAttribute> | undefined;
-  /**
- * List of attributes assigned to this product.
- *
- * Added in Saleor 3.22.
- */
+  /** List of attributes assigned to this product. */
   assignedAttributes?: OptionalAssignedAttribute[] | undefined;
   /** Get a single attribute attached to product by attribute slug. */
   attribute?: Maybe<OptionalSelectedAttribute> | undefined;
@@ -25302,11 +24788,7 @@ export type OptionalProduct = {
   privateMetafields?: Product['privateMetafields'] | undefined;
   /** Type of the product. */
   productType?: OptionalProductType | undefined;
-  /**
- * List of variants for the product. Requires the following permissions to include the unpublished items: MANAGE_ORDERS, MANAGE_DISCOUNTS, MANAGE_PRODUCTS.
- *
- * Added in Saleor 3.21.
- */
+  /** List of variants for the product. Requires the following permissions to include the unpublished items: MANAGE_ORDERS, MANAGE_DISCOUNTS, MANAGE_PRODUCTS. */
   productVariants?: Maybe<OptionalProductVariantCountableConnection> | undefined;
   /** Rating of the product. */
   rating?: Product['rating'] | undefined;
@@ -26783,11 +26265,7 @@ export type OptionalProductPricingInfo = {
   discount?: Maybe<OptionalTaxedMoney> | undefined;
   /** The discount amount in the local currency. */
   discountLocalCurrency?: Maybe<OptionalTaxedMoney> | undefined;
-  /**
- * The discount amount compared to prior price. Null if product is not on sale or prior price was not provided in VariantChannelListing
- *
- * Added in Saleor 3.21.
- */
+  /** The discount amount compared to prior price. Null if product is not on sale or prior price was not provided in VariantChannelListing */
   discountPrior?: Maybe<OptionalTaxedMoney> | undefined;
   /** Determines whether displayed prices should include taxes. */
   displayGrossPrices?: ProductPricingInfo['displayGrossPrices'] | undefined;
@@ -26797,11 +26275,7 @@ export type OptionalProductPricingInfo = {
   priceRange?: Maybe<OptionalTaxedMoneyRange> | undefined;
   /** The discounted price range of the product variants in the local currency. */
   priceRangeLocalCurrency?: Maybe<OptionalTaxedMoneyRange> | undefined;
-  /**
- * The prior price range of the product variants.
- *
- * Added in Saleor 3.21.
- */
+  /** The prior price range of the product variants. */
   priceRangePrior?: Maybe<OptionalTaxedMoneyRange> | undefined;
   /** The undiscounted price range of the product variants. */
   priceRangeUndiscounted?: Maybe<OptionalTaxedMoneyRange> | undefined;
@@ -26888,11 +26362,7 @@ export type OptionalProductTranslatableContent = {
   seoDescription?: ProductTranslatableContent['seoDescription'] | undefined;
   /** SEO title to translate. */
   seoTitle?: ProductTranslatableContent['seoTitle'] | undefined;
-  /**
- * Slug to translate.
- *
- * Added in Saleor 3.21.
- */
+  /** Slug to translate. */
   slug?: ProductTranslatableContent['slug'] | undefined;
   /** Returns translated product fields for the given language code. */
   translation?: Maybe<OptionalProductTranslation> | undefined;
@@ -26957,11 +26427,7 @@ export type OptionalProductTranslation = {
   seoDescription?: ProductTranslation['seoDescription'] | undefined;
   /** Translated SEO title. */
   seoTitle?: ProductTranslation['seoTitle'] | undefined;
-  /**
- * Translated product slug.
- *
- * Added in Saleor 3.21.
- */
+  /** Translated product slug. */
   slug?: ProductTranslation['slug'] | undefined;
   /** Represents the product fields to translate. */
   translatableContent?: Maybe<OptionalProductTranslatableContent> | undefined;
@@ -27340,17 +26806,9 @@ export const defineProductUpdatedFactory: DefineTypeFactoryInterface<
 /** Represents a version of a product such as different size or color. */
 export type OptionalProductVariant = {
   __typename?: 'ProductVariant';
-  /**
- * Get a single attribute attached to product by attribute slug.
- *
- * Added in Saleor 3.22.
- */
+  /** Get a single attribute attached to product by attribute slug. */
   assignedAttribute?: Maybe<OptionalAssignedAttribute> | undefined;
-  /**
- * List of attributes assigned to this variant.
- *
- * Added in Saleor 3.22.
- */
+  /** List of attributes assigned to this variant. */
   assignedAttributes?: OptionalAssignedAttribute[] | undefined;
   /** List of attributes assigned to this variant. */
   attributes?: OptionalSelectedAttribute[] | undefined;
@@ -27892,8 +27350,6 @@ export type OptionalProductVariantChannelListing = {
  * Previous price of the variant in channel. Useful for providing promotion information required by customer protection laws such as EU Omnibus directive.
  *
  *  Warning: This field is not updated automatically. Use Channel Listings mutation to update it manually.
- *
- * Added in Saleor 3.21.
  */
   priorPrice?: Maybe<OptionalMoney> | undefined;
 };
@@ -27925,11 +27381,7 @@ export type OptionalProductVariantChannelListingAddInput = {
   preorderThreshold?: ProductVariantChannelListingAddInput['preorderThreshold'] | undefined;
   /** Price of the particular variant in channel. */
   price?: ProductVariantChannelListingAddInput['price'] | undefined;
-  /**
- * Previous price of the variant in channel. Useful for providing promotion information required by customer protection laws such as EU Omnibus directive.
- *
- * Added in Saleor 3.21.
- */
+  /** Previous price of the variant in channel. Useful for providing promotion information required by customer protection laws such as EU Omnibus directive. */
   priorPrice?: ProductVariantChannelListingAddInput['priorPrice'] | undefined;
 };
 
@@ -28250,11 +27702,7 @@ export const defineProductVariantDeletedFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Event sent when product variant discounted price is recalculated.
- *
- * Added in Saleor 3.22.
- */
+/** Event sent when product variant discounted price is recalculated. */
 export type OptionalProductVariantDiscountedPriceUpdated = {
   __typename?: 'ProductVariantDiscountedPriceUpdated';
   /** The channel where the price changed. */
@@ -28872,11 +28320,7 @@ export type OptionalProductVariantWhereInput = {
   AND?: Maybe<OptionalProductVariantWhereInput[]> | undefined;
   /** A list of conditions of which at least one must be met. */
   OR?: Maybe<OptionalProductVariantWhereInput[]> | undefined;
-  /**
- * Filter by attributes associated with the variant.
- *
- * Added in Saleor 3.22.
- */
+  /** Filter by attributes associated with the variant. */
   attributes?: Maybe<OptionalAssignedAttributeWhereInput[]> | undefined;
   /**
  * Filter by external reference.
@@ -29042,8 +28486,6 @@ export type OptionalPromotion = {
   translation?: Maybe<OptionalPromotionTranslation> | undefined;
   /**
  * The type of the promotion. Implicate if the discount is applied on catalogue or order level.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29219,11 +28661,7 @@ export type OptionalPromotionCreateInput = {
   rules?: Maybe<OptionalPromotionRuleInput[]> | undefined;
   /** The start date of the promotion in ISO 8601 format. */
   startDate?: PromotionCreateInput['startDate'] | undefined;
-  /**
- * Defines the promotion type. Implicate the required promotion rules predicate type and whether the promotion rules will give the catalogue or order discount.
- *
- * Added in Saleor 3.19.
- */
+  /** Defines the promotion type. Implicate the required promotion rules predicate type and whether the promotion rules will give the catalogue or order discount. */
   type?: PromotionCreateInput['type'] | undefined;
 };
 
@@ -29436,15 +28874,11 @@ export type OptionalPromotionRule = {
   /**
  * Product variant IDs available as a gift to choose.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   giftIds?: PromotionRule['giftIds'] | undefined;
   /**
  * Defines the maximum number of gifts to choose from the gifts list.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29455,15 +28889,11 @@ export type OptionalPromotionRule = {
   /**
  * The checkout/order predicate that must be met to apply the rule reward.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderPredicate?: PromotionRule['orderPredicate'] | undefined;
   /**
  * The type of the predicate that must be met to apply the reward.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29473,15 +28903,11 @@ export type OptionalPromotionRule = {
   /**
  * The reward type of the promotion rule.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   rewardType?: PromotionRule['rewardType'] | undefined;
   /**
  * The reward value of the promotion rule. Defines the discount value applied when the rule conditions are met.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29568,8 +28994,6 @@ export type OptionalPromotionRuleCreateInput = {
   /**
  * Product variant IDs available as a gift to choose.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   gifts?: PromotionRuleCreateInput['gifts'] | undefined;
@@ -29577,8 +29001,6 @@ export type OptionalPromotionRuleCreateInput = {
   name?: PromotionRuleCreateInput['name'] | undefined;
   /**
  * Defines the conditions on the checkout/draft order level that must be met for the reward to be applied.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29593,8 +29015,6 @@ export type OptionalPromotionRuleCreateInput = {
   promotionExternalReference?: PromotionRuleCreateInput['promotionExternalReference'] | undefined;
   /**
  * Defines the reward type of the promotion rule.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29786,8 +29206,6 @@ export type OptionalPromotionRuleInput = {
   /**
  * Product variant IDs available as a gift to choose.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   gifts?: PromotionRuleInput['gifts'] | undefined;
@@ -29796,15 +29214,11 @@ export type OptionalPromotionRuleInput = {
   /**
  * Defines the conditions on the checkout/draft order level that must be met for the reward to be applied.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderPredicate?: Maybe<OptionalOrderPredicateInput> | undefined;
   /**
  * Defines the reward type of the promotion rule.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -29989,8 +29403,6 @@ export type OptionalPromotionRuleUpdateInput = {
   /**
  * List of variant IDs available as a gift to add.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   addGifts?: PromotionRuleUpdateInput['addGifts'] | undefined;
@@ -30003,8 +29415,6 @@ export type OptionalPromotionRuleUpdateInput = {
   /**
  * Defines the conditions on the checkout/draft order level that must be met for the reward to be applied.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderPredicate?: Maybe<OptionalOrderPredicateInput> | undefined;
@@ -30013,15 +29423,11 @@ export type OptionalPromotionRuleUpdateInput = {
   /**
  * List of variant IDs available as a gift to remove.
  *
- * Added in Saleor 3.19.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   removeGifts?: PromotionRuleUpdateInput['removeGifts'] | undefined;
   /**
  * Defines the reward type of the promotion rule.
- *
- * Added in Saleor 3.19.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -30844,8 +30250,6 @@ export type OptionalQuery = {
   /**
  * List of transactions. For apps with `MANAGE_ORDERS` permission, returns all transactions. For apps with just `HANDLE_PAYMENTS` permission, returns only transactions created by that app. For staff users, returns transactions from orders and checkouts in channels they have access to.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: HANDLE_PAYMENTS, MANAGE_ORDERS.
  */
   transactions?: Maybe<OptionalTransactionCountableConnection> | undefined;
@@ -30966,8 +30370,6 @@ export const defineRefreshTokenFactory: DefineTypeFactoryInterface<
 /**
  * Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: MANAGE_SETTINGS.
  */
 export type OptionalRefundReasonReferenceTypeClear = {
@@ -31010,11 +30412,7 @@ export const defineRefundReasonReferenceTypeClearErrorFactory: DefineTypeFactory
   {}
 > = defineTypeFactory;
 
-/**
- * Refund related settings from site settings.
- *
- * Added in Saleor 3.22.
- */
+/** Refund related settings from site settings. */
 export type OptionalRefundSettings = {
   __typename?: 'RefundSettings';
   /** Model type used for refund reasons. */
@@ -31034,8 +30432,6 @@ export const defineRefundSettingsFactory: DefineTypeFactoryInterface<
 
 /**
  * Update refund settings across all channels.
- *
- * Added in Saleor 3.22.
  *
  * Requires one of the following permissions: MANAGE_SETTINGS.
  */
@@ -31081,11 +30477,7 @@ export const defineRefundSettingsUpdateErrorFactory: DefineTypeFactoryInterface<
 
 export type OptionalRefundSettingsUpdateInput = {
   __typename?: 'RefundSettingsUpdateInput';
-  /**
- * The ID of a model type, that will be used to reference refund reasons. All models with of this type will be accepted as refund reasons.
- *
- * Added in Saleor 3.22.
- */
+  /** The ID of a model type, that will be used to reference refund reasons. All models with of this type will be accepted as refund reasons. */
   refundReasonReferenceType?: RefundSettingsUpdateInput['refundReasonReferenceType'] | undefined;
 };
 
@@ -33239,8 +32631,6 @@ export type OptionalShop = {
   /**
  * List of tax apps that can be assigned to the channel. The list will be calculated by Saleor based on the apps that are subscribed to webhooks related to tax calculations: CHECKOUT_CALCULATE_TAXES
  *
- * Added in Saleor 3.19.
- *
  * Requires one of the following permissions: AUTHENTICATED_STAFF_USER, MANAGE_APPS.
  */
   availableTaxApps?: OptionalApp[] | undefined;
@@ -33335,8 +32725,6 @@ export type OptionalShop = {
   /**
  * When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned.
  *
- * Added in Saleor 3.22.
- *
  * Requires one of the following permissions: MANAGE_SETTINGS.
  */
   preserveAllAddressFields?: Shop['preserveAllAddressFields'] | undefined;
@@ -33380,11 +32768,7 @@ export type OptionalShop = {
  * Added in Saleor 3.23.
  */
   useLegacyShippingZoneStockAvailability?: Shop['useLegacyShippingZoneStockAvailability'] | undefined;
-  /**
- * Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent.
- *
- * Added in Saleor 3.22.
- */
+  /** Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent. */
   useLegacyUpdateWebhookEmission?: Shop['useLegacyUpdateWebhookEmission'] | undefined;
   /**
  * Saleor API version.
@@ -33580,11 +32964,7 @@ export type OptionalShopSettingsInput = {
  * Added in Saleor 3.23.
  */
   passwordLoginMode?: ShopSettingsInput['passwordLoginMode'] | undefined;
-  /**
- * When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned.
- *
- * Added in Saleor 3.22.
- */
+  /** When enabled, address fields that are not valid for a given country (according to Google's i18n address data) will be preserved instead of being removed during validation. Validation errors are still returned. */
   preserveAllAddressFields?: ShopSettingsInput['preserveAllAddressFields'] | undefined;
   /**
  * Shop private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
@@ -33604,11 +32984,7 @@ export type OptionalShopSettingsInput = {
  * Added in Saleor 3.23.
  */
   useLegacyShippingZoneStockAvailability?: ShopSettingsInput['useLegacyShippingZoneStockAvailability'] | undefined;
-  /**
- * Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent.
- *
- * Added in Saleor 3.22.
- */
+  /** Use legacy update webhook emission. When enabled, update webhooks (e.g. `customerUpdated`,`productVariantUpdated`) are sent even when only metadata changes. When disabled, update webhooks are not sent for metadata-only changes; only metadata-specific webhooks (e.g., `customerMetadataUpdated`, `productVariantMetadataUpdated`) are sent. */
   useLegacyUpdateWebhookEmission?: ShopSettingsInput['useLegacyUpdateWebhookEmission'] | undefined;
 };
 
@@ -34611,15 +33987,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when new checkout is created.
  *
- * Added in Saleor 3.21.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   checkoutCreated?: Maybe<OptionalCheckoutCreated> | undefined;
   /**
  * Event sent when checkout is fully authorized.
- *
- * Added in Saleor 3.21.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34627,15 +33999,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when checkout is fully-paid.
  *
- * Added in Saleor 3.21.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   checkoutFullyPaid?: Maybe<OptionalCheckoutFullyPaid> | undefined;
   /**
  * Event sent when checkout metadata is updated.
- *
- * Added in Saleor 3.21.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34643,15 +34011,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when checkout is updated.
  *
- * Added in Saleor 3.21.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   checkoutUpdated?: Maybe<OptionalCheckoutUpdated> | undefined;
   /**
  * Event sent when new draft order is created.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34659,15 +34023,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when draft order is deleted.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   draftOrderDeleted?: Maybe<OptionalDraftOrderDeleted> | undefined;
   /**
  * Event sent when draft order is updated.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34677,15 +34037,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when orders are imported.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderBulkCreated?: Maybe<OptionalOrderBulkCreated> | undefined;
   /**
  * Event sent when order is cancelled.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34693,15 +34049,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when order is confirmed.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderConfirmed?: Maybe<OptionalOrderConfirmed> | undefined;
   /**
  * Event sent when new order is created.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34709,15 +34061,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when order becomes expired.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderExpired?: Maybe<OptionalOrderExpired> | undefined;
   /**
  * Event sent when order is fulfilled.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34725,15 +34073,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when order is fully paid.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderFullyPaid?: Maybe<OptionalOrderFullyPaid> | undefined;
   /**
  * The order is fully refunded.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34741,15 +34085,11 @@ export type OptionalSubscription = {
   /**
  * Event sent when order metadata is updated.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderMetadataUpdated?: Maybe<OptionalOrderMetadataUpdated> | undefined;
   /**
  * Payment has been made. The order may be partially or fully paid.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34757,15 +34097,11 @@ export type OptionalSubscription = {
   /**
  * The order received a refund. The order may be partially or fully refunded.
  *
- * Added in Saleor 3.20.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   orderRefunded?: Maybe<OptionalOrderRefunded> | undefined;
   /**
  * Event sent when order is updated.
- *
- * Added in Saleor 3.20.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -34792,8 +34128,6 @@ export type OptionalSubscription = {
   productVariantBackInStockInChannel?: Maybe<OptionalProductVariantBackInStockInChannel> | undefined;
   /**
  * Event sent when product variant discounted price is recalculated.
- *
- * Added in Saleor 3.22.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -35198,19 +34532,11 @@ export type OptionalTaxConfiguration = {
   privateMetafield?: TaxConfiguration['privateMetafield'] | undefined;
   /** Private metadata. Requires staff permissions to access. Use `keys` to control which fields you want to include. The default is to include everything. */
   privateMetafields?: TaxConfiguration['privateMetafields'] | undefined;
-  /**
- * The tax app `App.identifier` that will be used to calculate the taxes for the given channel. Empty value for `TAX_APP` set as `taxCalculationStrategy` means that Saleor will iterate over all installed tax apps. If multiple tax apps exist with provided tax app id use the `App` with newest `created` date. Will become mandatory in 4.0 for `TAX_APP` `taxCalculationStrategy`.
- *
- * Added in Saleor 3.19.
- */
+  /** The tax app `App.identifier` that will be used to calculate the taxes for the given channel. Empty value for `TAX_APP` set as `taxCalculationStrategy` means that Saleor will iterate over all installed tax apps. If multiple tax apps exist with provided tax app id use the `App` with newest `created` date. Will become mandatory in 4.0 for `TAX_APP` `taxCalculationStrategy`. */
   taxAppId?: TaxConfiguration['taxAppId'] | undefined;
   /** The default strategy to use for tax calculation in the given channel. Taxes can be calculated either using user-defined flat rates or with a tax app. Empty value means that no method is selected and taxes are not calculated. */
   taxCalculationStrategy?: TaxConfiguration['taxCalculationStrategy'] | undefined;
-  /**
- * Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines.
- *
- * Added in Saleor 3.21.
- */
+  /** Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. */
   useWeightedTaxForShipping?: TaxConfiguration['useWeightedTaxForShipping'] | undefined;
 };
 
@@ -35290,19 +34616,11 @@ export type OptionalTaxConfigurationPerCountry = {
   country?: OptionalCountryDisplay | undefined;
   /** Determines whether displayed prices should include taxes for this country. */
   displayGrossPrices?: TaxConfigurationPerCountry['displayGrossPrices'] | undefined;
-  /**
- * The tax app `App.identifier` that will be used to calculate the taxes for the given channel and country. If not provided, use the value from the channel's tax configuration.
- *
- * Added in Saleor 3.19.
- */
+  /** The tax app `App.identifier` that will be used to calculate the taxes for the given channel and country. If not provided, use the value from the channel's tax configuration. */
   taxAppId?: TaxConfigurationPerCountry['taxAppId'] | undefined;
   /** A country-specific strategy to use for tax calculation. Taxes can be calculated either using user-defined flat rates or with a tax app. If not provided, use the value from the channel's tax configuration. */
   taxCalculationStrategy?: TaxConfigurationPerCountry['taxCalculationStrategy'] | undefined;
-  /**
- * Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines.
- *
- * Added in Saleor 3.21.
- */
+  /** Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. */
   useWeightedTaxForShipping?: TaxConfigurationPerCountry['useWeightedTaxForShipping'] | undefined;
 };
 
@@ -35325,19 +34643,11 @@ export type OptionalTaxConfigurationPerCountryInput = {
   countryCode?: TaxConfigurationPerCountryInput['countryCode'] | undefined;
   /** Determines whether displayed prices should include taxes for this country. */
   displayGrossPrices?: TaxConfigurationPerCountryInput['displayGrossPrices'] | undefined;
-  /**
- * The tax app `App.identifier` that will be used to calculate the taxes for the given channel and country. If not provided, use the value from the channel's tax configuration.
- *
- * Added in Saleor 3.19.
- */
+  /** The tax app `App.identifier` that will be used to calculate the taxes for the given channel and country. If not provided, use the value from the channel's tax configuration. */
   taxAppId?: TaxConfigurationPerCountryInput['taxAppId'] | undefined;
   /** A country-specific strategy to use for tax calculation. Taxes can be calculated either using user-defined flat rates or with a tax app. If not provided, use the value from the channel's tax configuration. */
   taxCalculationStrategy?: TaxConfigurationPerCountryInput['taxCalculationStrategy'] | undefined;
-  /**
- * Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. Default value is `False`.Can be used only with `taxCalculationStrategy` set to `FLAT_RATES`.
- *
- * Added in Saleor 3.21.
- */
+  /** Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. Default value is `False`.Can be used only with `taxCalculationStrategy` set to `FLAT_RATES`. */
   useWeightedTaxForShipping?: TaxConfigurationPerCountryInput['useWeightedTaxForShipping'] | undefined;
 };
 
@@ -35407,21 +34717,13 @@ export type OptionalTaxConfigurationUpdateInput = {
   pricesEnteredWithTax?: TaxConfigurationUpdateInput['pricesEnteredWithTax'] | undefined;
   /** List of country codes for which to remove the tax configuration. */
   removeCountriesConfiguration?: TaxConfigurationUpdateInput['removeCountriesConfiguration'] | undefined;
-  /**
- * The tax app `App.identifier` that will be used to calculate the taxes for the given channel. Empty value for `TAX_APP` set as `taxCalculationStrategy` means that Saleor will iterate over all installed tax apps. If multiple tax apps exist with provided tax app id use the `App` with newest `created` date. It's possible to set plugin by using prefix `plugin:` with `PLUGIN_ID` e.g. with Avalara `plugin:mirumee.taxes.avalara`.Will become mandatory in 4.0 for `TAX_APP` `taxCalculationStrategy`.
- *
- * Added in Saleor 3.19.
- */
+  /** The tax app `App.identifier` that will be used to calculate the taxes for the given channel. Empty value for `TAX_APP` set as `taxCalculationStrategy` means that Saleor will iterate over all installed tax apps. If multiple tax apps exist with provided tax app id use the `App` with newest `created` date. It's possible to set plugin by using prefix `plugin:` with `PLUGIN_ID` e.g. with Avalara `plugin:mirumee.taxes.avalara`.Will become mandatory in 4.0 for `TAX_APP` `taxCalculationStrategy`. */
   taxAppId?: TaxConfigurationUpdateInput['taxAppId'] | undefined;
   /** The default strategy to use for tax calculation in the given channel. Taxes can be calculated either using user-defined flat rates or with a tax app. Empty value means that no method is selected and taxes are not calculated. */
   taxCalculationStrategy?: TaxConfigurationUpdateInput['taxCalculationStrategy'] | undefined;
   /** List of tax country configurations to create or update (identified by a country code). */
   updateCountriesConfiguration?: Maybe<OptionalTaxConfigurationPerCountryInput[]> | undefined;
-  /**
- * Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. Default value is `False`.Can be used only with `taxCalculationStrategy` set to `FLAT_RATES`.
- *
- * Added in Saleor 3.21.
- */
+  /** Determines whether to use weighted tax for shipping. When set to true, the tax rate for shipping will be calculated based on the weighted average of tax rates from the order or checkout lines. Default value is `False`.Can be used only with `taxCalculationStrategy` set to `FLAT_RATES`. */
   useWeightedTaxForShipping?: TaxConfigurationUpdateInput['useWeightedTaxForShipping'] | undefined;
 };
 
@@ -36063,11 +35365,7 @@ export type OptionalTransactionCreateInput = {
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Payment name of the transaction. */
   name?: TransactionCreateInput['name'] | undefined;
-  /**
- * Details of the payment method used for the transaction.
- *
- * Added in Saleor 3.22.
- */
+  /** Details of the payment method used for the transaction. */
   paymentMethodDetails?: Maybe<OptionalPaymentMethodDetailsInput> | undefined;
   /**
  * Payment private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
@@ -36109,11 +35407,7 @@ export type OptionalTransactionEvent = {
   message?: TransactionEvent['message'] | undefined;
   /** PSP reference of transaction. */
   pspReference?: TransactionEvent['pspReference'] | undefined;
-  /**
- * Reason model of the transaction refund.
- *
- * Added in Saleor 3.22.
- */
+  /** Reason model of the transaction refund. */
   reasonReference?: Maybe<OptionalPage> | undefined;
   /** The type of action related to this event. */
   type?: TransactionEvent['type'] | undefined;
@@ -36260,11 +35554,7 @@ export type OptionalTransactionFilterInput = {
   metadata?: Maybe<OptionalMetadataFilterInput> | undefined;
   /** Filter by payment method details used to pay for the order. */
   paymentMethodDetails?: Maybe<OptionalPaymentMethodDetailsFilterInput> | undefined;
-  /**
- * Filter by PSP reference of transactions.
- *
- * Added in Saleor 3.22.
- */
+  /** Filter by PSP reference of transactions. */
   pspReference?: Maybe<OptionalStringFilterInput> | undefined;
 };
 
@@ -36408,11 +35698,7 @@ export type OptionalTransactionItem = {
   name?: TransactionItem['name'] | undefined;
   /** The related order. */
   order?: Maybe<OptionalOrder> | undefined;
-  /**
- * The payment method used for this transaction.
- *
- * Added in Saleor 3.22.
- */
+  /** The payment method used for this transaction. */
   paymentMethodDetails?: Maybe<OptionalPaymentMethodDetails> | undefined;
   /** List of private metadata items. Requires staff permissions to access. */
   privateMetadata?: OptionalMetadataItem[] | undefined;
@@ -36426,17 +35712,9 @@ export type OptionalTransactionItem = {
   privateMetafields?: TransactionItem['privateMetafields'] | undefined;
   /** PSP reference of transaction. */
   pspReference?: TransactionItem['pspReference'] | undefined;
-  /**
- * Reason of the refund.
- *
- * Added in Saleor 3.22.
- */
+  /** Reason of the refund. */
   reason?: TransactionItem['reason'] | undefined;
-  /**
- * Reason `Page` (Model) for refund.
- *
- * Added in Saleor 3.22.
- */
+  /** Reason `Page` (Model) for refund. */
   reasonReference?: Maybe<OptionalPage> | undefined;
   /** Total amount of ongoing refund requests for the transaction. */
   refundPendingAmount?: OptionalMoney | undefined;
@@ -36831,11 +36109,7 @@ export type OptionalTransactionUpdateInput = {
   metadata?: Maybe<OptionalMetadataInput[]> | undefined;
   /** Payment name of the transaction. */
   name?: TransactionUpdateInput['name'] | undefined;
-  /**
- * Details of the payment method used for the transaction.
- *
- * Added in Saleor 3.22.
- */
+  /** Details of the payment method used for the transaction. */
   paymentMethodDetails?: Maybe<OptionalPaymentMethodDetailsInput> | undefined;
   /**
  * Payment private metadata. Requires permissions to modify and to read the metadata of the object it's attached to.
@@ -37585,11 +36859,7 @@ export type OptionalVariantPricingInfo = {
   discount?: Maybe<OptionalTaxedMoney> | undefined;
   /** The discount amount in the local currency. */
   discountLocalCurrency?: Maybe<OptionalTaxedMoney> | undefined;
-  /**
- * The discount amount compared to prior price. Null if product is not on sale or prior price was not provided in VariantChannelListing
- *
- * Added in Saleor 3.21.
- */
+  /** The discount amount compared to prior price. Null if product is not on sale or prior price was not provided in VariantChannelListing */
   discountPrior?: Maybe<OptionalTaxedMoney> | undefined;
   /** Whether it is in sale or not. */
   onSale?: VariantPricingInfo['onSale'] | undefined;
@@ -37597,11 +36867,7 @@ export type OptionalVariantPricingInfo = {
   price?: Maybe<OptionalTaxedMoney> | undefined;
   /** The discounted price in the local currency. */
   priceLocalCurrency?: Maybe<OptionalTaxedMoney> | undefined;
-  /**
- * The price prior to discount.
- *
- * Added in Saleor 3.21.
- */
+  /** The price prior to discount. */
   pricePrior?: Maybe<OptionalTaxedMoney> | undefined;
   /** The price without any discount. */
   priceUndiscounted?: Maybe<OptionalTaxedMoney> | undefined;
@@ -37659,11 +36925,7 @@ export type OptionalVoucher = {
   channelListings?: Maybe<OptionalVoucherChannelListing[]> | undefined;
   /** The code of the voucher. */
   code?: Voucher['code'] | undefined;
-  /**
- * List of codes available for this voucher.
- *
- * Added in Saleor 3.18.
- */
+  /** List of codes available for this voucher. */
   codes?: Maybe<OptionalVoucherCodeCountableConnection> | undefined;
   /**
  * List of collections this voucher applies to.
@@ -37725,8 +36987,6 @@ export type OptionalVoucher = {
   products?: Maybe<OptionalProductCountableConnection> | undefined;
   /**
  * Determine if the voucher codes can be used once or multiple times.
- *
- * Added in Saleor 3.18.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -37910,8 +37170,6 @@ export const defineVoucherChannelListingUpdateFactory: DefineTypeFactoryInterfac
 /**
  * Represents voucher code.
  *
- * Added in Saleor 3.18.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
 export type OptionalVoucherCode = {
@@ -37941,8 +37199,6 @@ export const defineVoucherCodeFactory: DefineTypeFactoryInterface<
 
 /**
  * Deletes voucher codes.
- *
- * Added in Saleor 3.18.
  *
  * Requires one of the following permissions: MANAGE_DISCOUNTS.
  *
@@ -38032,8 +37288,6 @@ export const defineVoucherCodeCountableEdgeFactory: DefineTypeFactoryInterface<
 /**
  * Event sent when voucher code export is completed.
  *
- * Added in Saleor 3.18.
- *
  * Export functionality is deprecated and will be removed. All data can be fetched via the GraphQL API and parsed into the desired format by apps or external tools.
  */
 export type OptionalVoucherCodeExportCompleted = {
@@ -38061,11 +37315,7 @@ export const defineVoucherCodeExportCompletedFactory: DefineTypeFactoryInterface
   {}
 > = defineTypeFactory;
 
-/**
- * Event sent when new voucher codes were created.
- *
- * Added in Saleor 3.19.
- */
+/** Event sent when new voucher codes were created. */
 export type OptionalVoucherCodesCreated = {
   __typename?: 'VoucherCodesCreated';
   /** Time of the event. */
@@ -38091,11 +37341,7 @@ export const defineVoucherCodesCreatedFactory: DefineTypeFactoryInterface<
   {}
 > = defineTypeFactory;
 
-/**
- * Event sent when voucher codes were deleted.
- *
- * Added in Saleor 3.19.
- */
+/** Event sent when voucher codes were deleted. */
 export type OptionalVoucherCodesDeleted = {
   __typename?: 'VoucherCodesDeleted';
   /** Time of the event. */
@@ -38292,8 +37538,6 @@ export type OptionalVoucherInput = {
   /**
  * List of codes to add.
  *
- * Added in Saleor 3.18.
- *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
   addCodes?: VoucherInput['addCodes'] | undefined;
@@ -38347,8 +37591,6 @@ export type OptionalVoucherInput = {
  * When set to 'True', each voucher code can be used only once; otherwise, codes can be used multiple times depending on `usageLimit`.
  *
  * The option can only be changed if none of the voucher codes have been used.
- *
- * Added in Saleor 3.18.
  *
  * Note: this API is currently in Feature Preview and can be subject to changes at later point.
  */
@@ -38623,8 +37865,6 @@ export type OptionalWarehouse = {
   slug?: Warehouse['slug'] | undefined;
   /**
  * Stocks that belong to this warehouse.
- *
- * Added in Saleor 3.20.
  *
  * Requires one of the following permissions: MANAGE_PRODUCTS, MANAGE_ORDERS.
  */
