@@ -1,26 +1,13 @@
 import HorizontalSpacer from "@dashboard/components/HorizontalSpacer/HorizontalSpacer";
 import { sectionNames } from "@dashboard/intl";
-import { makeStyles } from "@saleor/macaw-ui";
+import { Box } from "@saleor/macaw-ui-next";
 import { FormattedMessage } from "react-intl";
 
-const useStyles = makeStyles(
-  () => ({
-    wrapper: {
-      display: "flex",
-    },
-  }),
-  { name: "TaxPageTitle" },
+const TaxPageTitle = () => (
+  <Box display="flex">
+    <FormattedMessage {...sectionNames.taxes} />
+    <HorizontalSpacer />
+  </Box>
 );
-
-const TaxPageTitle = () => {
-  const classes = useStyles();
-
-  return (
-    <div className={classes.wrapper}>
-      <FormattedMessage {...sectionNames.taxes} />
-      <HorizontalSpacer />
-    </div>
-  );
-};
 
 export default TaxPageTitle;

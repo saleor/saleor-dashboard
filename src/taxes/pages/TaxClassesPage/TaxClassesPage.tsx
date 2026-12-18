@@ -22,19 +22,18 @@ import useNavigator from "@dashboard/hooks/useNavigator";
 import { getById } from "@dashboard/misc";
 import { parseQuery } from "@dashboard/orders/components/OrderCustomerAddressesEditDialog/utils";
 import TaxPageTitle from "@dashboard/taxes/components/TaxPageTitle/TaxPageTitle";
+import { TaxTabs } from "@dashboard/taxes/components/TaxTabs/TaxTabs";
 import { taxesMessages } from "@dashboard/taxes/messages";
 import { type TaxClassesPageFormData } from "@dashboard/taxes/types";
 import { useAutofocus } from "@dashboard/taxes/utils/useAutofocus";
 import { getFormErrors } from "@dashboard/utils/errors";
 import getTaxesErrorMessage from "@dashboard/utils/errors/taxes";
-import { PageTab, PageTabs } from "@saleor/macaw-ui";
 import { Box, Input } from "@saleor/macaw-ui-next";
 import { useEffect, useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import TaxInput from "../../components/TaxInput/TaxInput";
 import TaxClassesForm from "./form";
-import { useStyles } from "./styles";
 import { TaxClassesMenu } from "./TaxClassesMenu/TaxClassesMenu";
 
 interface TaxClassesPageProps {
@@ -63,7 +62,6 @@ const TaxClassesPage = (props: TaxClassesPageProps) => {
   } = props;
   const intl = useIntl();
   const navigate = useNavigator();
-  const classes = useStyles();
   const [query, setQuery] = useState("");
   const {
     rowNumber,
@@ -107,23 +105,7 @@ const TaxClassesPage = (props: TaxClassesPageProps) => {
             />
             <DetailPageLayout.Content>
               <Box padding={6}>
-                <PageTabs value="tax-classes" onChange={handleTabChange}>
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.channelsSection)}
-                    value="channels"
-                    data-test-id="channels-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.countriesSection)}
-                    value="countries"
-                    data-test-id="countries-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.taxClassesSection)}
-                    value="tax-classes"
-                    data-test-id="tax-classes-tab"
-                  />
-                </PageTabs>
+                <TaxTabs value="tax-classes" onChange={handleTabChange} />
                 <VerticalSpacer spacing={2} />
                 <Grid variant="inverted">
                   <TaxClassesMenu
@@ -162,7 +144,7 @@ const TaxClassesPage = (props: TaxClassesPageProps) => {
                           </DashboardCard.Title>
                         </DashboardCard.Header>
                         {currentTaxClass?.countries.length === 0 ? (
-                          <DashboardCard.Content className={classes.supportText}>
+                          <DashboardCard.Content color="default2">
                             <FormattedMessage
                               {...taxesMessages.noRatesInTaxClass}
                               values={{
