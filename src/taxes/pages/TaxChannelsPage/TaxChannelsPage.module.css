@@ -1,0 +1,4 @@
+/* Leaves room for the tax calculation select in each exception row. */
+.chargeTaxesColumn {
+  width: 50%;
+}

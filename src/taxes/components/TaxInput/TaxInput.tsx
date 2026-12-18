@@ -1,8 +1,9 @@
 import { findPriceSeparator } from "@dashboard/components/PriceField/utils";
 import { type FormChange } from "@dashboard/hooks/useForm";
-import { InputAdornment, TextField, type TextFieldProps } from "@material-ui/core";
+import { Input, Text } from "@saleor/macaw-ui-next";
+import { type KeyboardEvent } from "react";
 
-import { useStyles } from "./styles";
+import styles from "./TaxInput.module.css";
 
 interface TaxInputProps {
   placeholder?: string;
@@ -11,7 +12,6 @@ interface TaxInputProps {
 }
 
 const TaxInput = ({ placeholder, value, change }: TaxInputProps) => {
-  const classes = useStyles();
   const handleChange: FormChange = e => {
     let value = e.target.value;
     const splitCharacter = findPriceSeparator(value);
@@ -30,7 +30,7 @@ const TaxInput = ({ placeholder, value, change }: TaxInputProps) => {
       },
     });
   };
-  const handleKeyDown: TextFieldProps["onKeyDown"] = event => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     switch (event.key.toLowerCase()) {
       case "e":
       case "-": {
@@ -41,22 +41,20 @@ const TaxInput = ({ placeholder, value, change }: TaxInputProps) => {
   };
 
   return (
-    <TextField
+    <Input
       data-test-id="tax-input"
       type="number"
-      fullWidth
+      className={styles.input}
       placeholder={placeholder}
       value={value}
-      InputProps={{
-        startAdornment: <InputAdornment position="start">%</InputAdornment>,
-        className: classes.hideSpinboxes,
-      }}
-      inputProps={{
-        className: classes.inputPadding,
-        min: 0,
-        max: 100,
-        step: 0.001,
-      }}
+      min={0}
+      max={100}
+      step={0.001}
+      endAdornment={
+        <Text size={2} color="default2" marginRight={2}>
+          %
+        </Text>
+      }
       onChange={handleChange}
       onKeyDown={handleKeyDown}
     />

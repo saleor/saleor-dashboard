@@ -9,7 +9,9 @@ import { type ConfirmButtonTransitionState } from "@dashboard/components/Confirm
 import Form from "@dashboard/components/Form/Form";
 import Grid from "@dashboard/components/Grid/Grid";
 import { DetailPageLayout } from "@dashboard/components/Layouts/Detail";
+import { ResponsiveTable } from "@dashboard/components/ResponsiveTable/ResponsiveTable";
 import { Savebar } from "@dashboard/components/Savebar";
+import { TableBody, TableCell, TableHead, TableRow } from "@dashboard/components/Table/Table";
 import VerticalSpacer from "@dashboard/components/VerticalSpacer/VerticalSpacer";
 import { configurationMenuUrl } from "@dashboard/configuration/urls";
 import {
@@ -22,16 +24,15 @@ import {
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { TaxCountryDialog } from "@dashboard/taxes/components/TaxCountryDialog/TaxCountryDialog";
 import TaxPageTitle from "@dashboard/taxes/components/TaxPageTitle/TaxPageTitle";
+import { TaxTabs } from "@dashboard/taxes/components/TaxTabs/TaxTabs";
 import { taxesMessages } from "@dashboard/taxes/messages";
 import { rippleTaxConfigurationMetadata } from "@dashboard/taxes/ripples/taxConfigurationMetadata";
-import { isLastElement } from "@dashboard/taxes/utils/utils";
-import { List, ListHeader, ListItem, ListItemCell, PageTab, PageTabs } from "@saleor/macaw-ui";
-import { Box, Button, Divider, Skeleton } from "@saleor/macaw-ui-next";
+import { Box, Button, Skeleton } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { getSelectedTaxStrategy, getTaxAppId, getTaxCalculationStrategy } from "./helpers";
-import { useStyles } from "./styles";
 import { TaxChannelsMenu } from "./TaxChannelsMenu/TaxChannelsMenu";
+import styles from "./TaxChannelsPage.module.css";
 import TaxCountryExceptionListItem from "./TaxCountryExceptionListItem/TaxCountryExceptionListItem";
 import TaxSettingsCard from "./TaxSettingsCard/TaxSettingsCard";
 import { useTaxStrategyChoices } from "./useTaxStrategyChoices";
@@ -82,7 +83,6 @@ const TaxChannelsPage = (props: TaxChannelsPageProps) => {
     onShowMetadata,
   } = props;
   const intl = useIntl();
-  const classes = useStyles();
   const navigate = useNavigator();
   const { taxStrategyChoices, loading } = useTaxStrategyChoices();
   const currentTaxConfiguration = taxConfigurations?.find(
@@ -183,23 +183,7 @@ const TaxChannelsPage = (props: TaxChannelsPageProps) => {
             </TopNav>
             <DetailPageLayout.Content>
               <Box padding={6}>
-                <PageTabs value="channels" onChange={handleTabChange}>
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.channelsSection)}
-                    value="channels"
-                    data-test-id="channels-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.countriesSection)}
-                    value="countries"
-                    data-test-id="countries-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.taxClassesSection)}
-                    value="tax-classes"
-                    data-test-id="tax-classes-tab"
-                  />
-                </PageTabs>
+                <TaxTabs value="channels" onChange={handleTabChange} />
                 <VerticalSpacer spacing={2} />
                 <Grid variant="inverted">
                   <div>
@@ -236,51 +220,54 @@ const TaxChannelsPage = (props: TaxChannelsPageProps) => {
                           <FormattedMessage {...taxesMessages.noExceptionsForChannel} />
                         </DashboardCard.Content>
                       ) : (
-                        <List gridTemplate={["1fr 500px 1fr 1fr"]}>
-                          <ListHeader>
-                            <ListItem>
-                              <ListItemCell>
+                        <ResponsiveTable>
+                          <TableHead>
+                            <TableRow>
+                              <TableCell>
                                 <FormattedMessage {...taxesMessages.countryNameHeader} />
-                              </ListItemCell>
-                              <ListItemCell className={classes.left}>
+                              </TableCell>
+                              <TableCell className={styles.chargeTaxesColumn}>
                                 <FormattedMessage {...taxesMessages.chargeTaxesHeader} />
-                              </ListItemCell>
-                              <ListItemCell className={classes.center}>
+                              </TableCell>
+                              <TableCell align="center">
                                 <FormattedMessage {...taxesMessages.showGrossHeader} />
-                              </ListItemCell>
-                              <ListItemCell>
-                                {/* This is required for the header row to be aligned with list items */}
-                                <div className={classes.dummy}></div>
-                              </ListItemCell>
-                            </ListItem>
-                          </ListHeader>
-                          <Divider />
-                          {countryExceptions?.map((country, countryIndex) => (
-                            <TaxCountryExceptionListItem
-                              divider={!isLastElement(countryExceptions, countryIndex)}
-                              strategyChoices={taxStrategyChoices}
-                              country={country}
-                              key={country.country.code}
-                              strategyChoicesLoading={loading}
-                              onDelete={() => {
-                                const currentRemovals = data.removeCountriesConfiguration;
-                                const currentExceptions = [...data.updateCountriesConfiguration];
+                              </TableCell>
+                              <TableCell />
+                            </TableRow>
+                          </TableHead>
+                          <TableBody>
+                            {countryExceptions?.map((country, countryIndex) => (
+                              <TaxCountryExceptionListItem
+                                strategyChoices={taxStrategyChoices}
+                                country={country}
+                                key={country.country.code}
+                                strategyChoicesLoading={loading}
+                                onDelete={() => {
+                                  const currentRemovals = data.removeCountriesConfiguration;
+                                  const currentExceptions = [...data.updateCountriesConfiguration];
 
-                                set({
-                                  removeCountriesConfiguration: [
-                                    ...currentRemovals,
-                                    country.country.code as CountryCode,
-                                  ],
-                                  updateCountriesConfiguration: currentExceptions.filter(
-                                    exception => exception.country.code !== country.country.code,
-                                  ),
-                                });
-                                triggerChange();
-                              }}
-                              onChange={event => handleExceptionChange(event, countryIndex)}
-                            />
-                          )) ?? <Skeleton />}
-                        </List>
+                                  set({
+                                    removeCountriesConfiguration: [
+                                      ...currentRemovals,
+                                      country.country.code as CountryCode,
+                                    ],
+                                    updateCountriesConfiguration: currentExceptions.filter(
+                                      exception => exception.country.code !== country.country.code,
+                                    ),
+                                  });
+                                  triggerChange();
+                                }}
+                                onChange={event => handleExceptionChange(event, countryIndex)}
+                              />
+                            )) ?? (
+                              <TableRow>
+                                <TableCell colSpan={4}>
+                                  <Skeleton />
+                                </TableCell>
+                              </TableRow>
+                            )}
+                          </TableBody>
+                        </ResponsiveTable>
                       )}
                     </DashboardCard>
                   </div>

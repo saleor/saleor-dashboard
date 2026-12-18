@@ -1,0 +1,25 @@
+.supportHeader {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 160%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.taxStrategySection {
+  display: flex;
+  align-items: center;
+  gap: var(--mu-spacing-3);
+}
+
+/* Aligns the checkbox with the select, which sits below its hint. */
+.taxStrategySection > :first-child {
+  padding-top: var(--mu-spacing-4);
+}
+
+.singleSelectWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}

@@ -7,12 +7,11 @@ import { type TaxConfigurationUpdateInput } from "@dashboard/graphql";
 import { type FormChange } from "@dashboard/hooks/useForm";
 import { LegacyFlowWarning } from "@dashboard/taxes/components/LegacyFlowWarning";
 import { taxesMessages } from "@dashboard/taxes/messages";
-import { Typography } from "@material-ui/core";
 import { Divider, type Option, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { type TaxConfigurationFormData } from "../TaxChannelsPage";
-import { useStyles } from "./styles";
+import styles from "./TaxSettingsCard.module.css";
 
 interface TaxSettingsCardProps {
   values: TaxConfigurationFormData;
@@ -28,7 +27,6 @@ const TaxSettingsCard = ({
   strategyChoicesLoading,
 }: TaxSettingsCardProps) => {
   const intl = useIntl();
-  const classes = useStyles();
 
   return (
     <DashboardCard>
@@ -38,10 +36,10 @@ const TaxSettingsCard = ({
         </DashboardCard.Title>
       </DashboardCard.Header>
       <DashboardCard.Content>
-        <Typography className={classes.supportHeader}>
+        <Text className={styles.supportHeader}>
           <FormattedMessage {...taxesMessages.chargeTaxesHeader} />
-        </Typography>
-        <div className={classes.taxStrategySection}>
+        </Text>
+        <div className={styles.taxStrategySection}>
           <ControlledCheckbox
             data-test-id="charge-taxes-for-this-channel-checkbox"
             checked={values.chargeTaxes}
@@ -49,13 +47,13 @@ const TaxSettingsCard = ({
             onChange={onChange}
             label={intl.formatMessage(taxesMessages.chargeTaxes)}
           />
-          <div className={classes.singleSelectWrapper} data-test-id="app-flat-select">
-            <span className={classes.hint}>
+          <div className={styles.singleSelectWrapper} data-test-id="app-flat-select">
+            <Text size={2} color="default2">
               <FormattedMessage {...taxesMessages.taxStrategyHint} />
               {!strategyChoicesLoading && (
                 <LegacyFlowWarning taxCalculationStrategy={values.taxCalculationStrategy} />
               )}
-            </span>
+            </Text>
             <Select
               size="large"
               data-test-id="tax-calculation-strategy-select"
@@ -71,10 +69,10 @@ const TaxSettingsCard = ({
       <Divider />
       <DashboardCard.Content data-test-id="entered-rendered-prices-section">
         <Grid variant="uniform">
-          <div className={classes.showCheckboxShadows}>
-            <Typography className={classes.supportHeader}>
+          <div>
+            <Text className={styles.supportHeader}>
               <FormattedMessage {...taxesMessages.enteredPrices} />
-            </Typography>
+            </Text>
             <RadioSwitchField
               name="pricesEnteredWithTax"
               value={values.pricesEnteredWithTax}
@@ -85,10 +83,10 @@ const TaxSettingsCard = ({
               onChange={onChange}
             />
           </div>
-          <div className={classes.showCheckboxShadows}>
-            <Typography className={classes.supportHeader}>
+          <div>
+            <Text className={styles.supportHeader}>
               <FormattedMessage {...taxesMessages.renderedPrices} />
-            </Typography>
+            </Text>
             <ControlledCheckbox
               label={intl.formatMessage(taxesMessages.showGrossHeader)}
               name={"displayGrossPrices" as keyof TaxConfigurationUpdateInput}

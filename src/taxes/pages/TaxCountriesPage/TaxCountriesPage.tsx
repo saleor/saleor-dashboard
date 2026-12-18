@@ -23,8 +23,8 @@ import { type SubmitPromise } from "@dashboard/hooks/useForm";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { parseQuery } from "@dashboard/orders/components/OrderCustomerAddressesEditDialog/utils";
 import TaxPageTitle from "@dashboard/taxes/components/TaxPageTitle/TaxPageTitle";
+import { TaxTabs } from "@dashboard/taxes/components/TaxTabs/TaxTabs";
 import { taxesMessages } from "@dashboard/taxes/messages";
-import { PageTab, PageTabs } from "@saleor/macaw-ui";
 import { Box } from "@saleor/macaw-ui-next";
 import { useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -80,23 +80,7 @@ const TaxCountriesPage = (props: TaxCountriesPageProps) => {
             />
             <DetailPageLayout.Content>
               <Box padding={6}>
-                <PageTabs value="countries" onChange={handleTabChange}>
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.channelsSection)}
-                    value="channels"
-                    data-test-id="channels-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.countriesSection)}
-                    value="countries"
-                    data-test-id="countries-tab"
-                  />
-                  <PageTab
-                    label={intl.formatMessage(taxesMessages.taxClassesSection)}
-                    value="tax-classes"
-                    data-test-id="tax-classes-tab"
-                  />
-                </PageTabs>
+                <TaxTabs value="countries" onChange={handleTabChange} />
                 <VerticalSpacer spacing={2} />
                 <Grid variant="inverted">
                   <TaxCountriesMenu
