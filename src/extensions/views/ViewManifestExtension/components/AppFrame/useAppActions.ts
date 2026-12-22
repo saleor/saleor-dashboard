@@ -114,6 +114,12 @@ export const useAppActions = (
         return;
       }
 
+      // Origin alone does not identify the frame: one app can render several
+      // frames, and several apps can be served from one origin.
+      if (event.source !== frameEl?.contentWindow) {
+        return;
+      }
+
       // Ignore messages that don't look like app-bridge actions
       // (e.g., from browser extensions like React DevTools).
       // Valid app-bridge actions always have `type` and `payload.actionId`.
@@ -133,7 +139,7 @@ export const useAppActions = (
     return () => {
       window.removeEventListener("message", handler);
     };
-  }, [appOrigin, handleAction, postToExtension]);
+  }, [appOrigin, frameEl, handleAction, postToExtension]);
 
   return {
     handshakeDone,

@@ -65,6 +65,8 @@ describe("useAppActions", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    // An iframe has a contentWindow only while it is in the document
+    document.body.appendChild(mockFrameEl);
 
     // Setup mocks
     mockUsePostToExtension.mockReturnValue(mockPostToExtension);
@@ -118,6 +120,44 @@ describe("useAppActions", () => {
     });
   });
 
+  afterEach(() => {
+    mockFrameEl.remove();
+  });
+
+  it("should ignore actions sent by another iframe with the same origin", () => {
+    // Arrange
+    const otherFrameEl = document.createElement("iframe");
+
+    document.body.appendChild(otherFrameEl);
+
+    const widgetResizeAction = {
+      type: "widgetResize",
+      payload: { actionId: "resize-1", height: 2150 },
+    } satisfies Actions;
+
+    const { unmount } = renderHook(() =>
+      useAppActions(mockFrameEl, mockAppOrigin, mockAppId, mockAppToken, mockVersions, mockTarget),
+    );
+
+    // Act
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          origin: mockAppOrigin,
+          source: otherFrameEl.contentWindow,
+          data: widgetResizeAction,
+        }),
+      );
+    });
+
+    // Assert
+    expect(mockHandleWidgetResize).not.toHaveBeenCalled();
+    expect(mockPostToExtension).not.toHaveBeenCalled();
+
+    unmount();
+    otherFrameEl.remove();
+  });
+
   it("should capture unknown action type to Sentry", () => {
     // Arrange
     const unknownActionType = "unknownAction";
@@ -135,6 +175,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: unknownAction,
         }),
       );
@@ -180,6 +221,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: refreshAction,
         }),
       );
@@ -210,6 +252,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: openPopupAction,
         }),
       );
@@ -240,6 +283,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: redirectToAppAction,
         }),
       );
@@ -266,6 +310,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: extensionMessage,
         }),
       );
@@ -297,6 +342,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: differentOrigin,
+          source: mockFrameEl.contentWindow,
           data: validAction,
         }),
       );
@@ -334,6 +380,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: notificationAction,
         }),
       );
@@ -368,6 +415,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: widgetResizeAction,
         }),
       );
@@ -405,6 +453,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: notifyReadyAction,
         }),
       );
@@ -438,6 +487,7 @@ describe("useAppActions", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           origin: mockAppOrigin,
+          source: mockFrameEl.contentWindow,
           data: notificationAction,
         }),
       );
