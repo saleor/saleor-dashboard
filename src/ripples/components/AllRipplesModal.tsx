@@ -12,7 +12,7 @@ import { useRippleStorage } from "@dashboard/ripples/hooks/useRipplesStorage";
 import { rippleIntroducedRipples } from "@dashboard/ripples/ripples/introducedRipples";
 import { type Ripple, type RippleAction, type RippleType } from "@dashboard/ripples/types";
 import { isExternalURL } from "@dashboard/utils/urls";
-import { Box, Button, Text, useTheme, vars } from "@saleor/macaw-ui-next";
+import { Box, Button, Skeleton, Text, useTheme, vars } from "@saleor/macaw-ui-next";
 import { ChevronRightIcon } from "lucide-react";
 import {
   cloneElement,
@@ -155,17 +155,19 @@ const RippleActionContent = ({ label, isHovered }: { label: string; isHovered: b
 
 const AppInstallRippleAction = ({
   promotion,
-  action,
   onActionClick,
 }: {
   promotion: AppPromotion;
-  action: RippleAction;
   onActionClick: () => void;
 }) => {
   const link = useAppPromotionLink(promotion);
-  const resolvedAction = link.loading
-    ? action
-    : link.kind === "internal"
+
+  if (!link) {
+    return <Skeleton __width="100px" __height="20px" />;
+  }
+
+  const resolvedAction =
+    link.kind === "internal"
       ? { href: link.to, label: promotion[link.intent] }
       : { href: link.href, label: promotion.explore };
 
@@ -319,7 +321,6 @@ const RippleEntryRow = ({ ripple, dateDisplay, isLast, onActionClick }: RippleEn
                   <AppInstallRippleAction
                     promotion={promotion}
                     key={`${ripple.ID}-action-${index}`}
-                    action={action}
                     onActionClick={onActionClick}
                   />
                 ) : (

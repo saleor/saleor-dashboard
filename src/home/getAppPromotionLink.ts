@@ -6,7 +6,7 @@ export type AppPromotionLink =
 
 export function getAppPromotionLink(
   { manifestUrl, storeUrl }: { manifestUrl: string; storeUrl: string },
-  isCloudInstance: boolean,
+  canInstall: boolean,
   options?: { installedAppUrl?: string | null },
 ): AppPromotionLink {
   if (options?.installedAppUrl) {
@@ -17,7 +17,7 @@ export function getAppPromotionLink(
     };
   }
 
-  if (isCloudInstance) {
+  if (canInstall) {
     return {
       kind: "internal",
       to: ExtensionsUrls.resolveInstallCustomExtensionUrl(manifestUrl),

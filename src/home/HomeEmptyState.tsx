@@ -1,7 +1,7 @@
 import { ExternalLinkNext } from "@dashboard/components/ExternalLink/ExternalLink";
 import Link from "@dashboard/components/Link";
 import { HOMEPAGE_WIDGETS_DOCS_URL } from "@dashboard/links";
-import { Box, Button, Text } from "@saleor/macaw-ui-next";
+import { Box, Button, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { useEffect, useRef } from "react";
 import { defineMessages, FormattedMessage, useIntl } from "react-intl";
 
@@ -43,8 +43,6 @@ export const HomeEmptyState = (): React.ReactNode => {
   const intl = useIntl();
   const videoRef = useRef<HTMLVideoElement>(null);
   const mcpLink = useAppPromotionLink(mcpPromotion);
-  const href = mcpLink.kind === "internal" ? mcpLink.to : mcpLink.href;
-  const isExternal = mcpLink.kind === "external";
 
   // Native `autoPlay` is fine for soft promo; honor reduced-motion by keeping the poster.
   useEffect(function respectReducedMotionPreference() {
@@ -113,15 +111,21 @@ export const HomeEmptyState = (): React.ReactNode => {
             <FormattedMessage {...messages.description} />
           </Text>
           <Box className={styles.cta}>
-            <Link
-              href={href}
-              inline={false}
-              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-              <Button variant="primary" data-test-id="home-mcp-cta">
-                <FormattedMessage {...mcpPromotion[mcpLink.intent]} />
-              </Button>
-            </Link>
+            {mcpLink ? (
+              <Link
+                href={mcpLink.kind === "internal" ? mcpLink.to : mcpLink.href}
+                inline={false}
+                {...(mcpLink.kind === "external"
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <Button variant="primary" data-test-id="home-mcp-cta">
+                  <FormattedMessage {...mcpPromotion[mcpLink.intent]} />
+                </Button>
+              </Link>
+            ) : (
+              <Skeleton __width="100px" __height="32px" />
+            )}
           </Box>
         </Box>
 

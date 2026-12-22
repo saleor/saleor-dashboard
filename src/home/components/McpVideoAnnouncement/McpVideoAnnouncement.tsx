@@ -13,7 +13,7 @@ export const McpVideoAnnouncement = ({ model }: CornerRippleComponentProps): JSX
 
   const onHome = useRouteMatch(homeUrl());
 
-  if (onHome || !model.media) {
+  if (onHome || !model.media || !link) {
     return null;
   }
 

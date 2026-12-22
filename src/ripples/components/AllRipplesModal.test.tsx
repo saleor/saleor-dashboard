@@ -58,7 +58,6 @@ jest.mock("@dashboard/home/useAppPromotionLink", () => ({
     kind: "internal",
     to: "/extensions/app/install?manifestUrl=https%3A%2F%2Fpulse.saleor.app%2Fapi%2Fmanifest",
     intent: "install",
-    loading: false,
   })),
 }));
 
@@ -365,7 +364,6 @@ describe("AllRipplesModal", () => {
       kind: "internal",
       to: "/extensions/app/install?manifestUrl=https%3A%2F%2Fpulse.saleor.app%2Fapi%2Fmanifest",
       intent: "install",
-      loading: false,
     });
     mockFeedbackSurvey.mockImplementation(availableFeedbackSurvey);
   });
@@ -493,13 +491,22 @@ describe("AllRipplesModal", () => {
     );
   });
 
+  it("does not expose the static install link while checking installed apps", () => {
+    // Arrange
+    useAppPromotionLink.mockReturnValue(null);
+    // Act
+    render(<AllRipplesModal open onChange={mockOnChange} />, { wrapper: Wrapper });
+    // Assert
+    expect(screen.queryByRole("link", { name: "Install Pulse" })).not.toBeInTheDocument();
+    expect(screen.getByText("Saleor Pulse")).toBeInTheDocument();
+  });
+
   it("opens Pulse directly when it is already installed", async () => {
     // Arrange
     useAppPromotionLink.mockReturnValue({
       kind: "internal",
       to: "/extensions/app/pulse-app-id",
       intent: "open",
-      loading: false,
     });
 
     const user = userEvent.setup();
@@ -520,7 +527,6 @@ describe("AllRipplesModal", () => {
       kind: "external",
       href: "https://apps.saleor.io/apps/pulse",
       intent: "explore",
-      loading: false,
     });
 
     const user = userEvent.setup();
