@@ -4,39 +4,38 @@ import { resolveInstalledAppHref } from "@dashboard/extensions/utils/resolveInst
 import { useInstalledAppsQuery } from "@dashboard/graphql";
 import { mapEdgesToItems } from "@dashboard/utils/maps";
 
-import {
-  getPulsePromotionLink,
-  PULSE_MANIFEST_URL,
-  type PulsePromotionLink,
-} from "./getPulsePromotionLink";
+import { type AppPromotion } from "./appPromotions";
+import { type AppPromotionLink, getAppPromotionLink } from "./getAppPromotionLink";
 
-export const usePulsePromotionLink = (): PulsePromotionLink & { loading: boolean } => {
+export const useAppPromotionLink = (
+  promotion: AppPromotion,
+): AppPromotionLink & { loading: boolean } => {
   const { data: installedAppsData, loading } = useInstalledAppsQuery({
     variables: {
       first: 100,
     },
   });
   const installedApps = mapEdgesToItems(installedAppsData?.apps) ?? [];
-  const pulseApp = findAlreadyInstalledApp(installedApps, {
-    manifestUrl: PULSE_MANIFEST_URL,
+  const installedApp = findAlreadyInstalledApp(installedApps, {
+    manifestUrl: promotion.manifestUrl,
   });
 
-  if (pulseApp) {
+  if (installedApp) {
     const installedAppUrl = resolveInstalledAppHref({
-      id: pulseApp.id,
-      type: pulseApp.type,
-      isActive: pulseApp.isActive,
-      appUrl: pulseApp.appUrl,
+      id: installedApp.id,
+      type: installedApp.type,
+      isActive: installedApp.isActive,
+      appUrl: installedApp.appUrl,
     });
 
     return {
-      ...getPulsePromotionLink(IS_CLOUD_INSTANCE, { installedAppUrl }),
+      ...getAppPromotionLink(promotion, IS_CLOUD_INSTANCE, { installedAppUrl }),
       loading,
     };
   }
 
   return {
-    ...getPulsePromotionLink(IS_CLOUD_INSTANCE),
+    ...getAppPromotionLink(promotion, IS_CLOUD_INSTANCE),
     loading,
   };
 };

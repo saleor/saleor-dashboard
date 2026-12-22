@@ -19,6 +19,9 @@ export const rippleActionMessages = defineMessages({
     defaultMessage: "See docs",
     description: "ripple action linking to documentation",
   },
+  installMcp: { id: "K+YhxN", defaultMessage: "Install MCP" },
+  openMcp: { id: "lOT/7T", defaultMessage: "Open MCP" },
+  exploreMcp: { id: "OWH9vh", defaultMessage: "Explore MCP" },
   installPulse: {
     id: "F9116r",
     defaultMessage: "Install Pulse",

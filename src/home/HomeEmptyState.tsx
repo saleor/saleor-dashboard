@@ -1,58 +1,50 @@
 import { ExternalLinkNext } from "@dashboard/components/ExternalLink/ExternalLink";
 import Link from "@dashboard/components/Link";
-import { IS_CLOUD_INSTANCE } from "@dashboard/config";
 import { HOMEPAGE_WIDGETS_DOCS_URL } from "@dashboard/links";
 import { Box, Button, Text } from "@saleor/macaw-ui-next";
 import { useEffect, useRef } from "react";
 import { defineMessages, FormattedMessage, useIntl } from "react-intl";
 
-import { getPulsePromotionLink, PULSE_POSTER_URL, PULSE_VIDEO_URL } from "./getPulsePromotionLink";
+import { mcpPromotion } from "./appPromotions";
 import styles from "./HomeEmptyState.module.css";
+import { mcpMedia } from "./ripples/saleorMcp";
+import { useAppPromotionLink } from "./useAppPromotionLink";
 
 const messages = defineMessages({
   eyebrow: {
-    id: "7UOtno",
-    defaultMessage: "Saleor Pulse",
-    description: "eyebrow label for Pulse homepage promotion",
+    id: "LfriJX",
+    defaultMessage: "Saleor MCP",
+    description: "eyebrow label for MCP homepage promotion",
   },
   headline: {
-    id: "8wYH6R",
-    defaultMessage: "See how your store is doing",
-    description: "homepage empty state headline promoting Pulse",
+    id: "xRoFBK",
+    defaultMessage: "Connect your AI assistant to Saleor",
+    description: "homepage empty state headline promoting MCP",
   },
   description: {
-    id: "fUE1ip",
-    defaultMessage: "Install Pulse to unlock real-time analytics on this page.",
-    description: "homepage empty state supporting copy for Pulse",
-  },
-  installCta: {
-    id: "Fbkcn2",
-    defaultMessage: "Install Pulse",
-    description: "CTA to install Saleor Pulse from homepage empty state",
-  },
-  exploreCta: {
-    id: "y9464e",
-    defaultMessage: "Explore Pulse",
-    description: "CTA to learn about Saleor Pulse for open-source users",
+    id: "6jeRNt",
+    defaultMessage:
+      "Ask about orders and update products from Claude Code, Codex, or another MCP client.",
+    description: "homepage empty state supporting copy for MCP",
   },
   videoLabel: {
-    id: "3zQ8xn",
-    defaultMessage: "Preview of Saleor Pulse analytics",
-    description: "accessible label for Pulse promo video",
+    id: "w/OZzZ",
+    defaultMessage: "Introduction to Saleor MCP",
+    description: "accessible label for MCP promo video",
   },
   createOwnHomepage: {
-    id: "ZKBRtP",
+    id: "NYG1NA",
     defaultMessage: "Create your own app homepage?",
-    description: "secondary docs link below Pulse homepage empty state",
+    description: "secondary docs link below MCP homepage empty state",
   },
 });
 
 export const HomeEmptyState = (): React.ReactNode => {
   const intl = useIntl();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const pulseLink = getPulsePromotionLink(IS_CLOUD_INSTANCE);
-  const href = pulseLink.kind === "internal" ? pulseLink.to : pulseLink.href;
-  const isExternal = pulseLink.kind === "external";
+  const mcpLink = useAppPromotionLink(mcpPromotion);
+  const href = mcpLink.kind === "internal" ? mcpLink.to : mcpLink.href;
+  const isExternal = mcpLink.kind === "external";
 
   // Native `autoPlay` is fine for soft promo; honor reduced-motion by keeping the poster.
   useEffect(function respectReducedMotionPreference() {
@@ -95,10 +87,10 @@ export const HomeEmptyState = (): React.ReactNode => {
               loop
               playsInline
               preload="metadata"
-              poster={PULSE_POSTER_URL}
+              poster={mcpMedia.poster}
               aria-label={intl.formatMessage(messages.videoLabel)}
             >
-              <source src={PULSE_VIDEO_URL} type="video/mp4" />
+              <source src={mcpMedia.src} type="video/mp4" />
             </video>
           </Box>
         </Box>
@@ -126,8 +118,8 @@ export const HomeEmptyState = (): React.ReactNode => {
               inline={false}
               {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <Button variant="primary" data-test-id="home-pulse-cta">
-                <FormattedMessage {...(isExternal ? messages.exploreCta : messages.installCta)} />
+              <Button variant="primary" data-test-id="home-mcp-cta">
+                <FormattedMessage {...mcpPromotion[mcpLink.intent]} />
               </Button>
             </Link>
           </Box>
