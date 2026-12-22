@@ -7,6 +7,19 @@ on:
         type: string
         required: true
         default: main
+      deployments:
+        description: |
+          Which deployments to include.
+
+          Choices:
+          - all_except_data_test: deploys everything except data-test (default)
+          - only_data_test: skips everything except data-test
+        type: choice
+        required: true
+        default: all_except_data_test
+        options:
+          - all_except_data_test
+          - only_data_test
 
 jobs:
   build:
@@ -71,7 +84,10 @@ jobs:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_DEV_ACCOUNT_ID }}:role/${{ secrets.AWS_DASHBOARD_DEV_CICD_ROLE_NAME }}
           aws-region: us-east-1
 
-      - name: Deploy dev
+      - name: Deploy dev (except data-test)
+        if: ${{ inputs.deployments  == 'only_data_test' }}
+        env:
+          DEPLOYMENT_BUCKET: ${{ secrets.AWS_CLOUD_DEV_DEPLOYMENT_BUCKET }}
         run: |
           aws s3 sync build/dashboard "s3://${DEPLOYMENT_BUCKET}/saleor-dev/static/" --delete
           aws s3 cp build/dashboard/index.html "s3://${DEPLOYMENT_BUCKET}/saleor-dev/"
@@ -85,10 +101,13 @@ jobs:
           aws s3 sync build/dashboard "s3://${DEPLOYMENT_BUCKET}/saleor-dev-load-test2/static/" --delete
           aws s3 cp build/dashboard/index.html "s3://${DEPLOYMENT_BUCKET}/saleor-dev-load-test2/"
 
-          aws s3 sync build/dashboard "s3://${DEPLOYMENT_BUCKET}/saleor-dev-data-test/static/" --delete
-          aws s3 cp build/dashboard/index.html "s3://${DEPLOYMENT_BUCKET}/saleor-dev-data-test/"
+      - name: Deploy data-test (only)
+        if: ${{ inputs.deployments  == 'all_except_data_test' }}
         env:
           DEPLOYMENT_BUCKET: ${{ secrets.AWS_CLOUD_DEV_DEPLOYMENT_BUCKET }}
+        run: |
+          aws s3 sync build/dashboard "s3://${DEPLOYMENT_BUCKET}/saleor-dev-data-test/static/" --delete
+          aws s3 cp build/dashboard/index.html "s3://${DEPLOYMENT_BUCKET}/saleor-dev-data-test/"
 
       - name: Invalidate cache
         run: |
