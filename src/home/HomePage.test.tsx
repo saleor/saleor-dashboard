@@ -12,6 +12,10 @@ jest.mock("@dashboard/extensions/hooks/useExtensions", () => ({
   useExtensionsWithLoadingState: jest.fn(),
 }));
 
+jest.mock("./useAppPromotionLink", () => ({
+  useAppPromotionLink: () => ({ kind: "internal", intent: "open", to: "/extensions/app/mcp-id" }),
+}));
+
 jest.mock("@dashboard/auth/useUser", () => ({
   useUser: () => ({
     user: { firstName: "Ada", email: "ada@example.com", userPermissions: [] },
@@ -142,7 +146,7 @@ describe("HomePage states", () => {
     mockGetPreferenceState.mockImplementation(() => "default");
   });
 
-  it("renders neither Pulse promo nor tabs while loading", () => {
+  it("renders neither MCP promo nor tabs while loading", () => {
     // Arrange
     useExtensionsWithLoadingStateMock.mockReturnValue({
       extensions: { HOMEPAGE_WIDGETS: [] },
@@ -154,12 +158,12 @@ describe("HomePage states", () => {
 
     // Assert
     expect(screen.getByTestId("home-extensions-loading")).toBeInTheDocument();
-    expect(screen.queryByText("See how your store is doing")).not.toBeInTheDocument();
+    expect(screen.queryByText("Connect your AI assistant to Saleor")).not.toBeInTheDocument();
     expect(screen.queryByTestId("home-widgets-grid")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("home-pulse-cta")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("home-mcp-cta")).not.toBeInTheDocument();
   });
 
-  it("renders the Pulse empty state when loaded with no extensions", () => {
+  it("renders the MCP empty state when loaded with no extensions", () => {
     // Arrange
     useExtensionsWithLoadingStateMock.mockReturnValue({
       extensions: { HOMEPAGE_WIDGETS: [] },
@@ -170,8 +174,8 @@ describe("HomePage states", () => {
     renderHomePage();
 
     // Assert
-    expect(screen.getByText("See how your store is doing")).toBeInTheDocument();
-    expect(screen.getByTestId("home-pulse-cta")).toBeInTheDocument();
+    expect(screen.getByText("Connect your AI assistant to Saleor")).toBeInTheDocument();
+    expect(screen.getByTestId("home-mcp-cta")).toHaveTextContent("Open MCP");
     expect(screen.getByTestId("home-create-own-homepage-link")).toHaveAttribute(
       "href",
       expect.stringContaining("extending-dashboard-with-apps"),

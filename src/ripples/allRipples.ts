@@ -14,6 +14,7 @@ import { rippleCustomerTypes } from "@dashboard/customerTypes/ripples/customerTy
 import { ripplePromotionMetadata } from "@dashboard/discounts/ripples/promotionMetadata";
 import { rippleAppProblems } from "@dashboard/extensions/ripples/appProblems";
 import { rippleHomeWidgets } from "@dashboard/home/ripples/homeWidgets";
+import { rippleSaleorMcp } from "@dashboard/home/ripples/saleorMcp";
 import { rippleSaleorPulse } from "@dashboard/home/ripples/saleorPulse";
 import { rippleGroupedModelTypeTabs } from "@dashboard/modeling/ripples/groupedModelTypeTabs";
 import { rippleModelMetadata } from "@dashboard/modeling/ripples/modelMetadata";
@@ -113,6 +114,7 @@ export const allRipples: Ripple[] = [
   // Home
   rippleHomeWidgets,
   rippleSaleorPulse,
+  rippleSaleorMcp,
 
   // Channels
   checkoutAutocompleteSettings,

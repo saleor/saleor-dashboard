@@ -53,12 +53,11 @@ jest.mock("@dashboard/ripples/hooks/useRipplesStorage", () => ({
   })),
 }));
 
-jest.mock("@dashboard/home/usePulsePromotionLink", () => ({
-  usePulsePromotionLink: jest.fn(() => ({
+jest.mock("@dashboard/home/useAppPromotionLink", () => ({
+  useAppPromotionLink: jest.fn(() => ({
     kind: "internal",
     to: "/extensions/app/install?manifestUrl=https%3A%2F%2Fpulse.saleor.app%2Fapi%2Fmanifest",
     intent: "install",
-    loading: false,
   })),
 }));
 
@@ -355,17 +354,16 @@ describe("Ripple actions", () => {
 });
 
 describe("AllRipplesModal", () => {
-  const { usePulsePromotionLink } = jest.requireMock("@dashboard/home/usePulsePromotionLink") as {
-    usePulsePromotionLink: jest.Mock;
+  const { useAppPromotionLink } = jest.requireMock("@dashboard/home/useAppPromotionLink") as {
+    useAppPromotionLink: jest.Mock;
   };
 
   beforeEach(() => {
     jest.clearAllMocks();
-    usePulsePromotionLink.mockReturnValue({
+    useAppPromotionLink.mockReturnValue({
       kind: "internal",
       to: "/extensions/app/install?manifestUrl=https%3A%2F%2Fpulse.saleor.app%2Fapi%2Fmanifest",
       intent: "install",
-      loading: false,
     });
     mockFeedbackSurvey.mockImplementation(availableFeedbackSurvey);
   });
@@ -493,13 +491,22 @@ describe("AllRipplesModal", () => {
     );
   });
 
+  it("does not expose the static install link while checking installed apps", () => {
+    // Arrange
+    useAppPromotionLink.mockReturnValue(null);
+    // Act
+    render(<AllRipplesModal open onChange={mockOnChange} />, { wrapper: Wrapper });
+    // Assert
+    expect(screen.queryByRole("link", { name: "Install Pulse" })).not.toBeInTheDocument();
+    expect(screen.getByText("Saleor Pulse")).toBeInTheDocument();
+  });
+
   it("opens Pulse directly when it is already installed", async () => {
     // Arrange
-    usePulsePromotionLink.mockReturnValue({
+    useAppPromotionLink.mockReturnValue({
       kind: "internal",
       to: "/extensions/app/pulse-app-id",
       intent: "open",
-      loading: false,
     });
 
     const user = userEvent.setup();
@@ -516,11 +523,10 @@ describe("AllRipplesModal", () => {
 
   it("links to the App Store explore URL on open-source instances", async () => {
     // Arrange
-    usePulsePromotionLink.mockReturnValue({
+    useAppPromotionLink.mockReturnValue({
       kind: "external",
       href: "https://apps.saleor.io/apps/pulse",
       intent: "explore",
-      loading: false,
     });
 
     const user = userEvent.setup();

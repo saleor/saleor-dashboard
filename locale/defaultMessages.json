@@ -61,10 +61,6 @@
     "context": "aria label for grid view button",
     "string": "Grid view"
   },
-  "+CE3ZW": {
-    "context": "ripple video announcement CTA when Saleor Pulse is already installed",
-    "string": "Open Pulse"
-  },
   "+CwN9C": {
     "string": "System"
   },
@@ -1700,10 +1696,6 @@
   "3yf2ND": {
     "string": "Operator"
   },
-  "3zQ8xn": {
-    "context": "accessible label for Pulse promo video",
-    "string": "Preview of Saleor Pulse analytics"
-  },
   "3zdm8A": {
     "context": "Dialog title",
     "string": "Transaction {actionType}"
@@ -2523,6 +2515,10 @@
   "6j4TUi": {
     "string": "Product type updated"
   },
+  "6jeRNt": {
+    "context": "homepage empty state supporting copy for MCP",
+    "string": "Ask about orders and update products from Claude Code, Codex, or another MCP client."
+  },
   "6jt3RB": {
     "context": "success toast after activating a customer",
     "string": "Customer activated"
@@ -2752,10 +2748,6 @@
   "7U/NPm": {
     "context": "tax class rates list label when no country is selected",
     "string": "Add country to access tax classes"
-  },
-  "7UOtno": {
-    "context": "eyebrow label for Pulse homepage promotion",
-    "string": "Saleor Pulse"
   },
   "7WzUxn": {
     "context": "staff member status",
@@ -3151,10 +3143,6 @@
   "8vjjrE": {
     "context": "button, removes a model type from the sidebar",
     "string": "Unpin from nav"
-  },
-  "8wYH6R": {
-    "context": "homepage empty state headline promoting Pulse",
-    "string": "See how your store is doing"
   },
   "8xsKUv": {
     "context": "service accounts section name",
@@ -5121,10 +5109,6 @@
     "context": "setup task description when shipping actions unavailable",
     "string": "You need shipping permissions to create or assign zones for this channel."
   },
-  "Fbkcn2": {
-    "context": "CTA to install Saleor Pulse from homepage empty state",
-    "string": "Install Pulse"
-  },
   "Fbr4Vp": {
     "context": "dialog header",
     "string": "Permissions"
@@ -6505,6 +6489,9 @@
     "context": "shipping method types help example row one result",
     "string": "Both"
   },
+  "K+YhxN": {
+    "string": "Install MCP"
+  },
   "K+vjtE": {
     "string": "Search Variants"
   },
@@ -6974,6 +6961,10 @@
   "LeJClL": {
     "context": "Popover title",
     "string": "Conditions"
+  },
+  "LfriJX": {
+    "context": "eyebrow label for MCP homepage promotion",
+    "string": "Saleor MCP"
   },
   "LgbKvU": {
     "string": "Comment"
@@ -7500,6 +7491,10 @@
     "context": "install page link to the app data privacy page",
     "string": "Privacy policy"
   },
+  "NYG1NA": {
+    "context": "secondary docs link below MCP homepage empty state",
+    "string": "Create your own app homepage?"
+  },
   "NYwJyM": {
     "context": "inline add attribute value placeholder",
     "string": "Type a value and press Enter"
@@ -7769,6 +7764,9 @@
   "OWF2HL": {
     "context": "parenthetical marker on legacy channel setting radio option",
     "string": "legacy"
+  },
+  "OWH9vh": {
+    "string": "Explore MCP"
   },
   "OYDVIa": {
     "context": "review row status when SEO slug, title, and description are set",
@@ -10170,6 +10168,9 @@
     "context": "Section heading for issues that affect whether a customer can purchase (warehouses, stock, channel listing, pricing)",
     "string": "Purchasability"
   },
+  "WbgDjk": {
+    "string": "Dismiss MCP announcement"
+  },
   "WcEwji": {
     "context": "settings search alias",
     "string": "returns"
@@ -10520,10 +10521,6 @@
   "XbX2Ta": {
     "context": "Checkbox label for scheduling publication for a future date",
     "string": "Schedule for later"
-  },
-  "XcwOQt": {
-    "context": "ripple video announcement CTA to install Saleor Pulse",
-    "string": "Install Pulse"
   },
   "XdsQjm": {
     "context": "command palette action",
@@ -11075,10 +11072,6 @@
   "ZJib9I": {
     "context": "empty state when variants grid search returns no results",
     "string": "No variants match \"{query}\""
-  },
-  "ZKBRtP": {
-    "context": "secondary docs link below Pulse homepage empty state",
-    "string": "Create your own app homepage?"
   },
   "ZLcjD2": {
     "string": "Password reset failed"
@@ -12018,10 +12011,6 @@
     "context": "radio button label",
     "string": "Refund with line items"
   },
-  "cNCKU1": {
-    "context": "ripple video announcement CTA to explore Saleor Pulse",
-    "string": "Explore Pulse"
-  },
   "cNXv4f": {
     "string": "Fulfillment cancelled"
   },
@@ -12831,10 +12820,6 @@
   "fU+a9k": {
     "context": "date attribute type",
     "string": "Date"
-  },
-  "fUE1ip": {
-    "context": "homepage empty state supporting copy for Pulse",
-    "string": "Install Pulse to unlock real-time analytics on this page."
   },
   "fV6yX5": {
     "context": "table head",
@@ -14739,6 +14724,9 @@
     "context": "button to fetch the next page of variants for a product in order add-line",
     "string": "Load more variants"
   },
+  "lOT/7T": {
+    "string": "Open MCP"
+  },
   "lQRnYK": {
     "context": "selectt all options",
     "string": "Select All"
@@ -15925,10 +15913,6 @@
   "pMAlSC": {
     "context": "Shown when a value cannot be determined due to permissions",
     "string": "Unknown"
-  },
-  "pML8C9": {
-    "context": "aria label for dismissing Pulse video announcement",
-    "string": "Dismiss Pulse announcement"
   },
   "pMXWrd": {
     "context": "Label for available for purchase toggle",
@@ -17137,10 +17121,6 @@
     "context": "single translation save success",
     "string": "Translation saved"
   },
-  "t0awJM": {
-    "context": "link to Saleor Pulse documentation from video announcement",
-    "string": "See docs"
-  },
   "t17+Fa": {
     "context": "empty state for attributes on a model type",
     "string": "No model attributes yet"
@@ -18148,6 +18128,10 @@
     "context": "button",
     "string": "Edit Address"
   },
+  "w/OZzZ": {
+    "context": "accessible label for MCP promo video",
+    "string": "Introduction to Saleor MCP"
+  },
   "w/fKY5": {
     "context": "assign gift card to customer button",
     "string": "Assign customer"
@@ -18596,6 +18580,10 @@
   "xRkj2h": {
     "string": "Are you sure you want to delete {categoryName}?"
   },
+  "xRoFBK": {
+    "context": "homepage empty state headline promoting MCP",
+    "string": "Connect your AI assistant to Saleor"
+  },
   "xTS+W3": {
     "context": "confirm dialog bullet: SMTP cleared",
     "string": "Your SMTP host, credentials, and sender fields will be cleared."
@@ -18795,10 +18783,6 @@
   "y8hdd1": {
     "context": "cancel fulfillment action in shipment row menu",
     "string": "Cancel fulfillment"
-  },
-  "y9464e": {
-    "context": "CTA to learn about Saleor Pulse for open-source users",
-    "string": "Explore Pulse"
   },
   "yAFaVK": {
     "context": "Webhook details synchronous events",

@@ -1,5 +1,5 @@
-import { PulseVideoAnnouncement } from "@dashboard/home/components/PulseVideoAnnouncement/PulseVideoAnnouncement";
-import { rippleSaleorPulse } from "@dashboard/home/ripples/saleorPulse";
+import { McpVideoAnnouncement } from "@dashboard/home/components/McpVideoAnnouncement/McpVideoAnnouncement";
+import { rippleSaleorMcp } from "@dashboard/home/ripples/saleorMcp";
 
 import { type CornerRippleEntry } from "./selectActiveCornerRipple";
 
@@ -8,10 +8,7 @@ import { type CornerRippleEntry } from "./selectActiveCornerRipple";
  * Only one is shown at a time — see CornerRipplesHost / selectActiveCornerRipple.
  */
 export const allCornerRipples: CornerRippleEntry[] = [
-  {
-    model: rippleSaleorPulse,
-    Component: PulseVideoAnnouncement,
-  },
+  { model: rippleSaleorMcp, Component: McpVideoAnnouncement },
 ];
 
 if (process.env.NODE_ENV !== "production") {

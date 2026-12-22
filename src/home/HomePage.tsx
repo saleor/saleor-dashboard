@@ -100,7 +100,7 @@ export const HomePage = () => {
   const widgets = applyExtensionPreferences(split.widgets, getState);
 
   if (loading) {
-    // No live data yet and no non-empty snapshot: stay blank so the Pulse
+    // No live data yet and no non-empty snapshot: stay blank so the MCP
     // empty state never appears as a loading placeholder.
     return <Box height="100%" data-test-id="home-extensions-loading" />;
   }
