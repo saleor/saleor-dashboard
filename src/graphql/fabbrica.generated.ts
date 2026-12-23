@@ -25003,10 +25003,22 @@ export type OptionalProductBulkCreateInput = {
   attributes?: Maybe<OptionalAttributeValueInput[]> | undefined;
   /** ID of the product's category. */
   category?: ProductBulkCreateInput['category'] | undefined;
+  /**
+ * External reference of the product's category. Can't be combined with `category`.
+ *
+ * Added in Saleor 3.23.
+ */
+  categoryExternalReference?: ProductBulkCreateInput['categoryExternalReference'] | undefined;
   /** List of channels in which the product is available. */
   channelListings?: Maybe<OptionalProductChannelListingCreateInput[]> | undefined;
   /** Determine if taxes are being charged for the product. */
   chargeTaxes?: ProductBulkCreateInput['chargeTaxes'] | undefined;
+  /**
+ * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+ *
+ * Added in Saleor 3.23.
+ */
+  collectionExternalReferences?: ProductBulkCreateInput['collectionExternalReferences'] | undefined;
   /** List of IDs of collections that the product belongs to. */
   collections?: ProductBulkCreateInput['collections'] | undefined;
   /**
@@ -25447,8 +25459,20 @@ export type OptionalProductCreateInput = {
   attributes?: Maybe<OptionalAttributeValueInput[]> | undefined;
   /** ID of the product's category. */
   category?: ProductCreateInput['category'] | undefined;
+  /**
+ * External reference of the product's category. Can't be combined with `category`.
+ *
+ * Added in Saleor 3.23.
+ */
+  categoryExternalReference?: ProductCreateInput['categoryExternalReference'] | undefined;
   /** Determine if taxes are being charged for the product. */
   chargeTaxes?: ProductCreateInput['chargeTaxes'] | undefined;
+  /**
+ * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+ *
+ * Added in Saleor 3.23.
+ */
+  collectionExternalReferences?: ProductCreateInput['collectionExternalReferences'] | undefined;
   /** List of IDs of collections that the product belongs to. */
   collections?: ProductCreateInput['collections'] | undefined;
   /**
@@ -25711,8 +25735,20 @@ export type OptionalProductInput = {
   attributes?: Maybe<OptionalAttributeValueInput[]> | undefined;
   /** ID of the product's category. */
   category?: ProductInput['category'] | undefined;
+  /**
+ * External reference of the product's category. Can't be combined with `category`.
+ *
+ * Added in Saleor 3.23.
+ */
+  categoryExternalReference?: ProductInput['categoryExternalReference'] | undefined;
   /** Determine if taxes are being charged for the product. */
   chargeTaxes?: ProductInput['chargeTaxes'] | undefined;
+  /**
+ * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+ *
+ * Added in Saleor 3.23.
+ */
+  collectionExternalReferences?: ProductInput['collectionExternalReferences'] | undefined;
   /** List of IDs of collections that the product belongs to. */
   collections?: ProductInput['collections'] | undefined;
   /**

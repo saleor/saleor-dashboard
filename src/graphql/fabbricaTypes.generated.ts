@@ -15470,6 +15470,7 @@ export type MutationCategoryBulkDeleteArgs = {
 export type MutationCategoryCreateArgs = {
   input: CategoryInput;
   parent: InputMaybe<Scalars['ID']['input']>;
+  parentExternalReference: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -15684,7 +15685,8 @@ export type MutationCheckoutShippingMethodUpdateArgs = {
 export type MutationCollectionAddProductsArgs = {
   collectionExternalReference: InputMaybe<Scalars['String']['input']>;
   collectionId: InputMaybe<Scalars['ID']['input']>;
-  products: Array<Scalars['ID']['input']>;
+  productExternalReferences: InputMaybe<Array<Scalars['String']['input']>>;
+  products: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 
@@ -15714,7 +15716,8 @@ export type MutationCollectionDeleteArgs = {
 export type MutationCollectionRemoveProductsArgs = {
   collectionExternalReference: InputMaybe<Scalars['String']['input']>;
   collectionId: InputMaybe<Scalars['ID']['input']>;
-  products: Array<Scalars['ID']['input']>;
+  productExternalReferences: InputMaybe<Array<Scalars['String']['input']>>;
+  products: InputMaybe<Array<Scalars['ID']['input']>>;
 };
 
 
@@ -22174,6 +22177,12 @@ export type ProductBulkCreateInput = {
   attributes: InputMaybe<Array<AttributeValueInput>>;
   /** ID of the product's category. */
   category: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * External reference of the product's category. Can't be combined with `category`.
+   *
+   * Added in Saleor 3.23.
+   */
+  categoryExternalReference: InputMaybe<Scalars['String']['input']>;
   /** List of channels in which the product is available. */
   channelListings: InputMaybe<Array<ProductChannelListingCreateInput>>;
   /**
@@ -22181,6 +22190,12 @@ export type ProductBulkCreateInput = {
    * @deprecated Use `Channel.taxConfiguration` to configure whether tax collection is enabled.
    */
   chargeTaxes: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+   *
+   * Added in Saleor 3.23.
+   */
+  collectionExternalReferences: InputMaybe<Array<Scalars['String']['input']>>;
   /** List of IDs of collections that the product belongs to. */
   collections: InputMaybe<Array<Scalars['ID']['input']>>;
   /**
@@ -22464,10 +22479,22 @@ export type ProductCreateInput = {
   /** ID of the product's category. */
   category: InputMaybe<Scalars['ID']['input']>;
   /**
+   * External reference of the product's category. Can't be combined with `category`.
+   *
+   * Added in Saleor 3.23.
+   */
+  categoryExternalReference: InputMaybe<Scalars['String']['input']>;
+  /**
    * Determine if taxes are being charged for the product.
    * @deprecated Use `Channel.taxConfiguration` to configure whether tax collection is enabled.
    */
   chargeTaxes: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+   *
+   * Added in Saleor 3.23.
+   */
+  collectionExternalReferences: InputMaybe<Array<Scalars['String']['input']>>;
   /** List of IDs of collections that the product belongs to. */
   collections: InputMaybe<Array<Scalars['ID']['input']>>;
   /**
@@ -22715,10 +22742,22 @@ export type ProductInput = {
   /** ID of the product's category. */
   category: InputMaybe<Scalars['ID']['input']>;
   /**
+   * External reference of the product's category. Can't be combined with `category`.
+   *
+   * Added in Saleor 3.23.
+   */
+  categoryExternalReference: InputMaybe<Scalars['String']['input']>;
+  /**
    * Determine if taxes are being charged for the product.
    * @deprecated Use `Channel.taxConfiguration` to configure whether tax collection is enabled.
    */
   chargeTaxes: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * List of external references of collections that the product belongs to. Can't be combined with `collections`.
+   *
+   * Added in Saleor 3.23.
+   */
+  collectionExternalReferences: InputMaybe<Array<Scalars['String']['input']>>;
   /** List of IDs of collections that the product belongs to. */
   collections: InputMaybe<Array<Scalars['ID']['input']>>;
   /**
