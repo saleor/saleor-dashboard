@@ -1,0 +1,26 @@
+.configurationCategory {
+  display: grid;
+  gap: var(--mu-spacing-6);
+  grid-template-columns: 1fr 3fr;
+  padding: var(--mu-spacing-6) 0;
+}
+
+@media (max-width: 1679.95px) {
+  .configurationCategory {
+    grid-template-columns: 1fr;
+  }
+}
+
+.configurationItem {
+  display: grid;
+  gap: var(--mu-spacing-6);
+  grid-template-columns: 1fr 1fr;
+}
+
+.configurationLabel {
+  padding-bottom: 20px;
+}
+
+.link {
+  display: contents;
+}

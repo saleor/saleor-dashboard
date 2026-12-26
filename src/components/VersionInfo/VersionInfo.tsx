@@ -1,6 +1,6 @@
 import { Text } from "@saleor/macaw-ui-next";
 
-import { useStyles } from "./styles";
+import styles from "./VersionInfo.module.css";
 
 interface VersionInfoProps {
   dashboardVersion: string;
@@ -8,16 +8,14 @@ interface VersionInfoProps {
 }
 
 const VersionInfo = ({ dashboardVersion, coreVersion }: VersionInfoProps) => {
-  const classes = useStyles({});
-
   if (!dashboardVersion || !coreVersion) {
     return null;
   }
 
   return (
-    <Text size={2} fontWeight="light" className={classes.container}>
-      <div className={classes.versionItem}>{`dashboard ${dashboardVersion}`}</div>
-      <div className={classes.versionItem}>{`core v${coreVersion}`}</div>
+    <Text size={2} fontWeight="light" className={styles.container}>
+      <div className={styles.versionItem}>{`dashboard ${dashboardVersion}`}</div>
+      <div className={styles.versionItem}>{`core v${coreVersion}`}</div>
     </Text>
   );
 };

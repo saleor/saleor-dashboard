@@ -12,7 +12,7 @@ import {
 import { Text } from "@saleor/macaw-ui-next";
 
 import { OrderFulfillProductCellContent } from "../OrderFulfillLine/OrderFulfillProductCellContent";
-import { useStyles } from "../OrderFulfillStockExceededDialog/styles";
+import styles from "../OrderFulfillStockExceededDialog/OrderFulfillStockExceededDialog.module.css";
 
 interface OrderFulfillStockExceededDialogLineProps {
   line: OrderFulfillLineFragment | FulfillmentFragment["lines"][0];
@@ -24,7 +24,6 @@ export const OrderFulfillStockExceededDialogLine = (
   props: OrderFulfillStockExceededDialogLineProps,
 ) => {
   const { line: genericLine, warehouse, formsetData } = props;
-  const classes = useStyles(props);
 
   if (!genericLine) {
     return null;
@@ -38,7 +37,7 @@ export const OrderFulfillStockExceededDialogLine = (
 
   return (
     <TableRowLink key={line?.id}>
-      <TableCellAvatar className={classes.colName} thumbnail={line?.thumbnail?.url}>
+      <TableCellAvatar className={styles.colName} thumbnail={line?.thumbnail?.url}>
         <OrderFulfillProductCellContent
           productName={line?.productName}
           attributesCaption={
@@ -54,11 +53,11 @@ export const OrderFulfillStockExceededDialogLine = (
           ) : null}
         </OrderFulfillProductCellContent>
       </TableCellAvatar>
-      <TableCell className={classes.colQuantity}>{toFulfill}</TableCell>
-      <TableCell className={classes.colWarehouseStock}>
+      <TableCell className={styles.colQuantity}>{toFulfill}</TableCell>
+      <TableCell className={styles.colWarehouseStock}>
         <Text color={shortfall > 0 ? "critical1" : undefined}>{available}</Text>
       </TableCell>
-      <TableCell className={classes.colShort}>
+      <TableCell className={styles.colShort}>
         <Text color="critical1">{shortfall}</Text>
       </TableCell>
     </TableRowLink>

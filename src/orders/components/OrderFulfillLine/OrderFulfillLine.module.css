@@ -58,3 +58,8 @@ th.colName {
 .warehouseInputDisabled {
   cursor: not-allowed;
 }
+
+.warningIcon {
+  color: var(--mu-colors-background-warning1);
+  margin-right: var(--mu-spacing-3);
+}

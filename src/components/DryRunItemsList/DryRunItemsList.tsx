@@ -1,6 +1,6 @@
 // @ts-strict-ignore
 
-import { useStyles } from "@dashboard/components/DryRun/styles";
+import styles from "@dashboard/components/DryRun/DryRun.module.css";
 import { Radio } from "@dashboard/components/Radio/Radio";
 import { useQuery } from "@dashboard/hooks/graphql";
 import { mapEdgesToItems } from "@dashboard/utils/maps";
@@ -29,7 +29,6 @@ interface DryRunItemsListProps {
 
 const DryRunItemsList = ({ object, objectId, setObjectId }: DryRunItemsListProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const { checkbox } = useListWidths();
   const objectDocument = DocumentMap[object];
   const objectCollection = objectDocument.collection ?? camelCase(`${object.toLowerCase()}s`);
@@ -41,8 +40,8 @@ const DryRunItemsList = ({ object, objectId, setObjectId }: DryRunItemsListProps
   return (
     <List gridTemplate={["1fr", checkbox, checkbox]} data-test-id="dry-run-items-list">
       <ListHeader>
-        <ListItem className={classes.listHeader}>
-          <ListItemCell className={classes.listItemCell}>
+        <ListItem className={styles.listHeader}>
+          <ListItemCell className={styles.listItemCell}>
             {intl.formatMessage(messages.item)}
             &nbsp;
             {objectDocument.collection
@@ -54,10 +53,10 @@ const DryRunItemsList = ({ object, objectId, setObjectId }: DryRunItemsListProps
           </ListItemCell>
         </ListItem>
       </ListHeader>
-      <ListBody className={classes.listBody}>
+      <ListBody className={styles.listBody}>
         {loading ? (
-          <ListItem className={classes.listItem}>
-            <ListItemCell className={classes.listItemCell}>
+          <ListItem className={styles.listItem}>
+            <ListItemCell className={styles.listItemCell}>
               <Skeleton />
             </ListItemCell>
             <ListItemCell>
@@ -69,8 +68,8 @@ const DryRunItemsList = ({ object, objectId, setObjectId }: DryRunItemsListProps
           </ListItem>
         ) : (
           (mapEdgesToItems<any>(data?.[objectCollection]) || []).map((item, idx) => (
-            <ListItem className={classes.listItem} key={idx} onClick={() => setObjectId(item.id)}>
-              <ListItemCell className={classes.listItemCell}>
+            <ListItem className={styles.listItem} key={idx} onClick={() => setObjectId(item.id)}>
+              <ListItemCell className={styles.listItemCell}>
                 {item.name || item[objectDocument.displayedAttribute] || item.id || item.__typename}
               </ListItemCell>
               <ListItemCell>

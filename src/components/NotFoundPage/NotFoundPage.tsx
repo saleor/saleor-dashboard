@@ -1,53 +1,10 @@
 import notFoundImage from "@assets/images/not-found-404.svg";
-import { pageViewportHeight } from "@dashboard/components/AppLayout/consts";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Button, Text } from "@saleor/macaw-ui-next";
 import SVG from "react-inlinesvg";
 import { FormattedMessage } from "react-intl";
 import { Link } from "react-router-dom";
 
-const useStyles = makeStyles(
-  theme => ({
-    button: {
-      marginTop: theme.spacing(2),
-      padding: 20,
-    },
-    container: {
-      [theme.breakpoints.down("sm")]: {
-        gridTemplateColumns: "1fr",
-        padding: theme.spacing(3),
-        width: "100%",
-      },
-      display: "grid",
-      gridTemplateColumns: "1fr 487px",
-      margin: "0 auto",
-      width: 830,
-    },
-    header: {
-      fontWeight: 600 as const,
-    },
-    innerContainer: {
-      [theme.breakpoints.down("sm")]: {
-        order: 1,
-        textAlign: "center",
-      },
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-    },
-    notFoundImage: {
-      "& svg": {
-        width: "100%",
-      },
-    },
-    root: {
-      alignItems: "center",
-      display: "flex",
-      height: pageViewportHeight,
-    },
-  }),
-  { name: "NotFoundPage" },
-);
+import styles from "./NotFoundPage.module.css";
 
 type NotFoundPageProps =
   | {
@@ -61,23 +18,16 @@ type NotFoundPageProps =
 
 const NotFoundPage = (props: NotFoundPageProps) => {
   const { onBack, backHref } = props;
-  const classes = useStyles(props);
 
   return (
-    <div className={classes.root}>
-      <div className={classes.container}>
-        <div className={classes.innerContainer}>
+    <div className={styles.root}>
+      <div className={styles.container}>
+        <div className={styles.innerContainer}>
           <div>
-            <Text className={classes.header} size={6} fontWeight="bold" lineHeight={3}>
+            <Text size={6} fontWeight="bold" lineHeight={3}>
               <FormattedMessage id="yH56V+" defaultMessage="Ooops!..." />
             </Text>
-            <Text
-              className={classes.header}
-              size={4}
-              fontWeight="bold"
-              lineHeight={2}
-              display="block"
-            >
+            <Text size={4} fontWeight="bold" lineHeight={2} display="block">
               <FormattedMessage id="bj6pTd" defaultMessage="Something's missing" />
             </Text>
             <Text display="block">
@@ -86,7 +36,7 @@ const NotFoundPage = (props: NotFoundPageProps) => {
           </div>
           <div>
             <Button
-              className={classes.button}
+              className={styles.button}
               variant="primary"
               onClick={onBack}
               {...(backHref ? { as: Link, to: backHref } : {})}
@@ -100,7 +50,7 @@ const NotFoundPage = (props: NotFoundPageProps) => {
           </div>
         </div>
         <div>
-          <SVG className={classes.notFoundImage} src={notFoundImage} />
+          <SVG className={styles.notFoundImage} src={notFoundImage} />
         </div>
       </div>
     </div>

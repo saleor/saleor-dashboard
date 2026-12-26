@@ -21,7 +21,6 @@ import { messages } from "./messages";
 import styles from "./OrderFulfillLine.module.css";
 import { OrderFulfillProductCellContent } from "./OrderFulfillProductCellContent";
 import { OrderFulfillSkuCell } from "./OrderFulfillSkuCell";
-import { useStyles } from "./styles";
 
 interface OrderFulfillLineProps {
   line: OrderFulfillLineFragment;
@@ -33,7 +32,6 @@ interface OrderFulfillLineProps {
 
 const OrderFulfillLine = (props: OrderFulfillLineProps) => {
   const { line, lineIndex, formsetData, formsetChange, onWarehouseChange } = props;
-  const classes = useStyles();
   const intl = useIntl();
   const isDeletedVariant = !line?.variant;
   const lineFormQuantity = formsetData[lineIndex]?.value?.[0]?.quantity;
@@ -75,7 +73,7 @@ const OrderFulfillLine = (props: OrderFulfillLineProps) => {
           !line?.variant ? (
             <Tooltip>
               <Tooltip.Trigger>
-                <div className={classes.warningIcon}>
+                <div className={styles.warningIcon}>
                   <WarningIcon />
                 </div>
               </Tooltip.Trigger>

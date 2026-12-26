@@ -27,8 +27,8 @@ import { AssignPickerListLoadingRow } from "../AssignPickerListLoading/AssignPic
 import BackButton from "../BackButton";
 import { useModalProductFilterContext } from "../ModalFilters/entityConfigs/ModalProductFilterProvider";
 import { ModalFilters } from "../ModalFilters/ModalFilters";
+import styles from "./AssignProductDialog.module.css";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
 import { type Products, type SelectedChannel } from "./types";
 import { hasSingleSelectionChanged, isProductAvailableInVoucherChannels } from "./utils";
 
@@ -72,7 +72,6 @@ export const AssignProductDialogSingle = (props: AssignProductDialogSingleProps)
     open,
     skipFetchOnOpen = false,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const [selectedProductId, setSelectedProductId] = useState("");
   const [initialSelection, setInitialSelection] = useState("");
@@ -222,13 +221,13 @@ export const AssignProductDialogSingle = (props: AssignProductDialogSingleProps)
                             />
                           </TableCell>
                           <TableCellAvatar
-                            className={classes.avatar}
+                            className={styles.avatar}
                             thumbnail={maybe(() => product.thumbnail?.url)}
                             style={{
                               opacity: !isProductAvailable ? 0.5 : 1,
                             }}
                           />
-                          <TableCell className={classes.wideCell}>
+                          <TableCell className={styles.wideCell}>
                             {product.name}
                             {!isProductAvailable && productUnavailableText && (
                               <Text display="block" size={1} color="default2">

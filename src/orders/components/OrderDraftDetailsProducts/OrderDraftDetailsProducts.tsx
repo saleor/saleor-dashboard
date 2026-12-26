@@ -1,7 +1,6 @@
 import { type ConfirmButtonTransitionState } from "@dashboard/components/ConfirmButton/ConfirmButton";
 import { Placeholder } from "@dashboard/components/Placeholder/Placeholder";
 import { type OrderDetailsFragment, type OrderErrorFragment } from "@dashboard/graphql";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import { FormattedMessage } from "react-intl";
 
@@ -11,15 +10,6 @@ import { OrderDraftDetailsDatagrid } from "../OrderDraftDetailsDatagrid/OrderDra
 export interface FormData {
   quantity: number;
 }
-
-const useStyles = makeStyles(
-  theme => ({
-    skeleton: {
-      margin: theme.spacing(0, 4),
-    },
-  }),
-  { name: "OrderDraftDetailsProducts" },
-);
 
 interface OrderDraftDetailsProductsProps {
   order?: OrderDetailsFragment;
@@ -42,12 +32,11 @@ const OrderDraftDetailsProducts = ({
   onOrderLineRemove,
   onOrderLineShowMetadata,
 }: OrderDraftDetailsProductsProps) => {
-  const classes = useStyles();
   const lines = order?.lines ?? [];
   const formErrors = errors.filter(error => error.field === "lines");
 
   if (order === undefined) {
-    return <Skeleton className={classes.skeleton} />;
+    return <Skeleton marginX={6} />;
   }
 
   if (lines.length === 0) {

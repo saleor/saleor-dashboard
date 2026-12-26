@@ -1,0 +1,24 @@
+.colProduct {
+  width: auto;
+}
+
+.productName {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 32px = td padding on each side */
+.colQuantityInput {
+  text-align: right;
+  width: 164px;
+}
+
+.colQuantity {
+  text-align: right;
+  width: 139px;
+}
+
+.colUnitPrice {
+  text-align: right;
+  width: 164px;
+}

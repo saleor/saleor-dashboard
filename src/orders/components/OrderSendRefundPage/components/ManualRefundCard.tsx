@@ -8,10 +8,9 @@ import {
   type OrderManualTransactionFormProps,
 } from "../../OrderManualTransactionForm";
 import { manualRefundMessages, refundPageMessages } from "../messages";
-import { useManualRefundCardStyles } from "../styles";
+import styles from "./ManualRefundCard.module.css";
 
 export const ManualRefundCard = (props: OrderManualTransactionFormProps) => {
-  const classes = useManualRefundCardStyles();
   const intl = useIntl();
 
   return (
@@ -27,21 +26,21 @@ export const ManualRefundCard = (props: OrderManualTransactionFormProps) => {
         </Text>
       </DashboardCard.Content>
       <OrderManualTransactionForm {...props}>
-        <div className={classes.wrapper}>
-          <OrderManualTransactionForm.Form className={classes.form}>
+        <div className={styles.wrapper}>
+          <OrderManualTransactionForm.Form className={styles.form}>
             <OrderManualTransactionForm.DescriptionField
-              className={classes.descriptionInput}
+              className={styles.descriptionInput}
               label={intl.formatMessage(commonMessages.descriptionOptional)}
             />
             <OrderManualTransactionForm.PspReferenceField
-              className={classes.pspReferenceInput}
+              className={styles.pspReferenceInput}
               label={intl.formatMessage(commonMessages.pspReferenceOptional)}
             />
             <OrderManualTransactionForm.PriceInputField
-              className={classes.priceInput}
+              className={styles.priceInput}
               label={intl.formatMessage(refundPageMessages.refundAmount)}
             />
-            <OrderManualTransactionForm.SubmitButton className={classes.submitButton}>
+            <OrderManualTransactionForm.SubmitButton className={styles.submitButton}>
               <FormattedMessage {...manualRefundMessages.refund} />
             </OrderManualTransactionForm.SubmitButton>
           </OrderManualTransactionForm.Form>

@@ -49,7 +49,7 @@ import OrderFulfillLine from "../OrderFulfillLine/OrderFulfillLine";
 import fulfillLineStyles from "../OrderFulfillLine/OrderFulfillLine.module.css";
 import { OrderFulfillStockExceededDialog } from "../OrderFulfillStockExceededDialog/OrderFulfillStockExceededDialog";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
+import styles from "./OrderFulfillPage.module.css";
 
 interface OrderFulfillFormData {
   sendInfo: boolean;
@@ -89,7 +89,6 @@ const OrderFulfillPage = (props: OrderFulfillPageProps) => {
     closeModal,
   } = props;
   const intl = useIntl();
-  const classes = useStyles(props);
   const navigate = useNavigator();
   const linesToFulfill = useMemo(() => {
     const lines = getToFulfillOrderLines(order?.lines) as OrderFulfillLineFragment[];
@@ -221,7 +220,7 @@ const OrderFulfillPage = (props: OrderFulfillPageProps) => {
                 </DashboardCard.Header>
                 {order ? (
                   <DashboardCard.Content>
-                    <ResponsiveTable className={classes.table}>
+                    <ResponsiveTable className={styles.table}>
                       <TableHead>
                         <TableRowLink>
                           <TableCell className={fulfillLineStyles.colName}>

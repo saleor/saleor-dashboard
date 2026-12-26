@@ -1,0 +1,11 @@
+.content {
+  padding-top: var(--mu-spacing-2-5);
+}
+
+.hr {
+  margin: var(--mu-spacing-1-5) 0;
+}
+
+.refundButton {
+  margin-top: var(--mu-spacing-3);
+}

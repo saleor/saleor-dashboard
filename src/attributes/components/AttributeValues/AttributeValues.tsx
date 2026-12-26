@@ -33,7 +33,6 @@ import {
   type RelayToFlat,
   type ReorderAction,
 } from "@dashboard/types";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Button, Checkbox, Skeleton, Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { Trash2 } from "lucide-react";
@@ -80,37 +79,12 @@ interface AttributeValuesProps
   variant?: AttributeValuesVariant;
 }
 
-const useStyles = makeStyles(
-  {
-    columnSwatch: {
-      width: 100,
-    },
-    columnAdmin: {
-      width: 300,
-    },
-    columnStore: {
-      width: "auto",
-    },
-    iconCell: {
-      width: 48,
-    },
-    link: {
-      cursor: "pointer",
-    },
-  },
-  { name: "AttributeValues" },
-);
-
-const getColumnClassName = (
-  classes: ReturnType<typeof useStyles>,
-  isEmbedded: boolean,
-  column: "swatch" | "admin" | "store" | "icon",
-) => {
+const getColumnClassName = (isEmbedded: boolean, column: "swatch" | "admin" | "store" | "icon") => {
   const baseClassMap = {
-    swatch: classes.columnSwatch,
-    admin: classes.columnAdmin,
-    store: classes.columnStore,
-    icon: classes.iconCell,
+    swatch: styles.columnSwatch,
+    admin: styles.columnAdmin,
+    store: styles.columnStore,
+    icon: styles.iconCell,
   };
   const embeddedClassMap = {
     swatch: styles.embeddedColumnSwatch,
@@ -153,7 +127,6 @@ const AttributeValues = ({
   onSearchChange,
   variant = "card",
 }: AttributeValuesProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const isSwatch = inputType === AttributeInputTypeEnum.SWATCH;
   const isInlineAdd = addMode === "inline";
@@ -188,7 +161,7 @@ const AttributeValues = ({
       toolbar={isEmbedded ? toolbar : undefined}
     >
       {isSwatch ? (
-        <TableCell className={getColumnClassName(classes, isEmbedded, "swatch")}>
+        <TableCell className={getColumnClassName(isEmbedded, "swatch")}>
           <Text size={2} color="default2">
             <FormattedMessage
               id="NUevU9"
@@ -198,7 +171,7 @@ const AttributeValues = ({
           </Text>
         </TableCell>
       ) : null}
-      <TableCell className={getColumnClassName(classes, isEmbedded, "admin")}>
+      <TableCell className={getColumnClassName(isEmbedded, "admin")}>
         <Text size={2} color="default2">
           <FormattedMessage
             id="3psvRS"
@@ -235,7 +208,7 @@ const AttributeValues = ({
         </TableCell>
       ) : (
         <>
-          <TableCell className={getColumnClassName(classes, isEmbedded, "store")}>
+          <TableCell className={getColumnClassName(isEmbedded, "store")}>
             <Text size={2} color="default2">
               <FormattedMessage
                 id="H60H6L"
@@ -244,7 +217,7 @@ const AttributeValues = ({
               />
             </Text>
           </TableCell>
-          <TableCell className={getColumnClassName(classes, isEmbedded, "icon")} />
+          <TableCell className={getColumnClassName(isEmbedded, "icon")} />
         </>
       )}
     </TableHead>
@@ -259,7 +232,7 @@ const AttributeValues = ({
           <SortableTableRow
             data-test-id="attributes-rows"
             className={clsx(
-              value && !isInlineAdd ? classes.link : undefined,
+              value && !isInlineAdd ? styles.link : undefined,
               isEmbedded && styles.embeddedRow,
               tableStyles.row,
             )}
@@ -284,7 +257,7 @@ const AttributeValues = ({
               </Box>
             </TableCell>
             {isSwatch ? (
-              <TableCell className={getColumnClassName(classes, isEmbedded, "swatch")}>
+              <TableCell className={getColumnClassName(isEmbedded, "swatch")}>
                 <Box className={clsx(styles.embeddedCell, isEmbedded && styles.embeddedCellCenter)}>
                   <SwatchPreview
                     color={value?.file ? null : value?.value}
@@ -295,7 +268,7 @@ const AttributeValues = ({
               </TableCell>
             ) : null}
             <TableCell
-              className={getColumnClassName(classes, isEmbedded, "admin")}
+              className={getColumnClassName(isEmbedded, "admin")}
               data-test-id="attribute-value-name"
             >
               <Box className={isEmbedded ? styles.embeddedCell : undefined}>
@@ -308,16 +281,13 @@ const AttributeValues = ({
                 )}
               </Box>
             </TableCell>
-            <TableCell className={getColumnClassName(classes, isEmbedded, "store")}>
+            <TableCell className={getColumnClassName(isEmbedded, "store")}>
               <Box className={isEmbedded ? styles.embeddedCell : undefined}>
                 {value?.name ?? <Skeleton />}
               </Box>
             </TableCell>
             <TableCell
-              className={clsx(
-                getColumnClassName(classes, isEmbedded, "icon"),
-                tableStyles.actionsCell,
-              )}
+              className={clsx(getColumnClassName(isEmbedded, "icon"), tableStyles.actionsCell)}
             >
               <Box
                 className={clsx(

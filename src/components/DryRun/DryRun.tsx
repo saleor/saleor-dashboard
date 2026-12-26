@@ -1,5 +1,5 @@
 // @ts-strict-ignore
-import { useStyles } from "@dashboard/components/DryRun/styles";
+import styles from "@dashboard/components/DryRun/DryRun.module.css";
 import Grid from "@dashboard/components/Grid/Grid";
 import { DashboardModal } from "@dashboard/components/Modal";
 import { useTriggerWebhookDryRunMutation, type WebhookEventTypeSyncEnum } from "@dashboard/graphql";
@@ -32,7 +32,6 @@ interface DryRunProps {
 
 const DryRun = ({ setResult, showDialog, setShowDialog, query, syncEvents }: DryRunProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const [objectId, setObjectId] = useState<string | null>(null);
   const [triggerWebhookDryRun] = useTriggerWebhookDryRunMutation();
   const availableObjects = Object.keys(DocumentMap).map(object =>
@@ -91,25 +90,25 @@ const DryRun = ({ setResult, showDialog, setShowDialog, query, syncEvents }: Dry
         )}
 
         <Grid variant="uniform">
-          <div className={classes.objectsWrapper}>
+          <div className={styles.objectsWrapper}>
             <List gridTemplate={["1fr 50px"]}>
               <ListHeader>
-                <ListItem className={classes.listHeader}>
-                  <ListItemCell className={classes.listItemCell}>
+                <ListItem className={styles.listHeader}>
+                  <ListItemCell className={styles.listItemCell}>
                     {intl.formatMessage(messages.objects)}
                   </ListItemCell>
                   <ListItemCell></ListItemCell>
                 </ListItem>
               </ListHeader>
-              <ListBody className={classes.listBody}>
+              <ListBody className={styles.listBody}>
                 {!availableObjects.length && <Text>{intl.formatMessage(messages.noObjects)}</Text>}
                 {availableObjects.map((object, idx) => (
                   <ListItem
                     key={idx}
-                    className={classes.listItem}
+                    className={styles.listItem}
                     onClick={() => setObject(object.split(" ").join("_").toUpperCase())}
                   >
-                    <ListItemCell className={classes.listItemCell}>
+                    <ListItemCell className={styles.listItemCell}>
                       <strong>{capitalize(object.replaceAll("_", " ").toLowerCase())}</strong>
                     </ListItemCell>
                     <ListItemCell></ListItemCell>
@@ -118,19 +117,19 @@ const DryRun = ({ setResult, showDialog, setShowDialog, query, syncEvents }: Dry
               </ListBody>
             </List>
           </div>
-          <div className={classes.eventsWrapper}>
+          <div className={styles.eventsWrapper}>
             {object ? (
               <DryRunItemsList setObjectId={setObjectId} objectId={objectId} object={object} />
             ) : (
               <>
                 <ListHeader>
-                  <ListItem className={classes.listHeader}>
-                    <ListItemCell className={classes.listItemCell}>
+                  <ListItem className={styles.listHeader}>
+                    <ListItemCell className={styles.listItemCell}>
                       {intl.formatMessage(messages.item)}
                     </ListItemCell>
                   </ListItem>
                 </ListHeader>
-                <ListBody className={classes.listBody}>
+                <ListBody className={styles.listBody}>
                   <Text>{intl.formatMessage(messages.itemsDefaultMessage)}</Text>
                 </ListBody>
               </>

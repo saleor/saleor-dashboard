@@ -8,7 +8,7 @@ import { getFormErrors } from "@dashboard/utils/errors";
 import { Box, Input, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
-import { useStyles } from "./styles";
+import styles from "./OrderWeight.module.css";
 
 interface OrderWeightProps {
   disabled: boolean;
@@ -25,7 +25,6 @@ const OrderWeight = ({
   minValue = "",
   onChange,
 }: OrderWeightProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const shop = useShop();
   const formFields = ["minimumOrderWeight", "maximumOrderWeight"];
@@ -52,7 +51,7 @@ const OrderWeight = ({
         </Box>
       </DashboardCard.Header>
       <DashboardCard.Content>
-        <div className={classes.grid}>
+        <div className={styles.grid}>
           <Input
             data-test-id="min-order-weight-input"
             disabled={disabled}

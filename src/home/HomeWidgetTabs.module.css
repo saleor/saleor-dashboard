@@ -1,4 +1,4 @@
-/* Doubled selector overrides Tab makeStyles `padding` shorthand. */
+/* Doubled selector overrides the `padding` shorthand from Tab.module.css. */
 .tab.tab {
   padding: 12px 8px 10px;
 }

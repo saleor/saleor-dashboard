@@ -1,0 +1,15 @@
+.colName {
+  width: 40%;
+}
+
+.colSlug {
+  width: 40%;
+}
+
+.colDefault {
+  width: 20%;
+}
+
+.link {
+  cursor: pointer;
+}

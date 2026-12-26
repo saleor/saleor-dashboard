@@ -1,0 +1,6 @@
+.root {
+  display: grid;
+  column-gap: var(--mu-spacing-3);
+  row-gap: var(--mu-spacing-5);
+  grid-template-columns: 1fr 1fr;
+}

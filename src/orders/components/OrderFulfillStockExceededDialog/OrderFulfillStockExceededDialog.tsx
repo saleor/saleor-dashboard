@@ -21,7 +21,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import { OrderFulfillStockExceededDialogLine } from "../OrderFulfillStockExceededDialogLine/OrderFulfillStockExceededDialogLine";
 import { stockExceededDialogMessages as messages } from "./messages";
-import { useStyles } from "./styles";
+import styles from "./OrderFulfillStockExceededDialog.module.css";
 
 interface OrderFulfillStockExceededDialogProps {
   lines?: Array<FulfillmentFragment["lines"][0] | OrderFulfillLineFragment>;
@@ -41,7 +41,6 @@ export const OrderFulfillStockExceededDialog = ({
   onSubmit,
 }: OrderFulfillStockExceededDialogProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const exceededLines = useMemo(
     () =>
       (lines ?? []).filter(lineItem => {
@@ -73,20 +72,20 @@ export const OrderFulfillStockExceededDialog = ({
         </DashboardModal.Header>
 
         <DashboardModal.Body fill>
-          <ResponsiveTable bleed fillHeight className={classes.table}>
+          <ResponsiveTable bleed fillHeight className={styles.table}>
             {exceededLines.length > 0 && (
               <TableHead>
                 <TableRowLink>
-                  <TableCell className={classes.colName}>
+                  <TableCell className={styles.colName}>
                     {intl.formatMessage(messages.productLabel)}
                   </TableCell>
-                  <TableCell className={classes.colQuantity}>
+                  <TableCell className={styles.colQuantity}>
                     {intl.formatMessage(messages.toFulfillLabel)}
                   </TableCell>
-                  <TableCell className={classes.colWarehouseStock}>
+                  <TableCell className={styles.colWarehouseStock}>
                     {intl.formatMessage(messages.availableStockLabel)}
                   </TableCell>
-                  <TableCell className={classes.colShort}>
+                  <TableCell className={styles.colShort}>
                     {intl.formatMessage(messages.shortLabel)}
                   </TableCell>
                 </TableRowLink>

@@ -1,0 +1,26 @@
+.colName {
+  width: auto;
+  margin: 0;
+}
+
+.colQuantity {
+  text-align: right;
+  width: 88px;
+  padding: 4px 4px;
+}
+
+.colWarehouseStock {
+  text-align: right;
+  width: 88px;
+  padding: 4px 4px;
+}
+
+.colShort {
+  text-align: right;
+  width: 72px;
+  padding: 4px 16px 4px 4px;
+}
+
+.table {
+  table-layout: fixed;
+}

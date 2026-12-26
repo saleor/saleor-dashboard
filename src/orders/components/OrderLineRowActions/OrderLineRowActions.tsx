@@ -1,6 +1,6 @@
 import { Menu, type TopNavMenuItem } from "@dashboard/components/AppLayout/TopNav/Menu";
 import { rightColumnBoxShadow } from "@dashboard/components/Datagrid/ColumnPicker/utils";
-import useStyles from "@dashboard/components/Datagrid/styles";
+import styles from "@dashboard/components/Datagrid/Datagrid.module.css";
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
 import { buttonMessages } from "@dashboard/intl";
 import { IconButton } from "@saleor/macaw-ui";
@@ -23,13 +23,12 @@ export const OrderLineRowActions = ({
   disabled,
   intl,
 }: OrderLineRowActionsProps): React.ReactNode => {
-  const classes = useStyles({ showMetadataButton: true });
   const hasLineActionsMenu = menuItems.length > 1;
   const productMenuItem = menuItems[0];
 
   return (
     <div
-      className={classes.rowAction}
+      className={styles.rowAction}
       style={{
         boxShadow: rightColumnBoxShadow,
         gridTemplateColumns: hasLineActionsMenu || productMenuItem?.icon ? "1fr auto 1fr" : "1fr",
@@ -39,7 +38,7 @@ export const OrderLineRowActions = ({
         data-test-id="show-metadata-button"
         disabled={disabled}
         onClick={onShowMetadata}
-        className={classes.ghostIcon}
+        className={styles.ghostIcon}
         variant="ghost"
         title={intl.formatMessage(messages.showMetadata)}
       >
@@ -54,7 +53,7 @@ export const OrderLineRowActions = ({
               <Button
                 variant="tertiary"
                 disabled={disabled}
-                className={classes.ghostIcon}
+                className={styles.ghostIcon}
                 data-test-id="show-more-button"
                 title={intl.formatMessage(buttonMessages.moreOptions)}
                 icon={
@@ -75,7 +74,7 @@ export const OrderLineRowActions = ({
               data-test-id="row-action-button"
               disabled={disabled || productMenuItem.disabled}
               onClick={() => productMenuItem.onSelect({})}
-              className={classes.ghostIcon}
+              className={styles.ghostIcon}
               variant="ghost"
               title={productMenuItem.label}
             >

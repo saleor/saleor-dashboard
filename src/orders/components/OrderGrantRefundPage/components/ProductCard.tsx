@@ -12,7 +12,7 @@ import { FormattedMessage } from "react-intl";
 import { ReasonReferenceModal } from "../../ReasonReferenceModal/ReasonReferenceModal";
 import { useGrantRefundContext } from "../context";
 import { grantRefundPageMessages, productCardMessages } from "../messages";
-import { useProductsCardStyles } from "../styles";
+import styles from "./ProductCard.module.css";
 
 interface ProductsCardProps {
   title: React.ReactNode;
@@ -21,7 +21,6 @@ interface ProductsCardProps {
 }
 
 export const ProductsCard = ({ title, subtitle, lines }: ProductsCardProps) => {
-  const classes = useProductsCardStyles();
   const { dispatch, state, reasonReferenceTypeId } = useGrantRefundContext();
   const [editedReasonLineId, setEditedReasonLineId] = useState<string | null>(null);
 
@@ -71,16 +70,16 @@ export const ProductsCard = ({ title, subtitle, lines }: ProductsCardProps) => {
       </Box>
       <Table>
         <TableHead>
-          <TableCell className={classes.colProduct}>
+          <TableCell className={styles.colProduct}>
             <FormattedMessage {...productCardMessages.product} />
           </TableCell>
-          <TableCell className={classes.colUnitPrice}>
+          <TableCell className={styles.colUnitPrice}>
             <FormattedMessage {...productCardMessages.unitPrice} />
           </TableCell>
-          <TableCell className={classes.colQuantity}>
+          <TableCell className={styles.colQuantity}>
             <FormattedMessage {...productCardMessages.quantity} />
           </TableCell>
-          <TableCell className={classes.colQuantityInput}>
+          <TableCell className={styles.colQuantityInput}>
             <FormattedMessage {...productCardMessages.qtyToRefund} />
           </TableCell>
           <TableCell>
@@ -99,17 +98,17 @@ export const ProductsCard = ({ title, subtitle, lines }: ProductsCardProps) => {
 
               return (
                 <TableRowLink key={line.id}>
-                  <TableCellAvatar thumbnail={line.thumbnail?.url} className={classes.colProduct}>
-                    <div className={classes.productName}>
+                  <TableCellAvatar thumbnail={line.thumbnail?.url} className={styles.colProduct}>
+                    <div className={styles.productName}>
                       <span>{line.productName}</span>
                       <span>{line.variantName}</span>
                     </div>
                   </TableCellAvatar>
-                  <TableCell className={classes.colUnitPrice}>
+                  <TableCell className={styles.colUnitPrice}>
                     <Money money={line.unitPrice.gross} />
                   </TableCell>
-                  <TableCell className={classes.colQuantity}>{line.quantity}</TableCell>
-                  <TableCell className={classes.colQuantityInput}>
+                  <TableCell className={styles.colQuantity}>{line.quantity}</TableCell>
+                  <TableCell className={styles.colQuantityInput}>
                     <Input
                       size="small"
                       textAlign="right"

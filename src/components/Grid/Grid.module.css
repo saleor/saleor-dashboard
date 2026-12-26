@@ -1,0 +1,35 @@
+.default {
+  grid-template-columns: 9fr 4fr;
+}
+
+.inverted {
+  grid-template-columns: 4fr 9fr;
+}
+
+.inverted > div:first-child {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.root {
+  display: grid;
+  column-gap: var(--mu-spacing-5);
+  row-gap: var(--mu-spacing-5);
+}
+
+.root > div {
+  min-width: 0;
+}
+
+@media (max-width: 1279.95px) {
+  .root {
+    row-gap: var(--mu-spacing-1-5);
+    grid-template-columns: 1fr;
+  }
+}
+
+/* After the root media query on purpose: uniform keeps two columns on small screens. */
+.uniform {
+  grid-template-columns: 1fr 1fr;
+}

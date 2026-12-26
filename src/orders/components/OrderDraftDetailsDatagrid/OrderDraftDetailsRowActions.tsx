@@ -1,4 +1,5 @@
 import { rightColumnBoxShadow } from "@dashboard/components/Datagrid/ColumnPicker/utils";
+import styles from "@dashboard/components/Datagrid/Datagrid.module.css";
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
 import { rippleOrderLineDiscountDiscoverability } from "@dashboard/orders/ripples/orderLineDiscountDiscoverability";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
@@ -8,7 +9,6 @@ import { Code, EllipsisVertical } from "lucide-react";
 import { type IntlShape } from "react-intl";
 
 import CardMenu, { type CardMenuItem } from "../../../components/CardMenu/CardMenu";
-import useStyles from "../../../components/Datagrid/styles";
 import { messages } from "./messages";
 
 interface OrderDraftDetailsRowActionsProps {
@@ -26,11 +26,9 @@ export const OrderDraftDetailsRowActions = ({
   intl,
   showDiscountRipple = false,
 }: OrderDraftDetailsRowActionsProps) => {
-  const classes = useStyles({ showMetadataButton: true });
-
   return (
     <div
-      className={classes.rowAction}
+      className={styles.rowAction}
       style={{
         boxShadow: rightColumnBoxShadow,
         gridTemplateColumns: "1fr auto 1fr",
@@ -40,7 +38,7 @@ export const OrderDraftDetailsRowActions = ({
         data-test-id="show-metadata-button"
         disabled={disabled}
         onClick={onShowMetadata}
-        className={classes.ghostIcon}
+        className={styles.ghostIcon}
         variant="ghost"
         title={intl.formatMessage(messages.showMetadata)}
       >
@@ -56,7 +54,7 @@ export const OrderDraftDetailsRowActions = ({
             <EllipsisVertical size={iconSize.small} strokeWidth={iconStrokeWidthBySize.small} />
           )}
           IconButtonProps={{
-            className: classes.ghostIcon,
+            className: styles.ghostIcon,
             variant: "ghost",
             hoverOutline: false,
             state: "default",

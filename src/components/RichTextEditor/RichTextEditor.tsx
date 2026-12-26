@@ -10,7 +10,7 @@ import { tools } from "./consts";
 import { useHasRendered, useUpdateOnRerender } from "./hooks";
 import { getEditorI18n } from "./i18n";
 import { ReactEditorJS } from "./ReactEditorJS";
-import useStyles from "./styles";
+import styles from "./RichTextEditor.module.css";
 
 export type EditorJsProps = Omit<ReactEditorJSProps, "factory">;
 
@@ -47,7 +47,6 @@ const RichTextEditor = ({
   framed = false,
   ...props
 }: RichTextEditorProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const i18n = React.useMemo(() => getEditorI18n(intl), [intl]);
   const generatedId = React.useId();
@@ -137,14 +136,14 @@ const RichTextEditor = ({
         >
           <div
             id={id}
-            className={clsx(classes.editor, classes.root, {
-              [classes.rootErrorFocus]: isFocused && error,
-              [classes.rootActive]: isFocused,
-              [classes.rootDisabled]: disabled,
-              [classes.rootError]: error,
-              [classes.rootHasLabel]: label !== "",
-              [classes.rootTyped]: isTyped || props.defaultValue?.blocks?.length! > 0,
-              [classes.rootFramed]: framed,
+            className={clsx(styles.editor, styles.root, {
+              [styles.rootErrorFocus]: isFocused && error,
+              [styles.rootActive]: isFocused,
+              [styles.rootDisabled]: disabled,
+              [styles.rootError]: error,
+              [styles.rootHasLabel]: label !== "",
+              [styles.rootTyped]: isTyped || props.defaultValue?.blocks?.length! > 0,
+              [styles.rootFramed]: framed,
             })}
             data-rich-text-field=""
             onFocusCapture={() => {

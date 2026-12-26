@@ -1,0 +1,22 @@
+.cartContent {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+.colQuantity {
+  text-align: right;
+  width: 210px;
+}
+
+.orderNumber {
+  display: inline;
+  margin-left: var(--mu-spacing-1-5);
+}
+
+.quantityInnerInputNoRemaining {
+  padding-right: 0;
+}
+
+.setMaximalQuantityButton {
+  margin-top: var(--mu-spacing-1-5);
+}

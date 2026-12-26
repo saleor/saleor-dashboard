@@ -3,7 +3,7 @@ import { ImageIcon } from "@saleor/macaw-ui";
 import { Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 
-import { useAvatarImageStyles } from "./styles";
+import styles from "./TableCellAvatar.module.css";
 
 interface AvatarImageProps {
   initials?: string;
@@ -12,11 +12,9 @@ interface AvatarImageProps {
 }
 
 const AvatarImage = ({ initials, thumbnail, avatarProps }: AvatarImageProps) => {
-  const classes = useAvatarImageStyles();
-
   if (!thumbnail && initials) {
     return (
-      <MuiAvatar className={clsx(classes.avatar, avatarProps)}>
+      <MuiAvatar className={clsx(styles.avatar, avatarProps)}>
         <Text size={6} fontWeight="bold" lineHeight={3}>
           {initials}
         </Text>
@@ -26,13 +24,13 @@ const AvatarImage = ({ initials, thumbnail, avatarProps }: AvatarImageProps) => 
 
   if (!thumbnail) {
     return (
-      <MuiAvatar className={clsx(classes.avatar, avatarProps)}>
+      <MuiAvatar className={clsx(styles.avatar, avatarProps)}>
         <ImageIcon color="primary" data-test-id="imageIcon" />
       </MuiAvatar>
     );
   }
 
-  return <MuiAvatar className={clsx(classes.avatar, avatarProps)} src={thumbnail} />;
+  return <MuiAvatar className={clsx(styles.avatar, avatarProps)} src={thumbnail} />;
 };
 
 export default AvatarImage;

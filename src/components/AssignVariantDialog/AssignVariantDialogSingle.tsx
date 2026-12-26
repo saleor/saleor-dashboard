@@ -28,9 +28,9 @@ import { AssignPickerListLoadingRow } from "../AssignPickerListLoading/AssignPic
 import BackButton from "../BackButton";
 import { useModalProductFilterContext } from "../ModalFilters/entityConfigs/ModalProductFilterProvider";
 import { ModalFilters } from "../ModalFilters/ModalFilters";
+import styles from "./AssignVariantDialog.module.css";
 import { AssignVariantLoadMoreRow } from "./AssignVariantLoadMoreRow";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
 import { useAssignVariantDialogProducts } from "./useAssignVariantDialogProducts";
 import {
   toAssignableProducts,
@@ -72,7 +72,6 @@ export const AssignVariantDialogSingle = (props: AssignVariantDialogSingleProps)
     open,
     skipFetchOnOpen = false,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const [selectedVariantId, setSelectedVariantId] = useState<string>(selectedId ?? "");
   const [initialSelection, setInitialSelection] = useState<string>(selectedId ?? "");
@@ -204,7 +203,7 @@ export const AssignVariantDialogSingle = (props: AssignVariantDialogSingleProps)
                             {/* No checkbox for products in single mode */}
                           </TableCell>
                           <TableCellAvatar
-                            className={classes.avatar}
+                            className={styles.avatar}
                             thumbnail={product ? maybe(() => product.thumbnail?.url) : undefined}
                           />
                           <TableCell colSpan={2}>
@@ -224,7 +223,7 @@ export const AssignVariantDialogSingle = (props: AssignVariantDialogSingleProps)
                                 onClick={() => handleVariantSelect(variant.id)}
                               >
                                 <TableCell />
-                                <TableCell className={classes.colVariantCheckbox}>
+                                <TableCell className={styles.colVariantCheckbox}>
                                   <Radio
                                     checked={isSelected}
                                     disabled={loading}
@@ -233,7 +232,7 @@ export const AssignVariantDialogSingle = (props: AssignVariantDialogSingleProps)
                                 </TableCell>
                                 <TableCell>
                                   <div>{variant.name}</div>
-                                  <div className={classes.grayText}>
+                                  <div className={styles.grayText}>
                                     <FormattedMessage
                                       {...messages.assignVariantDialogSKU}
                                       values={{
@@ -242,7 +241,7 @@ export const AssignVariantDialogSingle = (props: AssignVariantDialogSingleProps)
                                     />
                                   </div>
                                 </TableCell>
-                                <TableCell className={classes.textRight}>
+                                <TableCell>
                                   {variant?.channelListings?.[0]?.price && (
                                     <Money money={variant.channelListings[0].price} />
                                   )}

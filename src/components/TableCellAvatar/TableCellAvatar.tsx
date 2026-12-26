@@ -2,7 +2,7 @@ import { TableCell, type TableCellProps } from "@dashboard/components/Table/Tabl
 import clsx from "clsx";
 
 import Avatar, { type AvatarProps } from "./Avatar";
-import { useStyles } from "./styles";
+import styles from "./TableCellAvatar.module.css";
 
 interface TableCellAvatarProps extends TableCellProps, Omit<AvatarProps, "children"> {
   className?: string;
@@ -11,10 +11,9 @@ interface TableCellAvatarProps extends TableCellProps, Omit<AvatarProps, "childr
 
 const TableCellAvatar = (props: TableCellAvatarProps) => {
   const { className, avatarClassName, ...rest } = props;
-  const classes = useStyles(props);
 
   return (
-    <TableCell className={clsx(classes.root, className)} data-test-id="table-cell-avatar" {...rest}>
+    <TableCell className={clsx(styles.root, className)} data-test-id="table-cell-avatar" {...rest}>
       <Avatar className={avatarClassName} {...rest} />
     </TableCell>
   );

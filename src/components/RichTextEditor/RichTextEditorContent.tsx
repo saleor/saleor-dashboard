@@ -8,7 +8,7 @@ import { useHasRendered } from "./hooks";
 import { getEditorI18n } from "./i18n";
 import { ReactEditorJS } from "./ReactEditorJS";
 import { type EditorJsProps } from "./RichTextEditor";
-import useStyles from "./styles";
+import styles from "./RichTextEditor.module.css";
 
 interface RichTextEditorContentProps extends Omit<EditorJsProps, "defaultValue"> {
   id?: string;
@@ -21,7 +21,6 @@ const RichTextEditorContent = ({
   value,
   ...props
 }: RichTextEditorContentProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const i18n = useMemo(() => getEditorI18n(intl), [intl]);
   const generatedId = useId();
@@ -43,7 +42,7 @@ const RichTextEditorContent = ({
       defaultValue={value}
       readOnly={true}
     >
-      <div id={id} className={clsx(classes.editor, classes.rootStatic, className)} />
+      <div id={id} className={clsx(styles.editor, styles.rootStatic, className)} />
     </ReactEditorJS>
   );
 };

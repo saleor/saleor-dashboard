@@ -6,7 +6,6 @@ import {
   TransactionActionEnum,
   type TransactionItemFragment,
 } from "@dashboard/graphql";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Button, Text } from "@saleor/macaw-ui-next";
 import * as React from "react";
 import { useId } from "react";
@@ -14,6 +13,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import OrderTransaction from "../../OrderTransaction/OrderTransaction";
 import { refundPageMessages } from "../messages";
+import styles from "./TransactionCard.module.css";
 import { useOrderSendRefund } from "./useOrderSendRefund";
 
 interface TransactionCardProps {
@@ -22,33 +22,11 @@ interface TransactionCardProps {
   totalRemainingGrant: OrderDetailsFragment["totalRemainingGrant"];
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    wrapper: {
-      display: "flex",
-      flexDirection: "column",
-      padding: theme.spacing(2),
-      alignItems: "flex-end",
-      gap: theme.spacing(1),
-    },
-    form: {
-      display: "flex",
-      gap: theme.spacing(1),
-      justifyContent: "flex-end",
-    },
-    input: {
-      maxWidth: "24rem",
-    },
-  }),
-  { name: "TransactionCard" },
-);
-
 export const TransactionCard = ({
   transaction,
   orderId,
   totalRemainingGrant,
 }: TransactionCardProps) => {
-  const classes = useStyles();
   const intl = useIntl();
   const id = useId();
 
@@ -92,8 +70,8 @@ export const TransactionCard = ({
       disabled={!canBeRefunded}
       cardFooter={
         canBeRefunded && (
-          <div className={classes.wrapper}>
-            <form className={classes.form} onSubmit={handleSubmit}>
+          <div className={styles.wrapper}>
+            <form className={styles.form} onSubmit={handleSubmit}>
               <Button variant="tertiary" onClick={setMaxRefundValue}>
                 <FormattedMessage {...refundPageMessages.setMax} />
               </Button>
@@ -102,7 +80,7 @@ export const TransactionCard = ({
                 aria-invalid={submitError ? "true" : "false"}
                 aria-describedby={errorId}
                 disabled={loading}
-                className={classes.input}
+                className={styles.input}
                 label={intl.formatMessage(refundPageMessages.refundAmount)}
                 name="amount"
                 onChange={handleChange}

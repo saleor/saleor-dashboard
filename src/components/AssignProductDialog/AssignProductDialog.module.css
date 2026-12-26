@@ -1,0 +1,13 @@
+.avatar {
+  width: 72px;
+}
+
+.wideCell {
+  width: 100%;
+}
+
+.selectAllRow {
+  padding-inline: var(--modal-padding);
+  padding-block: var(--mu-spacing-2);
+  border-bottom: 1px solid var(--mu-colors-border-default1);
+}

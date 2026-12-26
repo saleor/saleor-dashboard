@@ -1,0 +1,18 @@
+.container {
+  color: var(--mu-colors-text-default1);
+  font-size: 13px;
+  line-height: 1.9;
+  width: 100%;
+}
+
+.highlightedRow {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: var(--mu-spacing-3);
+  text-align: right;
+}

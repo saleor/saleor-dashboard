@@ -1,0 +1,39 @@
+.row.row.row:hover {
+  background-color: var(--mu-colors-background-default2);
+}
+
+.linkedHighlight {
+  background-color: var(--mu-colors-background-default2);
+}
+
+.colAvatar.colAvatar.colAvatar {
+  width: 40px;
+  padding-right: 0;
+}
+
+.colStatus {
+  width: 100px;
+  min-width: 100px;
+  max-width: 100px;
+  white-space: nowrap;
+}
+
+.colAmount.colAmount.colAmount {
+  width: 100px;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.colPspReference {
+  text-align: right;
+}
+
+.colDate.colDate.colDate {
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 24px;
+}

@@ -19,30 +19,14 @@ import useSearchQuery from "@dashboard/hooks/useSearchQuery";
 import { useStalePickerList } from "@dashboard/hooks/useStalePickerList";
 import { maybe, renderCollection } from "@dashboard/misc";
 import { type FetchMoreProps } from "@dashboard/types";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Input, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { AssignPickerListEmptyStateRow } from "../AssignPickerListEmptyState/AssignPickerListEmptyState";
 import { AssignPickerListLoadingRow } from "../AssignPickerListLoading/AssignPickerListLoading";
 import BackButton from "../BackButton";
+import styles from "./AssignAttributeDialog.module.css";
 import { messages } from "./messages";
-
-const useStyles = makeStyles(
-  theme => ({
-    loadMoreLoaderContainer: {
-      alignItems: "center",
-      display: "flex",
-      marginTop: theme.spacing(2),
-      height: theme.spacing(3),
-      justifyContent: "center",
-    },
-    wideCell: {
-      width: "100%",
-    },
-  }),
-  { name: "AssignAttributeDialog" },
-);
 
 interface AssignAttributeDialogProps extends FetchMoreProps {
   confirmButtonState: ConfirmButtonTransitionState;
@@ -74,7 +58,6 @@ const AssignAttributeDialog = ({
   onToggle,
 }: AssignAttributeDialogProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const [query, onQueryChange, resetQuery] = useSearchQuery(onFetch);
   const errors = useModalDialogErrors(apiErrors, open);
   const displayedAttributes = useStalePickerList(attributes, loading, open);
@@ -145,7 +128,7 @@ const AssignAttributeDialog = ({
                           <TableCell padding="checkbox">
                             <Checkbox checked={isChecked} onChange={() => onToggle(attribute.id)} />
                           </TableCell>
-                          <TableCell className={classes.wideCell}>
+                          <TableCell className={styles.wideCell}>
                             <AttributeNameWithTypeIcon
                               name={attribute.name}
                               inputType={attribute.inputType}

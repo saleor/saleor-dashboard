@@ -1,0 +1,9 @@
+.root {
+  margin-bottom: var(--mu-spacing-5);
+}
+
+/* Legacy macaw Alert still renders MUI CardContent. */
+.root :global(.MuiCardContent-root) {
+  background-color: unset;
+  padding-right: var(--mu-spacing-8);
+}

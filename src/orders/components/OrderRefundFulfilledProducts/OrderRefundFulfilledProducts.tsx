@@ -8,55 +8,12 @@ import TableRowLink from "@dashboard/components/TableRowLink/TableRowLink";
 import { type OrderRefundDataQuery } from "@dashboard/graphql";
 import { type FormsetChange } from "@dashboard/hooks/useFormset";
 import { renderCollection } from "@dashboard/misc";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Button, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { type OrderRefundFormData } from "../OrderRefundPage/form";
 import { getTitle } from "./messages";
-
-const useStyles = makeStyles(
-  theme => {
-    const inputPadding = {
-      paddingBottom: theme.spacing(2),
-      paddingTop: theme.spacing(2),
-    };
-
-    return {
-      cartContent: {
-        paddingBottom: 0,
-        paddingTop: 0,
-      },
-      colQuantity: {
-        textAlign: "right",
-        width: 210,
-      },
-      notice: {
-        marginBottom: theme.spacing(1),
-        marginTop: theme.spacing(2),
-      },
-      orderNumber: {
-        display: "inline",
-        marginLeft: theme.spacing(1),
-      },
-      quantityInnerInput: {
-        ...inputPadding,
-      },
-      quantityInnerInputNoRemaining: {
-        paddingRight: 0,
-      },
-      remainingQuantity: {
-        ...inputPadding,
-        color: theme.palette.text.secondary,
-        whiteSpace: "nowrap",
-      },
-      setMaximalQuantityButton: {
-        marginTop: theme.spacing(1),
-      },
-    };
-  },
-  { name: "OrderRefundFulfilledProducts" },
-);
+import styles from "./OrderRefundFulfilledProducts.module.css";
 
 interface OrderRefundFulfilledProductsProps {
   fulfillment: OrderRefundDataQuery["order"]["fulfillments"][0];
@@ -76,7 +33,6 @@ const OrderRefundFulfilledProducts = (props: OrderRefundFulfilledProductsProps) 
     onRefundedProductQuantityChange,
     onSetMaximalQuantities,
   } = props;
-  const classes = useStyles({});
   const intl = useIntl();
 
   return (
@@ -86,16 +42,16 @@ const OrderRefundFulfilledProducts = (props: OrderRefundFulfilledProductsProps) 
           <>
             {getTitle(fulfillment.status, intl)}
             {fulfillment && (
-              <Text className={classes.orderNumber} fontSize={3}>
+              <Text className={styles.orderNumber} fontSize={3}>
                 {`#${orderNumber}-${fulfillment?.fulfillmentOrder}`}
               </Text>
             )}
           </>
         </DashboardCard.Title>
       </DashboardCard.Header>
-      <DashboardCard.Content className={classes.cartContent}>
+      <DashboardCard.Content className={styles.cartContent}>
         <Button
-          className={classes.setMaximalQuantityButton}
+          className={styles.setMaximalQuantityButton}
           onClick={onSetMaximalQuantities}
           data-test-id={"set-maximal-quantity-fulfilled-button-" + fulfillment?.id}
           variant="secondary"
@@ -164,11 +120,11 @@ const OrderRefundFulfilledProducts = (props: OrderRefundFulfilledProductsProps) 
                       <Skeleton />
                     )}
                   </TableCell>
-                  <TableCell className={classes.colQuantity}>
+                  <TableCell className={styles.colQuantity}>
                     {line?.quantity ? (
                       <QuantityInput
                         disabled={disabled}
-                        className={classes.quantityInnerInputNoRemaining}
+                        className={styles.quantityInnerInputNoRemaining}
                         data-test-id={"quantityInput" + line?.id}
                         value={Number(selectedLineQuantity?.value || 0)}
                         onChange={event =>

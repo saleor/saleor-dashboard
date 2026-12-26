@@ -3,7 +3,7 @@ import { IconButton } from "@saleor/macaw-ui";
 import { EllipsisVertical } from "lucide-react";
 
 import CardMenu, { type CardMenuItem } from "../../CardMenu/CardMenu";
-import useStyles from "../styles";
+import styles from "../Datagrid.module.css";
 
 interface RowActionsProps {
   menuItems: CardMenuItem[];
@@ -11,7 +11,6 @@ interface RowActionsProps {
 }
 
 export const RowActions = ({ menuItems, disabled }: RowActionsProps) => {
-  const classes = useStyles({});
   const hasSingleMenuItem = menuItems.length === 1;
   const firstMenuItem = menuItems[0];
   const handleIconClick = () => {
@@ -23,13 +22,13 @@ export const RowActions = ({ menuItems, disabled }: RowActionsProps) => {
   }
 
   return (
-    <div className={classes.rowAction}>
+    <div className={styles.rowAction}>
       {hasSingleMenuItem && firstMenuItem.Icon ? (
         <IconButton
           data-test-id="row-action-button"
           disabled={disabled || firstMenuItem.disabled}
           onClick={handleIconClick}
-          className={classes.ghostIcon}
+          className={styles.ghostIcon}
           variant="ghost"
         >
           {firstMenuItem.Icon}
@@ -43,7 +42,7 @@ export const RowActions = ({ menuItems, disabled }: RowActionsProps) => {
             <EllipsisVertical size={iconSize.small} strokeWidth={iconStrokeWidthBySize.small} />
           )}
           IconButtonProps={{
-            className: classes.ghostIcon,
+            className: styles.ghostIcon,
             variant: "ghost",
             hoverOutline: false,
             state: "default",

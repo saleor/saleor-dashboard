@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 
 import OrderAlerts from "../OrderAlerts/OrderAlerts";
 import { alertMessages } from "./messages";
-import { useAlertStyles } from "./styles";
+import styles from "./OrderDraftAlert.module.css";
 
 const getAlerts = (
   order?: OrderDetailsFragment,
@@ -47,7 +47,6 @@ export type OrderDraftAlertProps = Omit<AlertProps, "variant" | "close"> & {
 
 const OrderDraftAlert = (props: OrderDraftAlertProps) => {
   const { order, channelUsabilityData, ...alertProps } = props;
-  const classes = useAlertStyles();
   const intl = useIntl();
   const alerts = getAlerts(order, channelUsabilityData);
 
@@ -59,7 +58,7 @@ const OrderDraftAlert = (props: OrderDraftAlertProps) => {
     <Alert
       variant="warning"
       close
-      className={clsx(classes.root, "remove-icon-background")}
+      className={clsx(styles.root, "remove-icon-background")}
       {...alertProps}
     >
       <OrderAlerts

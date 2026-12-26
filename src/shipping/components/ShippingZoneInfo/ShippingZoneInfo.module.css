@@ -1,0 +1,11 @@
+.label {
+  flex: 1;
+}
+
+.labelContainer {
+  display: flex;
+}
+
+.labelContainer span {
+  padding-right: 30px;
+}

@@ -44,6 +44,7 @@ import { RowActions } from "./components/RowActions";
 import { TooltipContainer } from "./components/TooltipContainer";
 import { DEFAULT_ROW_MARKER_WIDTH } from "./const";
 import { useCustomCellRenderers } from "./customCells/useCustomCellRenderers";
+import styles from "./Datagrid.module.css";
 import { headerIcons } from "./headerIcons";
 import useDatagridChange, {
   type DatagridChange,
@@ -57,11 +58,10 @@ import { useRowHover } from "./hooks/useRowHover";
 import { useScrollRight } from "./hooks/useScrollRight";
 import { type TooltipSide, useTooltipContainer } from "./hooks/useTooltipContainer";
 import { getForwardedWheelDelta } from "./rowAnchorWheel";
-import useStyles, {
+import {
   cellHeight,
   rowActionBarWidth as defaultRowActionBarWidth,
   useDatagridTheme,
-  useFullScreenStyles,
 } from "./styles";
 import { type AvailableColumn } from "./types";
 import { getVisibleGridSelection, preventRowClickOnSelectionCheckbox } from "./utils";
@@ -199,7 +199,6 @@ export const Datagrid = ({
   trailingGhostRow = false,
   ...datagridProps
 }: DatagridProps): ReactElement => {
-  const classes = useStyles({ actionButtonPosition });
   const { themeValues, theme } = useTheme();
   const datagridTheme = useDatagridTheme(readonly, readonly);
   const finalTheme = useMemo(
@@ -221,7 +220,6 @@ export const Datagrid = ({
   const editorContainerRef = useRef<HTMLDivElement | null>(null);
   const customRenderers = useCustomCellRenderers();
   const { scrolledToRight } = useScrollRight();
-  const fullScreenClasses = useFullScreenStyles(classes);
   const { isOpen, isAnimationOpenFinished, toggle } = useFullScreenMode(onFullscreenChange);
   const { clearTooltip, scheduleTooltip, tooltip, setTooltip } = useTooltipContainer();
   const [uncontrolledSelection, setUncontrolledSelection] = useState<GridSelection>();
@@ -345,7 +343,7 @@ export const Datagrid = ({
       }
     }
   }, [recentlyAddedColumn, availableColumns, editor]);
-  usePortalClasses({ className: classes.portal });
+  usePortalClasses({ className: styles.portal });
 
   // Macaw DynamicCombobox lists portal to document.body; Glide would treat those
   // clicks as “outside” and close the editor before onChange. Returning false
@@ -712,7 +710,7 @@ export const Datagrid = ({
   }
 
   return (
-    <FullScreenContainer open={isOpen} className={fullScreenClasses.fullScreenContainer}>
+    <FullScreenContainer open={isOpen} className={styles.fullScreenContainer}>
       <PreventHistoryBack
         __height={isOpen ? "100%" : "auto"}
         onPointerCancelCapture={onPointerCancelCapture}
@@ -736,9 +734,15 @@ export const Datagrid = ({
             {displayRows > 0 || showEmptyDatagrid ? (
               <>
                 {selection?.rows && selection?.rows.length > 0 && selectionActionsComponent && (
-                  <div className={classes.actionBtnBar}>{selectionActionsComponent}</div>
+                  <div
+                    className={clsx(styles.actionBtnBar, {
+                      [styles.actionBtnBarRight]: actionButtonPosition === "right",
+                    })}
+                  >
+                    {selectionActionsComponent}
+                  </div>
                 )}
-                <div className={classes.editorContainer} ref={editorContainerRef}>
+                <div className={styles.editorContainer} ref={editorContainerRef}>
                   <Box
                     backgroundColor="default1"
                     borderTopWidth={showTopBorder ? 1 : 0}
@@ -756,7 +760,7 @@ export const Datagrid = ({
                     theme={finalTheme}
                     drawFocusRing={false}
                     rowMarkerTheme={rowMarkerTheme}
-                    className={clsx(classes.datagrid, "dashboard-datagrid")}
+                    className={clsx(styles.datagrid, "dashboard-datagrid")}
                     getCellContent={handleGetCellContent}
                     onCellEdited={handleOnCellEdited}
                     columns={availableColumns}
@@ -788,28 +792,27 @@ export const Datagrid = ({
                     }}
                     rightElement={
                       <div
-                        className={clsx(classes.rowActionBar, {
-                          [classes.rowActionBarScrolledToRight]: scrolledToRight,
-                          [classes.rowActionvBarWithItems]: hasMenuItem,
+                        className={clsx(styles.rowActionBar, {
+                          [styles.rowActionBarScrolledToRight]: scrolledToRight,
                         })}
                         style={{ width: rowActionBarWidth }}
                       >
                         <div
-                          className={clsx(classes.rowActionBarShadow, {
-                            [classes.rowActionBarShadowActive]: !scrolledToRight && hasMenuItem,
+                          className={clsx(styles.rowActionBarShadow, {
+                            [styles.rowActionBarShadowActive]: !scrolledToRight && hasMenuItem,
                           })}
                         />
                         <div
-                          className={clsx(classes.columnPicker, {
-                            [classes.columnPickerBackground]: !hasMenuItem,
+                          className={clsx(styles.columnPicker, {
+                            [styles.columnPickerBackground]: !hasMenuItem,
                           })}
                         >
                           {renderColumnPicker ? renderColumnPicker() : null}
                         </div>
                         {hasColumnGroups && (
                           <div
-                            className={clsx(classes.rowAction, classes.rowColumnGroup, {
-                              [classes.rowActionScrolledToRight]: scrolledToRight,
+                            className={clsx(styles.rowAction, styles.rowColumnGroup, {
+                              [styles.rowActionScrolledToRight]: scrolledToRight,
                             })}
                           />
                         )}
@@ -854,7 +857,7 @@ export const Datagrid = ({
         {rowAnchor && (
           <a
             ref={setRowAnchorRef}
-            className={classes.rowAnchor}
+            className={styles.rowAnchor}
             data-test-id="datagrid-row-anchor"
             tabIndex={-1}
             aria-hidden={true}

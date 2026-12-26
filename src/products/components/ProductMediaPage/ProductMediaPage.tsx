@@ -27,11 +27,11 @@ import { parseOembedData } from "@dashboard/products/utils/parseOembedData";
 import { TranslationsButton } from "@dashboard/translations/components/TranslationsButton/TranslationsButton";
 import { productMediaUrl, translationTargetUrl } from "@dashboard/translations/urls";
 import { useCachedLocales } from "@dashboard/translations/useCachedLocales";
-import { makeStyles } from "@saleor/macaw-ui";
-import { Box, Skeleton, Text, Textarea, vars } from "@saleor/macaw-ui-next";
+import { Box, Skeleton, Text, Textarea } from "@saleor/macaw-ui-next";
 import { defineMessages, type IntlShape, useIntl } from "react-intl";
 
 import ProductMediaNavigation from "../ProductMediaNavigation/ProductMediaNavigation";
+import styles from "./ProductMediaPage.module.css";
 
 const messages = defineMessages({
   editMedia: {
@@ -72,73 +72,6 @@ const messages = defineMessages({
 });
 // Fits below top nav + savebar, this card's header, and content padding.
 const previewStageHeight = `calc(${pageViewportHeight} - ${topBarHeight} - ${savebarHeight} - 120px)`;
-
-const useStyles = makeStyles(
-  theme => ({
-    grid: {
-      alignItems: "start",
-    },
-    mediaViewColumn: {
-      alignSelf: "start",
-      position: "sticky",
-      top: theme.spacing(3),
-    },
-    previewStage: {
-      alignItems: "center",
-      border: `1px solid ${vars.colors.border.default1}`,
-      borderRadius: theme.spacing(),
-      boxSizing: "border-box",
-      display: "flex",
-      height: previewStageHeight,
-      justifyContent: "center",
-      maxHeight: previewStageHeight,
-      overflow: "visible",
-      padding: theme.spacing(2),
-      width: "100%",
-    },
-    previewMedia: {
-      display: "block",
-      maxHeight: "100%",
-      maxWidth: "100%",
-      objectFit: "contain",
-    },
-    previewVideo: {
-      alignSelf: "center",
-      aspectRatio: "16 / 9",
-      flexShrink: 1,
-      height: "auto",
-      maxHeight: "100%",
-      maxWidth: "100%",
-      minWidth: 0,
-      position: "relative",
-      width: "100%",
-      // Provider oembed HTML (e.g. YouTube) uses a padding-bottom responsive wrapper.
-      "& > div": {
-        height: "100%",
-        overflow: "hidden",
-        paddingBottom: "0 !important",
-        position: "relative",
-        width: "100%",
-      },
-      "& iframe": {
-        border: 0,
-        display: "block",
-        height: "100%",
-        left: 0,
-        maxHeight: "none",
-        maxWidth: "none",
-        position: "absolute",
-        top: 0,
-        width: "100%",
-      },
-    },
-    previewSkeleton: {
-      height: "100%",
-      width: "100%",
-    },
-  }),
-  { name: "ProductMediaPage" },
-);
 
 function getEditMediaTitle(mediaType: string | undefined, intl: IntlShape) {
   if (mediaType === ProductMediaType.VIDEO) {
@@ -187,7 +120,6 @@ const ProductMediaPage = (props: ProductMediaPageProps) => {
     onShowMetadata,
     onSubmit,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const { user } = useUser();
   const { trackEvent } = useAnalytics();
@@ -241,7 +173,7 @@ const ProductMediaPage = (props: ProductMediaPageProps) => {
               />
             )}
           </TopNav>
-          <Grid variant="inverted" className={classes.grid}>
+          <Grid variant="inverted" className={styles.grid}>
             <div>
               <ProductMediaNavigation
                 disabled={disabled}
@@ -266,7 +198,7 @@ const ProductMediaPage = (props: ProductMediaPageProps) => {
                 </DashboardCard.Content>
               </DashboardCard>
             </div>
-            <div className={classes.mediaViewColumn}>
+            <div className={styles.mediaViewColumn}>
               <DashboardCard>
                 <DashboardCard.Header>
                   <DashboardCard.Title>
@@ -274,25 +206,28 @@ const ProductMediaPage = (props: ProductMediaPageProps) => {
                   </DashboardCard.Title>
                 </DashboardCard.Header>
                 <DashboardCard.Content>
-                  <div className={classes.previewStage}>
+                  <div
+                    className={styles.previewStage}
+                    style={{ height: previewStageHeight, maxHeight: previewStageHeight }}
+                  >
                     {mediaObj ? (
                       mediaObj?.type === ProductMediaType.IMAGE ? (
                         <MediaWithFallback
                           key={mediaObj.url}
-                          className={classes.previewMedia}
+                          className={styles.previewMedia}
                           src={mediaObj.url}
                           alt={mediaObj.alt}
                         />
                       ) : (
                         <div
-                          className={classes.previewVideo}
+                          className={styles.previewVideo}
                           dangerouslySetInnerHTML={{
                             __html: parseOembedData(mediaObj.oembedData).html ?? "",
                           }}
                         />
                       )
                     ) : (
-                      <Skeleton className={classes.previewSkeleton} />
+                      <Skeleton className={styles.previewSkeleton} />
                     )}
                   </div>
                 </DashboardCard.Content>

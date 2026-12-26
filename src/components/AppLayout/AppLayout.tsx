@@ -13,7 +13,6 @@ import { Sidebar } from "../Sidebar/Sidebar";
 import { SidebarProvider } from "../Sidebar/SidebarContext";
 import styles from "./AppLayout.module.css";
 import { borderHeight, savebarHeight } from "./consts";
-import { useStyles } from "./styles";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -21,7 +20,6 @@ interface AppLayoutProps {
 }
 
 const AppLayout = ({ children }: AppLayoutProps) => {
-  const classes = useStyles();
   const { isSavebarMounted, setAnchor } = useSavebarRef();
   const [appState] = useAppState();
 
@@ -31,7 +29,7 @@ const AppLayout = ({ children }: AppLayoutProps) => {
       <NavigatorSearch />
 
       <div className={styles.layout}>
-        {appState.loading && <LinearProgress className={classes.appLoader} color="primary" />}
+        {appState.loading && <LinearProgress className={styles.appLoader} color="primary" />}
         <div className={styles.navigation}>
           <Sidebar />
         </div>

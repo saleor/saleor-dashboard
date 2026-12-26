@@ -1,0 +1,32 @@
+.checkbox {
+  align-items: flex-start;
+  margin-top: 10px;
+}
+
+.children button {
+  margin: 0 9px;
+}
+
+.children label {
+  margin-top: var(--mu-spacing-4);
+}
+
+.label {
+  line-height: 1.2;
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.listingLabel {
+  margin-top: 9px;
+}
+
+.secondLabel {
+  color: var(--mu-colors-text-default2);
+  font-size: 12px;
+  margin-bottom: var(--mu-spacing-3);
+}
+
+.switchField {
+  margin-top: var(--mu-spacing-1-5);
+}

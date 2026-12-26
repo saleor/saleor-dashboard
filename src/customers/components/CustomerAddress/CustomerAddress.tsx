@@ -3,9 +3,10 @@ import AddressFormatter from "@dashboard/components/AddressFormatter/AddressForm
 import { DashboardCard } from "@dashboard/components/Card";
 import CardMenu from "@dashboard/components/CardMenu/CardMenu";
 import { type AddressFragment, AddressTypeEnum } from "@dashboard/graphql";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import { defineMessages, useIntl } from "react-intl";
+
+import styles from "./CustomerAddress.module.css";
 
 interface CustomerAddressProps {
   address: AddressFragment;
@@ -57,25 +58,6 @@ const messages = defineMessages({
     description: "button",
   },
 });
-
-const useStyles = makeStyles(
-  {
-    actions: {
-      flexDirection: "row",
-    },
-    actionsContainer: {
-      display: "flex",
-      flexDirection: "column",
-      height: "100%",
-      justifyContent: "flex-end",
-    },
-    card: {
-      display: "flex",
-      flexDirection: "column",
-    },
-  },
-  { name: "CustomerAddress" },
-);
 const CustomerAddress = (props: CustomerAddressProps) => {
   const {
     address,
@@ -87,12 +69,11 @@ const CustomerAddress = (props: CustomerAddressProps) => {
     onRemove,
     onSetAsDefault,
   } = props;
-  const classes = useStyles(props);
 
   const intl = useIntl();
 
   return (
-    <DashboardCard data-test-id="address-card" className={classes.card}>
+    <DashboardCard data-test-id="address-card" className={styles.card}>
       <DashboardCard.Header>
         <DashboardCard.Title data-test-id="address-type-title">
           {address ? (

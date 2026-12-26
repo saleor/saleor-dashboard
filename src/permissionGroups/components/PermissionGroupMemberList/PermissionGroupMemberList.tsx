@@ -16,48 +16,12 @@ import { sortMembers } from "@dashboard/permissionGroups/sort";
 import { MembersListUrlSortField } from "@dashboard/permissionGroups/urls";
 import { type ListActions, type SortPage } from "@dashboard/types";
 import { getArrowDirection } from "@dashboard/utils/sort";
-import { makeStyles } from "@saleor/macaw-ui";
-import { Box, Button, Skeleton, Text, vars } from "@saleor/macaw-ui-next";
-import clsx from "clsx";
+import { Box, Button, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { Trash2 } from "lucide-react";
 import { FormattedMessage, useIntl } from "react-intl";
 
-const useStyles = makeStyles(
-  theme => ({
-    [theme.breakpoints.up("lg")]: {
-      colActions: {
-        width: 120,
-      },
-      colEmail: {
-        width: 300,
-      },
-    },
-    colName: {
-      display: "flex",
-      alignItems: "center",
-      gap: vars.spacing[2],
-    },
-    avatarDefault: {
-      "& div": {
-        color: theme.palette.primary.contrastText,
-        lineHeight: "47px",
-      },
-      background: theme.palette.primary.main,
-      height: 47,
-      textAlign: "center",
-      width: 47,
-    },
-    avatarImage: {
-      pointerEvents: "none",
-      width: "100%",
-    },
-    colActions: {
-      textAlign: "right",
-    },
-    tableRow: {},
-  }),
-  { name: "PermissionGroup" },
-);
+import styles from "./PermissionGroupMemberList.module.css";
+
 const numberOfColumns = 4;
 
 interface PermissionGroupProps extends ListActions, SortPage<MembersListUrlSortField> {
@@ -81,7 +45,6 @@ const PermissionGroupMemberList = (props: PermissionGroupProps) => {
     toggleAll,
     sort,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const members = [...users].sort(sortMembers(sort?.sort, sort?.asc));
 
@@ -148,7 +111,7 @@ const PermissionGroupMemberList = (props: PermissionGroupProps) => {
                 />
               </TableCellHeader>
               <TableCellHeader
-                className={classes.colEmail}
+                className={styles.colEmail}
                 arrowPosition="right"
                 onClick={() => onSort(MembersListUrlSortField.email)}
                 direction={
@@ -170,9 +133,6 @@ const PermissionGroupMemberList = (props: PermissionGroupProps) => {
                   return (
                     <TableRowLink
                       data-test-id="assigned-member-row"
-                      className={clsx({
-                        [classes.tableRow]: !!user,
-                      })}
                       hover={!!user}
                       selected={isSelected}
                       key={user ? user.id : "skeleton"}
@@ -185,7 +145,7 @@ const PermissionGroupMemberList = (props: PermissionGroupProps) => {
                           onChange={() => toggle(user.id)}
                         />
                       </TableCell>
-                      <TableCell className={classes.colName}>
+                      <TableCell className={styles.colName}>
                         <UserAvatar initials={getUserInitials(user)} url={user?.avatar?.url} />
                         <Box display="flex" flexDirection="column">
                           <Text data-test-id="member-name">
@@ -202,10 +162,10 @@ const PermissionGroupMemberList = (props: PermissionGroupProps) => {
                           </Text>
                         </Box>
                       </TableCell>
-                      <TableCell className={classes.colEmail}>
+                      <TableCell className={styles.colEmail}>
                         {user?.email || <Skeleton />}
                       </TableCell>
-                      <TableCell className={classes.colActions}>
+                      <TableCell className={styles.colActions}>
                         {user ? (
                           <>
                             <Button

@@ -7,36 +7,10 @@ import { TableBody, TableCell } from "@dashboard/components/Table/Table";
 import TableRowLink from "@dashboard/components/TableRowLink/TableRowLink";
 import { type InvoiceFragment } from "@dashboard/graphql";
 import { buttonMessages } from "@dashboard/intl";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Button, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
-const useStyles = makeStyles(
-  () => ({
-    card: {
-      overflow: "hidden",
-    },
-    colAction: {
-      button: {
-        padding: "0",
-      },
-      padding: "0 0.5rem",
-      width: "auto",
-    },
-    colNumber: { width: "100%" },
-    colNumberClickable: {
-      cursor: "pointer",
-      width: "100%",
-    },
-    invoicesTable: {
-      display: "flex",
-    },
-    invoicesTableBody: {
-      width: "100%",
-    },
-  }),
-  { name: "OrderInvoiceList" },
-);
+import styles from "./OrderInvoiceList.module.css";
 
 interface OrderInvoiceListProps {
   invoices: InvoiceFragment[];
@@ -47,12 +21,11 @@ interface OrderInvoiceListProps {
 
 const OrderInvoiceList = (props: OrderInvoiceListProps) => {
   const { invoices, onInvoiceGenerate, onInvoiceClick, onInvoiceSend } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const generatedInvoices = invoices?.filter(invoice => invoice.status === "SUCCESS");
 
   return (
-    <DashboardCard className={classes.card}>
+    <DashboardCard className={styles.card}>
       <DashboardCard.Header>
         <DashboardCard.Title>
           {intl.formatMessage({
@@ -81,12 +54,12 @@ const OrderInvoiceList = (props: OrderInvoiceListProps) => {
             <FormattedMessage id="hPB89Y" defaultMessage="No invoices to be shown" />
           </Placeholder>
         ) : (
-          <ResponsiveTable className={classes.invoicesTable}>
-            <TableBody className={classes.invoicesTableBody}>
+          <ResponsiveTable className={styles.invoicesTable}>
+            <TableBody className={styles.invoicesTableBody}>
               {generatedInvoices.map(invoice => (
                 <TableRowLink key={invoice.id} hover={!!invoice}>
                   <TableCell
-                    className={onInvoiceClick ? classes.colNumberClickable : classes.colNumber}
+                    className={onInvoiceClick ? styles.colNumberClickable : styles.colNumber}
                     onClick={() => onInvoiceClick(invoice.id)}
                   >
                     <FormattedMessage
@@ -106,7 +79,7 @@ const OrderInvoiceList = (props: OrderInvoiceListProps) => {
                   </TableCell>
                   {onInvoiceSend && (
                     <TableCell
-                      className={classes.colAction}
+                      className={styles.colAction}
                       onClick={() => onInvoiceSend(invoice.id)}
                     >
                       <Button>

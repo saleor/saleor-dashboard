@@ -1,0 +1,18 @@
+.closeIcon {
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: var(--mu-spacing-1-5);
+  vertical-align: middle;
+}
+
+.label {
+  color: var(--mu-colors-text-button-default-primary);
+}
+
+.root {
+  background: color-mix(in srgb, var(--mu-colors-background-accent1) 80%, transparent);
+  border-radius: 18px;
+  display: inline-block;
+  margin-right: var(--mu-spacing-3);
+  padding: 6px 12px;
+}

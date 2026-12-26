@@ -1,0 +1,16 @@
+.tabRoot {
+  min-width: 80px;
+  opacity: 1;
+  padding-top: var(--mu-spacing-1-5);
+  text-transform: initial;
+}
+
+.tabLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tabLabel:hover,
+.selectedTabLabel.tabLabel {
+  color: var(--mu-colors-text-default1);
+}

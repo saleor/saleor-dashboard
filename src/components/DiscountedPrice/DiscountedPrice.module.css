@@ -1,0 +1,5 @@
+.strike {
+  text-decoration: line-through;
+  color: var(--mu-colors-text-default-disabled);
+  font-size: smaller;
+}

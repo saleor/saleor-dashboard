@@ -1,0 +1,36 @@
+.card {
+  margin-bottom: var(--mu-spacing-3);
+}
+
+.image {
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  width: 100%;
+}
+
+.imageContainer {
+  border: 2px solid var(--mu-colors-border-default1);
+  border-radius: var(--mu-spacing-1-5);
+  cursor: pointer;
+  height: 48px;
+  overflow: hidden;
+  padding: var(--mu-spacing-1);
+  position: relative;
+}
+
+.highlightedImageContainer {
+  border: 2px solid var(--mu-colors-text-default1);
+}
+
+.skeletonImageContainer {
+  cursor: default;
+  pointer-events: none;
+}
+
+.root {
+  display: grid;
+  column-gap: var(--mu-spacing-3);
+  row-gap: var(--mu-spacing-1-5);
+  grid-template-columns: repeat(4, 1fr);
+}

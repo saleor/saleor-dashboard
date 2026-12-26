@@ -25,62 +25,12 @@ import {
   type SearchPageProps,
 } from "@dashboard/types";
 import { Checkbox } from "@material-ui/core";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Input, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
+import styles from "./AssignMembersDialog.module.css";
 import { messages } from "./messages";
-
-const useStyles = makeStyles(
-  theme => ({
-    avatarCell: {
-      padding: 0,
-      width: 32,
-    },
-    avatarDefault: {
-      "& div": {
-        color: "#fff",
-        lineHeight: 2.8,
-        fontSize: "0.75rem",
-      },
-      background: theme.palette.primary.main,
-      height: 32,
-      textAlign: "center",
-      width: 32,
-    },
-    avatarImage: {
-      pointerEvents: "none",
-      width: "100%",
-    },
-    checkboxCell: {
-      paddingRight: 0,
-      width: 48,
-    },
-    colActions: {
-      textAlign: "right",
-    },
-    colName: {
-      paddingLeft: theme.spacing(),
-    },
-    dialogPaper: {
-      overflow: "hidden",
-    },
-    dropShadow: {
-      boxShadow: `0px -5px 10px 0px ${theme.palette.divider}`,
-    },
-    inputContainer: {
-      overflowY: "visible",
-    },
-    overflow: {
-      overflowY: "visible",
-    },
-    wideCell: {
-      width: "80%",
-    },
-  }),
-  { name: "AssignStaffMembersDialog" },
-);
 
 type StaffMembers = NonNullable<RelayToFlat<SearchStaffMembersQuery["search"]>>;
 
@@ -123,7 +73,6 @@ const AssignMembersDialog = ({
   staffMembers,
 }: AssignMembersDialogProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const [query, onQueryChange] = useSearchQuery(onSearchChange);
   const [selectedMembers, setSelectedMembers] = useState<StaffMembers>([]);
   const displayedMembers = useStalePickerList(staffMembers, loading, open);
@@ -181,7 +130,7 @@ const AssignMembersDialog = ({
 
                       return (
                         <TableRowLink key={member.id} data-test-id="user-row">
-                          <TableCell padding="checkbox" className={classes.checkboxCell}>
+                          <TableCell padding="checkbox" className={styles.checkboxCell}>
                             <Checkbox
                               color="primary"
                               checked={isAssigned || isSelected}
@@ -196,13 +145,13 @@ const AssignMembersDialog = ({
                               }
                             />
                           </TableCell>
-                          <TableCell className={classes.avatarCell}>
+                          <TableCell className={styles.avatarCell}>
                             <UserAvatar
                               url={member?.avatar?.url}
                               initials={getUserInitials(member)}
                             />
                           </TableCell>
-                          <TableCell className={classes.colName}>
+                          <TableCell className={styles.colName}>
                             <Box display="flex" flexDirection="column" justifyContent="center">
                               <Text>{getUserName(member) || <Skeleton />}</Text>
                               <Text size={2} color="default2">

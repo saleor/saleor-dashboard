@@ -2,7 +2,7 @@ import clsx from "clsx";
 import type * as React from "react";
 
 import AvatarImage from "./AvatarImage";
-import { useAvatarStyles } from "./styles";
+import styles from "./TableCellAvatar.module.css";
 
 export interface AvatarProps {
   initials?: string;
@@ -23,17 +23,15 @@ const Avatar = ({
   badge,
   className,
 }: AvatarProps) => {
-  const classes = useAvatarStyles();
-
   return (
     <div
-      className={clsx(classes.content, className, {
-        [classes.alignRight]: alignRight,
+      className={clsx(styles.content, className, {
+        [styles.alignRight]: alignRight,
       })}
     >
       {badge}
       <AvatarImage thumbnail={thumbnail} initials={initials} avatarProps={avatarProps} />
-      {!alignRight && <div className={classes.children}>{children}</div>}
+      {!alignRight && <div className={styles.children}>{children}</div>}
     </div>
   );
 };

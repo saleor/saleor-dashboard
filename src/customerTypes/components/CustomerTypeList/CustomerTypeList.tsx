@@ -10,29 +10,12 @@ import { getPrevLocationState } from "@dashboard/hooks/useBackLinkWithState";
 import { renderCollection } from "@dashboard/misc";
 import { type ListProps, type SortPage } from "@dashboard/types";
 import { getArrowDirection } from "@dashboard/utils/sort";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useLocation } from "react-router";
 
-const useStyles = makeStyles(
-  {
-    colName: {
-      width: "40%",
-    },
-    colSlug: {
-      width: "40%",
-    },
-    colDefault: {
-      width: "20%",
-    },
-    link: {
-      cursor: "pointer",
-    },
-  },
-  { name: "CustomerTypeList" },
-);
+import styles from "./CustomerTypeList.module.css";
 
 interface CustomerTypeListProps extends ListProps, SortPage<CustomerTypeListUrlSortField> {
   customerTypes: CustomerTypeFragment[];
@@ -50,7 +33,6 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
   const { disabled, customerTypes, onSort, sort, search } = props;
   const location = useLocation();
   const intl = useIntl();
-  const classes = useStyles(props);
 
   return (
     <ResponsiveTable search={search} footer={<TablePaginationWithContext disabled={disabled} />}>
@@ -64,7 +46,7 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
             }
             arrowPosition="right"
             onClick={() => onSort(CustomerTypeListUrlSortField.name)}
-            className={classes.colName}
+            className={styles.colName}
           >
             <FormattedMessage
               id="u+ozTE"
@@ -80,7 +62,7 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
             }
             arrowPosition="right"
             onClick={() => onSort(CustomerTypeListUrlSortField.slug)}
-            className={classes.colSlug}
+            className={styles.colSlug}
           >
             <FormattedMessage
               id="bp7Fo7"
@@ -88,7 +70,7 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
               description="customer type slug column"
             />
           </TableCellHeader>
-          <TableCellHeader className={classes.colDefault}>
+          <TableCellHeader className={styles.colDefault}>
             <FormattedMessage
               id="6SiomK"
               defaultMessage="Default"
@@ -102,7 +84,7 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
           customerTypes,
           customerType => (
             <TableRowLink
-              className={customerType ? classes.link : undefined}
+              className={customerType ? styles.link : undefined}
               hover={!!customerType}
               key={customerType ? customerType.id : "skeleton"}
               href={
@@ -115,13 +97,13 @@ export const CustomerTypeList = (props: CustomerTypeListProps) => {
               }
               data-test-id={"id-" + customerType?.id}
             >
-              <TableCell className={classes.colName}>
+              <TableCell className={styles.colName}>
                 {customerType ? <span data-test-id="name">{customerType.name}</span> : <Skeleton />}
               </TableCell>
-              <TableCell className={classes.colSlug}>
+              <TableCell className={styles.colSlug}>
                 {customerType ? <span data-test-id="slug">{customerType.slug}</span> : <Skeleton />}
               </TableCell>
-              <TableCell className={classes.colDefault}>
+              <TableCell className={styles.colDefault}>
                 {customerType ? (
                   customerType.isDefault ? (
                     <Pill

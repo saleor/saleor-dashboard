@@ -1,0 +1,287 @@
+.editor :global(.codex-editor) {
+  z-index: 2;
+}
+
+/* Quote: @editorjs/quote wraps fields in .cdx-input (bordered form
+   controls + 158px min-height). Restyle to a standard blockquote. */
+.editor :global(.cdx-quote) {
+  border-left: 2px solid var(--mu-colors-border-default1);
+  margin: 0;
+  padding-left: var(--mu-spacing-4);
+}
+
+.editor :global(.cdx-quote .cdx-input) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--mu-spacing-0-5) 0;
+}
+
+.editor :global(.cdx-quote__text) {
+  color: var(--mu-colors-text-default1);
+  /* Keep body size; do not force italic — fights the inline italic tool. */
+  line-height: 1.5;
+  margin-bottom: var(--mu-spacing-1);
+  min-height: auto;
+}
+
+.editor :global(.cdx-quote__caption) {
+  color: var(--mu-colors-text-default2);
+  font-size: var(--mu-font-size-3);
+  line-height: 1.4;
+  min-height: auto;
+}
+
+.editor :global(.cdx-quote [contentEditable="true"][data-placeholder])::before {
+  color: var(--mu-colors-text-default-disabled);
+}
+
+.editor :global(.ce-block--selected .ce-block__content) {
+  background: var(--mu-colors-background-default1-pressed) !important;
+}
+
+.editor :global(.ce-block__content) {
+  margin: 0;
+  max-width: unset;
+  padding-right: 54px;
+}
+
+.editor :global(.ce-conversion-tool):hover {
+  background: var(--mu-colors-background-default1-hovered);
+}
+
+.editor :global(.ce-conversion-tool--focused) {
+  background: var(--mu-colors-background-default1-hovered) !important;
+}
+
+.editor :global(.ce-conversion-tool__icon) {
+  background: none;
+}
+
+.editor :global(.ce-conversion-toolbar) {
+  background: var(--mu-colors-background-default1);
+  color: var(--mu-colors-text-default1);
+}
+
+.editor :global(.ce-header) {
+  margin-bottom: 0;
+  padding-bottom: var(--mu-spacing-1-5);
+}
+
+.editor :global(.ce-inline-tool) {
+  color: var(--mu-colors-text-default1);
+  height: 32px;
+  transition: 250ms;
+  width: 32px;
+}
+
+.editor :global(.ce-inline-tool):hover {
+  background: var(--mu-colors-background-default1-hovered);
+}
+
+.editor :global(.ce-inline-toolbar) input {
+  background: none;
+  color: var(--mu-colors-text-default1);
+}
+
+.editor :global(.ce-inline-toolbar) {
+  background: var(--mu-colors-background-default1);
+  color: var(--mu-colors-text-default1);
+}
+
+.editor :global(.ce-inline-toolbar__dropdown) {
+  height: 32px;
+  margin-right: 0;
+}
+
+.editor :global(.ce-inline-toolbar__dropdown):hover {
+  background: var(--mu-colors-background-default1-hovered);
+}
+
+.editor :global(.ce-inline-toolbar__toggler-and-button-wrapper) {
+  padding-right: 0;
+}
+
+.editor :global(.ce-toolbar__actions) {
+  right: 0;
+  top: 0;
+}
+
+.editor :global(.ce-toolbar__content) {
+  max-width: unset;
+}
+
+.editor :global(.ce-toolbar__plus) {
+  left: -9px;
+  color: var(--mu-colors-text-default1);
+}
+
+.editor :global(.ce-toolbar__plus):hover {
+  background: var(--mu-colors-background-default1-hovered);
+}
+
+/* EditorJS exposes its popover palette as CSS custom properties on .ce-popover.
+   The visible background is .ce-popover__container { background: var(--color-background) },
+   so we have to override the vars rather than the popover element itself. */
+.editor :global(.ce-popover) {
+  --color-background: var(--mu-colors-background-default1);
+  --color-text-primary: var(--mu-colors-text-default1);
+  --color-text-secondary: var(--mu-colors-text-default2);
+  --color-border: var(--mu-colors-border-default1);
+  --color-background-item-hover: var(--mu-colors-background-default1-hovered);
+  --color-background-item-focus: var(--mu-colors-background-default1-focused);
+  background-color: var(--mu-colors-background-default1);
+}
+
+/* Adding the Table tool pushed the toolbox past the popover's max-height.
+   Allow the list to scroll instead of clipping the overflowing items. */
+.editor :global(.ce-popover__items) {
+  overflow-y: auto;
+}
+
+.editor :global(.ce-popover__item):hover {
+  background: var(--mu-colors-background-default1-hovered);
+}
+
+.editor :global(.ce-popover__item-icon) {
+  color: var(--mu-colors-text-default1);
+  background-color: var(--mu-colors-background-default1);
+}
+
+.editor :global(.codex-editor__loader) {
+  height: 30px;
+}
+
+.editor :global(.ce-toolbox.ce-toolbox--opened) {
+  left: 16px;
+}
+
+.editor :global(.codex-editor__redactor) {
+  padding-bottom: 0 !important;
+}
+
+.editor a {
+  color: var(--mu-colors-text-accent1);
+}
+
+.editor :global(.ce-popover__item--focused) {
+  background: var(--mu-colors-background-default1-hovered) !important;
+}
+
+.editor :global(.cdx-search-field) {
+  background-color: var(--mu-colors-background-default1);
+}
+
+/* @editorjs/table theming overrides.
+   The plugin hardcodes light-theme colors and exposes them as CSS custom
+   properties scoped to .tc-wrap / .tc-popover / .tc-toolbox. As with the
+   .ce-popover block above, we override the vars (not the elements) so the
+   table reads correctly in light and dark mode. The row/column settings
+   popover mounts inside the editor holder, so it is themed here, not globally. */
+.editor :global(.tc-wrap) {
+  --color-background: var(--mu-colors-background-default1);
+  --color-border: var(--mu-colors-border-default1);
+  --color-text-secondary: var(--mu-colors-text-default2);
+  /* Cell content is contenteditable and otherwise falls back to the browser
+     default (black), unreadable on a dark surface — pin it to the theme text color. */
+  color: var(--mu-colors-text-default1);
+}
+
+/* Row/column drag handle ("::" dots). The hovered color is hardcoded near-black,
+   invisible in dark mode. */
+.editor :global(.tc-toolbox) {
+  --toggler-dots-color: var(--mu-colors-text-default2);
+  --toggler-dots-color-hovered: var(--mu-colors-text-default1);
+  /* The toolbox (z-index:1, position:absolute) forms a stacking context below the
+     sticky header row (.tc-row:first-child, z-index:2), so its settings popover gets
+     covered by the header. Lift the whole toolbox above the header. */
+  z-index: 3;
+}
+
+/* Row/column settings menu. */
+.editor :global(.tc-popover) {
+  --color-background: var(--mu-colors-background-default1);
+  --color-border: var(--mu-colors-border-default1);
+  --color-background-hover: var(--mu-colors-background-default1-hovered);
+  color: var(--mu-colors-text-default1);
+}
+
+.root {
+  border: 1px solid var(--mu-colors-border-default1);
+  border-radius: var(--mu-border-radius-3);
+  font-size: var(--mu-font-size-4);
+  position: relative;
+  transition: 250ms;
+  padding: 0 var(--mu-spacing-3);
+  padding-left: var(--mu-spacing-2);
+}
+
+.root:hover {
+  border: 1px solid var(--mu-colors-border-default1);
+}
+
+.rootActive {
+  border: 1px solid var(--mu-colors-border-accent1) !important;
+  background-color: var(--mu-colors-background-default1) !important;
+}
+
+.rootDisabled {
+  pointer-events: none;
+  background-color: var(--mu-colors-background-default1);
+  border: 1px solid var(--mu-colors-border-default1);
+  color: var(--mu-colors-text-default-disabled);
+}
+
+.rootError {
+  background-color: var(--mu-colors-background-critical2);
+}
+
+.rootStatic {
+  font-size: 13px;
+}
+
+.rootErrorFocus {
+  border: 1px solid transparent !important;
+}
+
+/* The clamp draws the field border. This has to beat root/rootActive
+   (both set a 1px border, the latter with !important) or the two strokes
+   stack into a border twice as thick as an input. */
+.rootFramed.rootFramed {
+  border: 0 !important;
+}
+
+.rootTyped {
+  background-color: var(--mu-colors-background-default1);
+}
+
+.rootHasLabel {
+  min-height: 56px;
+  padding: var(--mu-spacing-6) var(--mu-spacing-2);
+  padding-bottom: var(--mu-spacing-1-5);
+}
+
+/* EditorJS renders tooltips into document.body, so we need to style them globally.
+   Default colors are hardcoded in the library and lack contrast in dark mode.
+   buttonDefaultPrimary auto-inverts across themes, so the tooltip always pops:
+   light mode → dark tooltip + light text, dark mode → light tooltip + dark text. */
+:global(.ct)::before,
+:global(.ct)::after {
+  background-color: var(--mu-colors-background-button-default-primary) !important;
+}
+
+:global(.ct__content) {
+  color: var(--mu-colors-text-button-default-primary) !important;
+}
+
+/* Override EditorJS's hardcoded light-blue text selection (looks too bright in dark mode).
+   Split into two rules — combining ::selection and ::-moz-selection in one comma list
+   invalidates the whole rule in browsers that don't recognise the other pseudo-element. */
+:global(.codex-editor) ::selection {
+  background-color: var(--mu-colors-background-accent1-pressed) !important;
+}
+
+:global(.codex-editor) ::-moz-selection {
+  background-color: var(--mu-colors-background-accent1-pressed) !important;
+}

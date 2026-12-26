@@ -1,0 +1,33 @@
+.eventsWrapper {
+  padding: var(--mu-spacing-6);
+  padding-left: 0;
+}
+
+.objectsWrapper {
+  border-right: 1px solid var(--mu-colors-border-default1);
+  padding: var(--mu-spacing-5);
+}
+
+.listHeader {
+  text-transform: uppercase;
+  padding: var(--mu-spacing-1-5);
+  min-height: 0;
+}
+
+.listBody {
+  height: 300px;
+  overflow-y: auto;
+}
+
+.listItem {
+  min-height: 0;
+  gap: 0;
+  padding: var(--mu-spacing-1-5);
+  cursor: pointer;
+}
+
+.listItemCell {
+  padding-left: 0 !important;
+  word-break: break-all;
+  font-weight: 600;
+}

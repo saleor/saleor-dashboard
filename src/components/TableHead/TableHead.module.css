@@ -12,3 +12,28 @@
   width: 40px;
   height: 1px;
 }
+
+.container {
+  align-items: center;
+  display: flex;
+  gap: var(--mu-spacing-1-5);
+}
+
+.dragRows {
+  padding: 0;
+  width: 52px;
+}
+
+/* Only width: the legacy height/line-height/vertical-align lost to Table.module.css `.cell`. */
+.compactCheckbox {
+  width: 20px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.toolbar {
+  display: flex;
+  gap: var(--mu-spacing-1-5);
+}
