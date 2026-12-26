@@ -15,8 +15,8 @@ import { useGiftCardPermissions } from "../../hooks/useGiftCardPermissions";
 import { GiftCardDeleteDialogContent } from "../GiftCardDeleteDialog/GiftCardDeleteDialogContent";
 import useGiftCardSingleDelete from "../GiftCardDeleteDialog/useGiftCardSingleDelete";
 import { GiftCardStatusChip } from "../GiftCardStatusChip/GiftCardStatusChip";
+import styles from "./GiftCardCustomerCard.module.css";
 import { CUSTOMER_GIFT_CARD_LIST_QUERY } from "./queries";
-import { useListWrapperStyles } from "./styles";
 
 interface CustomerGiftCardsCardListItemProps {
   giftCard: ExtendedGiftCard<CustomerGiftCardFragment>;
@@ -24,7 +24,6 @@ interface CustomerGiftCardsCardListItemProps {
 
 const CustomerGiftCardsCardListItem = ({ giftCard }: CustomerGiftCardsCardListItemProps) => {
   const intl = useIntl();
-  const classes = useListWrapperStyles();
   const { canManageGiftCards } = useGiftCardPermissions();
   const [openDeleteGiftCard, setOpenDeleteGiftCard] = useState(false);
   const { isExpired, isActive, last4CodeChars } = giftCard;
@@ -86,7 +85,7 @@ const CustomerGiftCardsCardListItem = ({ giftCard }: CustomerGiftCardsCardListIt
 
   return (
     <>
-      <div className={classes.listingWrapper}>
+      <div className={styles.listingWrapper}>
         {canManageGiftCards ? (
           <Link href={giftCardUrl(giftCard.id)}>
             <FormattedMessage
@@ -105,7 +104,7 @@ const CustomerGiftCardsCardListItem = ({ giftCard }: CustomerGiftCardsCardListIt
           />
         )}
         <GiftCardStatusChip giftCard={giftCard} />
-        <CardMenu className={classes.listingMenu} menuItems={getMenuItems()} />
+        <CardMenu className={styles.listingMenu} menuItems={getMenuItems()} />
       </div>
       <GiftCardDeleteDialogContent
         singleDeletion

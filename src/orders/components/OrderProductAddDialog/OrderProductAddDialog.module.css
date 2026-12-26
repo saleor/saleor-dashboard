@@ -1,0 +1,12 @@
+.avatar {
+  width: 64px;
+}
+
+.colVariantCheckbox {
+  padding: 0;
+}
+
+.variantCheckbox {
+  left: var(--mu-spacing-1-5);
+  position: relative;
+}

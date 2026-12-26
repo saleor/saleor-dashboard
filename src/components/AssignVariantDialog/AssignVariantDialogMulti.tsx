@@ -29,9 +29,9 @@ import BackButton from "../BackButton";
 import Checkbox from "../Checkbox/Checkbox";
 import { useModalProductFilterContext } from "../ModalFilters/entityConfigs/ModalProductFilterProvider";
 import { ModalFilters } from "../ModalFilters/ModalFilters";
+import styles from "./AssignVariantDialog.module.css";
 import { AssignVariantLoadMoreRow } from "./AssignVariantLoadMoreRow";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
 import { useAssignVariantDialogProducts } from "./useAssignVariantDialogProducts";
 import {
   handleProductAssign,
@@ -79,7 +79,6 @@ export const AssignVariantDialogMulti = (props: AssignVariantDialogMultiProps) =
     skipFetchOnOpen = false,
     selectedIds,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const selectedIdsRef = useRef(selectedIds);
 
@@ -235,7 +234,7 @@ export const AssignVariantDialogMulti = (props: AssignVariantDialogMultiProps) =
                               />
                             </TableCell>
                             <TableCellAvatar
-                              className={classes.avatar}
+                              className={styles.avatar}
                               thumbnail={maybe(() => product.thumbnail.url)}
                             />
                             <TableCell colSpan={2}>{maybe(() => product.name)}</TableCell>
@@ -249,9 +248,9 @@ export const AssignVariantDialogMulti = (props: AssignVariantDialogMultiProps) =
                                 data-test-id="assign-variant-table-row"
                               >
                                 <TableCell />
-                                <TableCell className={classes.colVariantCheckbox}>
+                                <TableCell className={styles.colVariantCheckbox}>
                                   <Checkbox
-                                    className={classes.variantCheckbox}
+                                    className={styles.variantCheckbox}
                                     checked={
                                       selectedVariantsToProductsMap[productIndex][variantIndex]
                                     }
@@ -272,7 +271,7 @@ export const AssignVariantDialogMulti = (props: AssignVariantDialogMultiProps) =
                                 </TableCell>
                                 <TableCell>
                                   <div>{variant.name}</div>
-                                  <div className={classes.grayText}>
+                                  <div className={styles.grayText}>
                                     <FormattedMessage
                                       {...messages.assignVariantDialogSKU}
                                       values={{
@@ -281,7 +280,7 @@ export const AssignVariantDialogMulti = (props: AssignVariantDialogMultiProps) =
                                     />
                                   </div>
                                 </TableCell>
-                                <TableCell className={classes.textRight}>
+                                <TableCell>
                                   {variant?.channelListings[0]?.price && (
                                     <Money money={variant.channelListings[0].price} />
                                   )}

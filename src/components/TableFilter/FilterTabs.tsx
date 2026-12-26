@@ -1,23 +1,8 @@
 import { Tabs } from "@material-ui/core";
-import { makeStyles } from "@saleor/macaw-ui";
 import clsx from "clsx";
 import type * as React from "react";
 
-const useStyles = makeStyles(
-  theme => ({
-    tabsRoot: {
-      borderBottom: `1px solid ${theme.palette.divider}`,
-      paddingLeft: theme.spacing(4),
-    },
-    tabsRootFlush: {
-      paddingLeft: 0,
-      "& .MuiTabs-flexContainer": {
-        paddingLeft: 0,
-      },
-    },
-  }),
-  { name: "FilterTabs" },
-);
+import styles from "./FilterTabs.module.css";
 
 interface FilterTabsProps {
   children?: React.ReactNode;
@@ -28,11 +13,9 @@ interface FilterTabsProps {
 }
 
 const FilterTabs = ({ children, className, currentTab, flush = false }: FilterTabsProps) => {
-  const classes = useStyles();
-
   return (
     <Tabs
-      className={clsx(classes.tabsRoot, flush && classes.tabsRootFlush, className)}
+      className={clsx(styles.tabsRoot, flush && styles.tabsRootFlush, className)}
       value={currentTab}
       indicatorColor="primary"
     >

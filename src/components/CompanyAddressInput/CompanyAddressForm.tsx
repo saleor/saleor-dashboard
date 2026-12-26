@@ -12,7 +12,6 @@ import { getFormErrors } from "@dashboard/utils/errors";
 import getAccountErrorMessage from "@dashboard/utils/errors/account";
 import getShopErrorMessage from "@dashboard/utils/errors/shop";
 import getWarehouseErrorMessage from "@dashboard/utils/errors/warehouse";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Combobox, Input, type Option } from "@saleor/macaw-ui-next";
 import { type IntlShape, useIntl } from "react-intl";
 
@@ -27,13 +26,6 @@ export interface CompanyAddressFormProps {
   onChange: (event: ChangeEvent) => void;
   onCountryChange: (event: ChangeEvent) => void;
 }
-
-const useStyles = makeStyles(
-  {
-    root: {},
-  },
-  { name: "CompanyAddressForm" },
-);
 
 function getErrorMessage(
   err: AccountErrorFragment | ShopErrorFragment | WarehouseErrorFragment,
@@ -52,7 +44,6 @@ function getErrorMessage(
 export const CompanyAddressForm = (props: CompanyAddressFormProps) => {
   const { countries, data, disabled, displayCountry, errors, onChange, onCountryChange } = props;
   const { areas, isFieldAllowed, getDisplayValue } = useAddressValidation(data.country);
-  const classes = useStyles(props);
   const intl = useIntl();
   const formFields = [
     "companyName",
@@ -68,7 +59,7 @@ export const CompanyAddressForm = (props: CompanyAddressFormProps) => {
   const formErrors = getFormErrors(formFields, errors);
 
   return (
-    <div className={classes.root} data-test-id="company-info">
+    <div data-test-id="company-info">
       <Input
         disabled={disabled}
         data-test-id="company-name-input"

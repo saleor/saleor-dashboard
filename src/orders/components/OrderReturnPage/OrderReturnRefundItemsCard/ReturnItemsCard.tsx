@@ -12,9 +12,9 @@ import {
 } from "@dashboard/graphql";
 import { type FormsetChange } from "@dashboard/hooks/useFormset";
 import { getById, renderCollection } from "@dashboard/misc";
-import { makeStyles, ResponsiveTable } from "@saleor/macaw-ui";
+import { ResponsiveTable } from "@saleor/macaw-ui";
 import { Button, Checkbox, Skeleton, vars } from "@saleor/macaw-ui-next";
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { OrderCardTitle } from "../../OrderCardTitle/OrderCardTitle";
@@ -29,48 +29,7 @@ import {
 import { getQuantityDataFromItems, getReplacementDataFromItems } from "../utils";
 import { returnItemsCardMessages } from "./messages";
 import ProductErrorCell from "./ProductErrorCell";
-
-const useStyles = makeStyles(
-  theme => {
-    const inputPadding: CSSProperties = {
-      paddingBottom: theme.spacing(2),
-      paddingTop: theme.spacing(2),
-    };
-
-    return {
-      cartContent: {
-        paddingBottom: 0,
-        paddingTop: 0,
-      },
-
-      notice: {
-        marginBottom: theme.spacing(1),
-        marginTop: theme.spacing(2),
-      },
-
-      quantityField: {
-        minWidth: "80px",
-      },
-      quantityInnerInput: {
-        ...inputPadding,
-      },
-      quantityInnerInputNoRemaining: {
-        paddingRight: 0,
-      },
-      remainingQuantity: {
-        ...inputPadding,
-        color: theme.palette.text.secondary,
-        whiteSpace: "nowrap",
-      },
-      setMaximalQuantityButton: {
-        marginBottom: theme.spacing(1),
-        marginTop: theme.spacing(2),
-        padding: 0,
-      },
-    };
-  },
-  { name: "ItemsCard" },
-);
+import styles from "./ReturnItemsCard.module.css";
 
 interface OrderReturnRefundLinesCardProps {
   onChangeQuantity: FormsetChange<number>;
@@ -101,7 +60,6 @@ const ItemsCard = ({
   fulfilmentId,
   order,
 }: OrderReturnRefundLinesCardProps) => {
-  const classes = useStyles({});
   const [editedReasonLineId, setEditedReasonLineId] = useState<string | null>(null);
   const handleChangeQuantity = (id: string) => (event: React.ChangeEvent<HTMLInputElement>) =>
     onChangeQuantity(id, parseInt(event.target.value, 10));
@@ -113,7 +71,7 @@ const ItemsCard = ({
   return (
     <DashboardCard>
       <OrderCardTitle status={fulfillment?.status} />
-      <DashboardCard.Content className={classes.cartContent}>
+      <DashboardCard.Content className={styles.cartContent}>
         <MaximalButton onClick={onSetMaxQuantity} />
       </DashboardCard.Content>
       <ResponsiveTable>
@@ -195,7 +153,7 @@ const ItemsCard = ({
                   <TableCell align="right">
                     {isReturnable && (
                       <QuantityInput
-                        className={classes.quantityField}
+                        className={styles.quantityField}
                         data-test-id={"quantityInput" + line?.id}
                         value={currentQuantity}
                         onChange={handleChangeQuantity(id)}

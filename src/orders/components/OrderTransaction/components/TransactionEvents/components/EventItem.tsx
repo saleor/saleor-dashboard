@@ -2,12 +2,12 @@ import Money from "@dashboard/components/Money";
 import { TableCell, TableRow } from "@dashboard/components/Table/Table";
 import { type TransactionEventFragment, TransactionEventTypeEnum } from "@dashboard/graphql";
 import { type TransactionFakeEvent } from "@dashboard/orders/types";
-import { makeStyles } from "@saleor/macaw-ui";
-import { Text, vars } from "@saleor/macaw-ui-next";
+import { Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 
 import { mapTransactionEvent } from "../../../utils";
 import { EventAvatar } from "./EventAvatar";
+import styles from "./EventItem.module.css";
 import { EventStatus } from "./EventStatus";
 import { EventTime } from "./EventTime";
 import { EventType } from "./EventType";
@@ -18,54 +18,6 @@ interface EventItemProps {
   onHover: (pspReference: string | null) => void;
   hoveredPspReference: string | null;
 }
-
-const useStyles = makeStyles(
-  () => ({
-    row: {
-      "&&&:hover": {
-        backgroundColor: vars.colors.background.default2,
-      },
-    },
-    linkedHighlight: {
-      backgroundColor: vars.colors.background.default2,
-    },
-    colAvatar: {
-      "&&&": {
-        width: 40,
-        paddingRight: 0,
-      },
-    },
-    colStatus: {
-      width: 100,
-      minWidth: 100,
-      maxWidth: 100,
-      whiteSpace: "nowrap",
-    },
-    colAmount: {
-      "&&&": {
-        width: 100,
-        whiteSpace: "nowrap",
-        textAlign: "right",
-        fontVariantNumeric: "tabular-nums",
-      },
-    },
-    colMessage: {},
-    colPspReference: {
-      textAlign: "right",
-    },
-    colDate: {
-      "&&&": {
-        width: 220,
-        minWidth: 220,
-        maxWidth: 220,
-        whiteSpace: "nowrap",
-        textAlign: "right",
-        paddingRight: 24,
-      },
-    },
-  }),
-  { name: "OrderTransactionEvents-EventItem" },
-);
 
 const eventsWithoutAmount = new Set([
   TransactionEventTypeEnum.CANCEL_SUCCESS,
@@ -90,7 +42,6 @@ const shouldShowAmount = (event: TransactionEventFragment | TransactionFakeEvent
 };
 
 export const EventItem = ({ event, onHover, hoveredPspReference }: EventItemProps) => {
-  const classes = useStyles();
   const { type, status } = mapTransactionEvent(event);
   const isHovered = event.pspReference && event.pspReference === hoveredPspReference;
   const createdBy = event.__typename === "TransactionEvent" ? event.createdBy : null;
@@ -98,24 +49,24 @@ export const EventItem = ({ event, onHover, hoveredPspReference }: EventItemProp
   return (
     <TableRow
       onMouseOver={() => onHover(event.pspReference)}
-      className={clsx(classes.row, isHovered && classes.linkedHighlight)}
+      className={clsx(styles.row, isHovered && styles.linkedHighlight)}
       data-ishovered={isHovered}
     >
-      <TableCell className={classes.colAvatar}>
+      <TableCell className={styles.colAvatar}>
         <EventAvatar createdBy={createdBy} />
       </TableCell>
-      <TableCell className={classes.colStatus}>
+      <TableCell className={styles.colStatus}>
         <EventStatus status={status} />
       </TableCell>
-      <TableCell className={classes.colMessage}>
+      <TableCell>
         <EventType type={type} message={event.message} />
       </TableCell>
-      <TableCell className={classes.colPspReference}>
+      <TableCell className={styles.colPspReference}>
         {event.pspReference && (
           <PspReference reference={event.pspReference} url={event.externalUrl} />
         )}
       </TableCell>
-      <TableCell className={classes.colAmount}>
+      <TableCell className={styles.colAmount}>
         {shouldShowAmount(event) ? (
           <Text size={2}>
             <Money money={event.amount} />
@@ -126,7 +77,7 @@ export const EventItem = ({ event, onHover, hoveredPspReference }: EventItemProp
           </Text>
         )}
       </TableCell>
-      <TableCell className={classes.colDate}>
+      <TableCell className={styles.colDate}>
         <EventTime date={event.createdAt} />
       </TableCell>
     </TableRow>

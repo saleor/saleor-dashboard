@@ -1,0 +1,44 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: var(--mu-spacing-3);
+  align-items: flex-end;
+  gap: var(--mu-spacing-1-5);
+}
+
+.form {
+  display: flex;
+  gap: var(--mu-spacing-1-5);
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pspReferenceInput,
+.descriptionInput {
+  width: 100%;
+}
+
+.submitButton {
+  flex-shrink: 0;
+}
+
+@media (min-width: 600px) {
+  .form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .priceInput {
+    max-width: 195px;
+  }
+
+  .pspReferenceInput {
+    max-width: 203px;
+  }
+
+  .descriptionInput {
+    max-width: 244px;
+  }
+}

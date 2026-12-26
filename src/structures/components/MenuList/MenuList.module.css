@@ -1,0 +1,13 @@
+.colItems {
+  text-align: right;
+}
+
+.row {
+  cursor: pointer;
+}
+
+@media (min-width: 1680px) {
+  .colItems {
+    width: 200px;
+  }
+}

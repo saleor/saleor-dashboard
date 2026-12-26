@@ -1,0 +1,118 @@
+.media {
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  width: 100%;
+}
+
+.mediaContainer {
+  background: var(--mu-colors-background-default1);
+  border: 1px solid var(--mu-colors-border-default1);
+  border-radius: 6px;
+  height: 148px;
+  overflow: hidden;
+  padding: var(--mu-spacing-1);
+  position: relative;
+  width: 148px;
+}
+
+.mediaContainerSelected {
+  border-color: var(--mu-colors-background-accent1);
+  box-shadow: 0 0 0 1px var(--mu-colors-background-accent1);
+}
+
+.mediaOverlay {
+  background: var(--mu-colors-background-default1);
+  opacity: 0.35;
+  cursor: move;
+  display: none;
+  inset: 0;
+  position: absolute;
+}
+
+.disableOverlay.mediaOverlay {
+  display: none !important;
+}
+
+.mediaOverlayLoading {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.tileControls {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  left: var(--mu-spacing-3);
+  pointer-events: none;
+  position: absolute;
+  right: var(--mu-spacing-3);
+  top: var(--mu-spacing-3);
+  z-index: 2;
+}
+
+.mediaOverlayToolbar {
+  display: none;
+  gap: var(--mu-spacing-1);
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.selectionCheckbox {
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Unchecked uses the theme surface, which disappears on a dark photo. */
+.selectionCheckbox button[data-state="unchecked"],
+.selectionCheckbox button[data-state="unchecked"]:hover,
+.selectionCheckbox button[data-state="unchecked"]:active,
+.selectionCheckbox button[data-state="unchecked"]:focus-visible {
+  background-color: #fff;
+  border-color: rgba(0, 0, 0, 0.55);
+}
+
+.selectionCheckbox button[data-state="unchecked"]:hover::after,
+.selectionCheckbox button[data-state="unchecked"]:active::after,
+.selectionCheckbox button[data-state="unchecked"]:focus-visible::after {
+  background-color: transparent;
+}
+
+.selectionCheckboxVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mediaContainer:hover .mediaOverlay,
+.mediaContainer:global(.dragged) .mediaOverlay {
+  display: block;
+}
+
+.mediaContainer:hover .mediaOverlayToolbar,
+.mediaContainer:global(.dragged) .mediaOverlayToolbar {
+  display: flex;
+}
+
+.mediaContainer:hover .selectionCheckbox,
+.mediaContainer:global(.dragged) .selectionCheckbox {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controlButton {
+  color: var(--mu-colors-text-default1);
+  background-color: color-mix(in srgb, var(--mu-colors-background-default1) 72%, transparent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0;
+  padding: var(--mu-spacing-1);
+}
+
+.controlButton:hover {
+  color: var(--mu-colors-background-accent1);
+  background-color: var(--mu-colors-background-default1);
+}

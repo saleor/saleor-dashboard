@@ -22,12 +22,6 @@ jest.mock("react-router-dom", () => ({
 jest.mock("@dashboard/auth/useUser", () => ({
   useUser: jest.fn(),
 }));
-jest.mock("./styles", () => ({
-  useStyles: jest.fn(() => ({})),
-}));
-jest.mock("../components/VersionInfo/styles", () => ({
-  useStyles: jest.fn(() => ({})),
-}));
 
 const mockUser: UserFragment = {
   __typename: "User",

@@ -1,0 +1,25 @@
+.addButton {
+  margin-top: var(--mu-spacing-3);
+}
+
+.description {
+  margin-top: var(--mu-spacing-1-5);
+}
+
+.root {
+  display: grid;
+  gap: var(--mu-spacing-5);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1679.95px) {
+  .root {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1279.95px) {
+  .root {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}

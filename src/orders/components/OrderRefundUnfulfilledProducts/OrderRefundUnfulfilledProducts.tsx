@@ -8,28 +8,11 @@ import TableRowLink from "@dashboard/components/TableRowLink/TableRowLink";
 import { type OrderRefundDataQuery } from "@dashboard/graphql";
 import { type FormsetChange } from "@dashboard/hooks/useFormset";
 import { renderCollection } from "@dashboard/misc";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Button, Skeleton, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { type OrderRefundFormData } from "../OrderRefundPage/form";
-
-const useStyles = makeStyles(
-  () => ({
-    colQuantity: {
-      textAlign: "right",
-      width: 210,
-    },
-    colProduct: {
-      width: 400,
-    },
-    colTotal: {
-      textAlign: "right",
-      width: 210,
-    },
-  }),
-  { name: "OrderRefundUnfulfilledProducts" },
-);
+import styles from "./OrderRefundUnfulfilledProducts.module.css";
 
 interface OrderRefundUnfulfilledProductsProps {
   unfulfilledLines: OrderRefundDataQuery["order"]["lines"];
@@ -47,7 +30,6 @@ const OrderRefundUnfulfilledProducts = (props: OrderRefundUnfulfilledProductsPro
     onRefundedProductQuantityChange,
     onSetMaximalQuantities,
   } = props;
-  const classes = useStyles({});
   const intl = useIntl();
 
   return (
@@ -107,7 +89,7 @@ const OrderRefundUnfulfilledProducts = (props: OrderRefundUnfulfilledProductsPro
                 description="tabel column header"
               />
             </TableCell>
-            <TableCell className={classes.colTotal}>
+            <TableCell className={styles.colTotal}>
               <FormattedMessage
                 id="+PclgM"
                 defaultMessage="Total"
@@ -130,13 +112,13 @@ const OrderRefundUnfulfilledProducts = (props: OrderRefundUnfulfilledProductsPro
 
               return (
                 <TableRowLink key={line?.id}>
-                  <TableCellAvatar thumbnail={line?.thumbnail?.url} className={classes.colProduct}>
+                  <TableCellAvatar thumbnail={line?.thumbnail?.url} className={styles.colProduct}>
                     {line?.productName ? line?.productName : <Skeleton />}
                   </TableCellAvatar>
                   <TableCell>
                     {line?.unitPrice ? <Money money={line?.unitPrice.gross} /> : <Skeleton />}
                   </TableCell>
-                  <TableCell className={classes.colQuantity}>
+                  <TableCell className={styles.colQuantity}>
                     {lineQuantity || lineQuantity === 0 ? (
                       <QuantityInput
                         data-test-id="product-quantity-input"
@@ -154,7 +136,7 @@ const OrderRefundUnfulfilledProducts = (props: OrderRefundUnfulfilledProductsPro
                       <Skeleton />
                     )}
                   </TableCell>
-                  <TableCell className={classes.colTotal}>
+                  <TableCell className={styles.colTotal}>
                     {(line?.unitPrice.gross && (
                       <Money
                         money={{

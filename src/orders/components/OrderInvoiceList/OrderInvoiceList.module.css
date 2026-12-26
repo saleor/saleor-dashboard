@@ -1,0 +1,25 @@
+.card {
+  overflow: hidden;
+}
+
+.colAction {
+  padding: 0 var(--mu-spacing-1);
+  width: auto;
+}
+
+.colNumber {
+  width: 100%;
+}
+
+.colNumberClickable {
+  cursor: pointer;
+  width: 100%;
+}
+
+.invoicesTable {
+  display: flex;
+}
+
+.invoicesTableBody {
+  width: 100%;
+}

@@ -9,12 +9,12 @@ import { commonMessages } from "@dashboard/intl";
 import { getFormErrors } from "@dashboard/utils/errors";
 import getPageErrorMessage from "@dashboard/utils/errors/page";
 import { useRichTextContext } from "@dashboard/utils/richText/context";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Input } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 import { useIntl } from "react-intl";
 
 import { type PageData } from "../PageDetailsPage/form";
+import styles from "./PageInfo.module.css";
 
 interface PageInfoProps {
   data: PageData;
@@ -23,23 +23,14 @@ interface PageInfoProps {
   onChange: (event: React.ChangeEvent<any>) => void;
 }
 
-const useStyles = makeStyles(
-  {
-    root: {
-      overflow: "visible",
-    },
-  },
-  { name: "PageInfo" },
-);
 const PageInfo = (props: PageInfoProps) => {
   const { data, disabled, errors, onChange } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const { defaultValue, editorRef, isReadyForMount, handleChange } = useRichTextContext();
   const formErrors = getFormErrors(["title", "content"], errors);
 
   return (
-    <DashboardCard className={classes.root}>
+    <DashboardCard className={styles.root}>
       <DashboardCard.Header>
         <DashboardCard.Title>
           {intl.formatMessage(commonMessages.generalInformations)}

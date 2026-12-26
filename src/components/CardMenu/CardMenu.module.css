@@ -1,0 +1,39 @@
+.container {
+  z-index: 1;
+}
+
+.paper {
+  margin-top: var(--mu-spacing-3);
+  max-height: 216px;
+  overflow-y: scroll;
+}
+
+.loadingContent {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  gap: var(--mu-spacing-3);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.menuItemContent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--mu-spacing-3);
+}
+
+.menuItemIconSlot {
+  width: 24px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.menuItemLabel {
+  line-height: 24px;
+}

@@ -1,0 +1,12 @@
+.tabsRoot {
+  border-bottom: 1px solid var(--mu-colors-border-default1);
+  padding-left: var(--mu-spacing-6);
+}
+
+.tabsRootFlush {
+  padding-left: 0;
+}
+
+.tabsRootFlush :global(.MuiTabs-flexContainer) {
+  padding-left: 0;
+}

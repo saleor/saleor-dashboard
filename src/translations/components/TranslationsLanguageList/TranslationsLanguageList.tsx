@@ -5,31 +5,19 @@ import { TableBody, TableCell } from "@dashboard/components/Table/Table";
 import TableRowLink from "@dashboard/components/TableRowLink/TableRowLink";
 import { type LanguageFragment } from "@dashboard/graphql";
 import { languageEntitiesUrl } from "@dashboard/translations/urls";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import { clsx } from "clsx";
 import { FormattedMessage } from "react-intl";
 
 import { maybe, renderCollection } from "../../../misc";
+import styles from "./TranslationsLanguageList.module.css";
 
 interface TranslationsLanguageListProps {
   languages: LanguageFragment[];
 }
 
-const useStyles = makeStyles(
-  {
-    capitalize: {
-      textTransform: "capitalize",
-    },
-    link: {
-      cursor: "pointer",
-    },
-  },
-  { name: "TranslationsLanguageList" },
-);
 const TranslationsLanguageList = (props: TranslationsLanguageListProps) => {
   const { languages } = props;
-  const classes = useStyles(props);
 
   return (
     <DashboardCard>
@@ -42,13 +30,13 @@ const TranslationsLanguageList = (props: TranslationsLanguageListProps) => {
                 <TableRowLink
                   data-test-id={language ? language.code : "skeleton"}
                   className={clsx({
-                    [classes.link]: !!language,
+                    [styles.link]: !!language,
                   })}
                   hover={!!language}
                   key={language ? language.code : "skeleton"}
                   href={language && languageEntitiesUrl(language.code, {})}
                 >
-                  <TableCell className={classes.capitalize}>
+                  <TableCell className={styles.capitalize}>
                     {maybe<React.ReactNode>(() => language.language, <Skeleton />)}
                   </TableCell>
                 </TableRowLink>

@@ -1,0 +1,11 @@
+.text {
+  font-weight: 600;
+}
+
+.unsettled {
+  color: var(--mu-colors-text-critical1);
+}
+
+.settled {
+  color: var(--mu-colors-text-success1);
+}

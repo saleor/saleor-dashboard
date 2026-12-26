@@ -12,7 +12,8 @@ import { Columns3 } from "lucide-react";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
-import useStyles, { cellHeight, singleActionWidth } from "../styles";
+import styles from "../Datagrid.module.css";
+import { cellHeight, singleActionWidth } from "../styles";
 import { type AvailableColumn } from "../types";
 import { ColumnPickerCategories } from "./ColumnPickerCategories";
 import { ColumnPickerDynamicColumns } from "./ColumnPickerDynamicColumns";
@@ -45,7 +46,6 @@ export const ColumnPicker = ({
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const classes = useStyles({});
 
   return (
     <Popover
@@ -68,7 +68,7 @@ export const ColumnPicker = ({
           <IconButton
             data-test-id="open-column-picker-button"
             variant="ghost"
-            className={classes.ghostIcon}
+            className={styles.ghostIcon}
             title={intl.formatMessage({
               id: "kB6oZD",
               defaultMessage: "Pick columns",

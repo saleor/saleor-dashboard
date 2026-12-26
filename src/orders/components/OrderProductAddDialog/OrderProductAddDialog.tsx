@@ -37,7 +37,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import OrderPriceLabel from "../OrderPriceLabel/OrderPriceLabel";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
+import styles from "./OrderProductAddDialog.module.css";
 import { useOrderProductAddDialogProducts } from "./useOrderProductAddDialogProducts";
 import {
   hasAllVariantsSelected,
@@ -81,7 +81,6 @@ export const OrderProductAddDialog = ({
   channel,
   address,
 }: OrderProductAddDialogProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const [query, onQueryChange, resetQuery] = useSearchQuery(onFetch);
   const [variants, setVariants] = useState<OrderSearchVariant[]>([]);
@@ -236,7 +235,7 @@ export const OrderProductAddDialog = ({
                             />
                           </TableCell>
                           <TableCellAvatar
-                            className={classes.avatar}
+                            className={styles.avatar}
                             thumbnail={maybe(() => product.thumbnail.url)}
                           />
                           <TableCell colSpan={2} data-test-id="product-name">
@@ -248,9 +247,9 @@ export const OrderProductAddDialog = ({
                           .map((variant, variantIndex) => (
                             <TableRowLink key={variant.id} data-test-id="variant">
                               <TableCell />
-                              <TableCell className={classes.colVariantCheckbox}>
+                              <TableCell className={styles.colVariantCheckbox}>
                                 <Checkbox
-                                  className={classes.variantCheckbox}
+                                  className={styles.variantCheckbox}
                                   checked={
                                     selectedVariantsToProductsMap[productIndex][variantIndex]
                                   }
@@ -280,7 +279,7 @@ export const OrderProductAddDialog = ({
                                   </Box>
                                 )}
                               </TableCell>
-                              <TableCell className={classes.textRight} data-test-id="variant-price">
+                              <TableCell data-test-id="variant-price">
                                 <OrderPriceLabel pricing={variant.pricing} />
                               </TableCell>
                             </TableRowLink>

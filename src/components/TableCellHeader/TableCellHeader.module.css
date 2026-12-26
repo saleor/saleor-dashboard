@@ -1,0 +1,51 @@
+.root {
+  cursor: pointer;
+}
+
+.notSortable {
+  cursor: unset;
+}
+
+.disabled {
+  opacity: 0.7;
+}
+
+.disabled.disabled {
+  cursor: unset;
+}
+
+.arrow {
+  transition: 250ms;
+  margin-bottom: var(--mu-spacing-1);
+}
+
+.arrowLeft {
+  margin-left: -24px;
+}
+
+.arrowUp {
+  transform: rotate(180deg);
+}
+
+.label {
+  align-self: center;
+  display: inline-block;
+  user-select: none;
+}
+
+.labelContainer {
+  display: flex;
+}
+
+.labelContainer:hover,
+.labelContainerActive {
+  color: var(--mu-colors-text-default1);
+}
+
+.labelContainerCenter {
+  justify-content: center;
+}
+
+.labelContainerRight {
+  justify-content: flex-end;
+}

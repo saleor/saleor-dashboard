@@ -2,7 +2,7 @@ import { type IMoney } from "@dashboard/utils/intl";
 import { Text } from "@saleor/macaw-ui-next";
 
 import Money from "../Money";
-import { useStyles } from "./styles";
+import styles from "./DiscountedPrice.module.css";
 
 interface DiscountedPriceProps {
   regularPrice: IMoney;
@@ -10,11 +10,9 @@ interface DiscountedPriceProps {
 }
 
 const DiscountedPrice = ({ regularPrice, discountedPrice }: DiscountedPriceProps) => {
-  const classes = useStyles();
-
   return (
     <>
-      <Text className={classes.strike}>
+      <Text className={styles.strike}>
         <Money money={regularPrice} />
       </Text>
       <Money money={discountedPrice} />

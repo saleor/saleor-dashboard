@@ -1,0 +1,68 @@
+.accordion {
+  margin-bottom: 0;
+}
+
+.checkbox {
+  position: relative;
+  right: calc(-1 * var(--mu-spacing-2-5));
+}
+
+.chip {
+  margin-bottom: var(--mu-spacing-1);
+  margin-right: var(--mu-spacing-1);
+}
+
+.hr {
+  margin-bottom: var(--mu-spacing-3);
+  margin-top: var(--mu-spacing-3);
+}
+
+.hrWarehouses {
+  margin-bottom: var(--mu-spacing-3);
+  margin-top: var(--mu-spacing-1-5);
+}
+
+.label {
+  justify-content: space-between;
+  padding: var(--mu-spacing-1-5) 0;
+  width: 100%;
+}
+
+/* Doubled class: must beat MUI FormControlLabel JSS, which is injected after CSS modules. */
+.label.label {
+  margin: 0;
+  overflow: visible;
+}
+
+.label:first-of-type {
+  padding-top: 0;
+}
+
+.label:not(:last-of-type) {
+  border-bottom: 1px solid var(--mu-colors-border-default1);
+}
+
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--mu-spacing-3);
+}
+
+.moreLabel {
+  display: inline-block;
+  margin-bottom: var(--mu-spacing-1-5);
+}
+
+/* Doubled class: must beat MUI Typography JSS on the FormControlLabel label. */
+.optionLabel.optionLabel {
+  font-size: 14px;
+  margin-left: 0;
+}
+
+.quickPeekContainer {
+  margin-bottom: calc(-1 * var(--mu-spacing-1-5));
+}
+
+.warehousesLabel {
+  margin-bottom: var(--mu-spacing-3);
+}

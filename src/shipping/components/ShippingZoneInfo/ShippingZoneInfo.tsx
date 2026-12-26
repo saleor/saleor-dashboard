@@ -3,10 +3,11 @@ import { type ShippingErrorFragment } from "@dashboard/graphql";
 import { commonMessages } from "@dashboard/intl";
 import { getFormErrors } from "@dashboard/utils/errors";
 import getShippingErrorMessage from "@dashboard/utils/errors/shipping";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Input, Textarea } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 import { defineMessages, FormattedMessage, useIntl } from "react-intl";
+
+import styles from "./ShippingZoneInfo.module.css";
 
 const messages = defineMessages({
   descriptionCharacterLimit: {
@@ -33,24 +34,9 @@ interface ShippingZoneInfoProps {
   onChange: (event: React.ChangeEvent<any>) => void;
 }
 
-const useStyles = makeStyles(
-  {
-    label: {
-      flex: 1,
-    },
-    labelContainer: {
-      "& span": {
-        paddingRight: 30,
-      },
-      display: "flex",
-    },
-  },
-  { name: "ShippingZoneCreatePage" },
-);
 const MAX_DESCRIPTION_LENGTH = 300;
 const ShippingZoneInfo = ({ data, disabled, errors, onChange }: ShippingZoneInfoProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const formErrors = getFormErrors(["name"], errors);
 
   return (
@@ -76,8 +62,8 @@ const ShippingZoneInfo = ({ data, disabled, errors, onChange }: ShippingZoneInfo
           name={"description"}
           data-test-id="shipping-zone-description"
           label={
-            <div className={classes.labelContainer}>
-              <div className={classes.label}>
+            <div className={styles.labelContainer}>
+              <div className={styles.label}>
                 <FormattedMessage {...commonMessages.descriptionOptional} />
               </div>
               {data.description?.length > 0 && (

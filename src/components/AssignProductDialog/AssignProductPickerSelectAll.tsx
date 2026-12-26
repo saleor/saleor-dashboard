@@ -2,8 +2,8 @@ import { ControlledCheckbox } from "@dashboard/components/ControlledCheckbox";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { FormattedMessage } from "react-intl";
 
+import styles from "./AssignProductDialog.module.css";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
 import { type AssignProductPicker } from "./useAssignProductPicker";
 
 interface AssignProductPickerSelectAllProps {
@@ -11,7 +11,6 @@ interface AssignProductPickerSelectAllProps {
 }
 
 export const AssignProductPickerSelectAll = ({ picker }: AssignProductPickerSelectAllProps) => {
-  const classes = useStyles({});
   const {
     handleToggleSelectAllVisible,
     hasMore,
@@ -25,7 +24,7 @@ export const AssignProductPickerSelectAll = ({ picker }: AssignProductPickerSele
   }
 
   return (
-    <Box className={classes.selectAllRow} display="flex" flexDirection="column" gap={1}>
+    <Box className={styles.selectAllRow} display="flex" flexDirection="column" gap={1}>
       <ControlledCheckbox
         checked={selectAllCheckboxState.checked}
         indeterminate={selectAllCheckboxState.indeterminate}

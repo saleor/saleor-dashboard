@@ -1,3 +1,23 @@
+.columnSwatch {
+  width: 100px;
+}
+
+.columnAdmin {
+  width: 300px;
+}
+
+.columnStore {
+  width: auto;
+}
+
+.iconCell {
+  width: 48px;
+}
+
+.link {
+  cursor: pointer;
+}
+
 .bulkHeaderCell {
   white-space: nowrap;
 }

@@ -1,0 +1,11 @@
+.listingWrapper {
+  display: grid;
+  grid-template-columns: max-content 1fr min-content;
+  margin: var(--mu-spacing-3) var(--mu-spacing-5);
+  align-items: center;
+  justify-items: center;
+}
+
+.listingMenu {
+  grid-column: 3;
+}

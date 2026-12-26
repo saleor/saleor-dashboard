@@ -12,9 +12,9 @@ import { AssignPickerBackfillExhaustedRow } from "../AssignPickerBackfillExhaust
 import { AssignPickerListEmptyStateRow } from "../AssignPickerListEmptyState/AssignPickerListEmptyState";
 import { AssignPickerListLoadingRow } from "../AssignPickerListLoading/AssignPickerListLoading";
 import Checkbox from "../Checkbox/Checkbox";
+import styles from "./AssignProductDialog.module.css";
 import { AssignProductPickerSelectAll } from "./AssignProductPickerSelectAll";
 import { messages } from "./messages";
-import { useStyles } from "./styles";
 import { type AssignProductPicker } from "./useAssignProductPicker";
 
 interface AssignProductPickerListProps {
@@ -26,7 +26,6 @@ export const AssignProductPickerList = ({
   picker,
   scrollableTargetId,
 }: AssignProductPickerListProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const {
     displayedProducts,
@@ -92,13 +91,13 @@ export const AssignProductPickerList = ({
                         />
                       </TableCell>
                       <TableCellAvatar
-                        className={classes.avatar}
+                        className={styles.avatar}
                         thumbnail={maybe(() => product.thumbnail.url)}
                         style={{
                           opacity: !productAvailable ? 0.5 : 1,
                         }}
                       />
-                      <TableCell className={classes.wideCell}>
+                      <TableCell className={styles.wideCell}>
                         {product.name}
                         {!productAvailable && productUnavailableText ? (
                           <Text display="block" size={1} color="default2">

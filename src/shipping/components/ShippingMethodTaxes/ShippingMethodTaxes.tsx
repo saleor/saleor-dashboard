@@ -7,9 +7,10 @@ import { TaxClassCombobox } from "@dashboard/taxes/components/TaxClassCombobox/T
 import { taxesMessages } from "@dashboard/taxes/messages";
 import { taxClassesListUrl } from "@dashboard/taxes/urls";
 import { type FetchMoreProps } from "@dashboard/types";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box } from "@saleor/macaw-ui-next";
 import { FormattedMessage, useIntl } from "react-intl";
+
+import styles from "./ShippingMethodTaxes.module.css";
 
 interface ShippingMethodTaxesProps {
   value: string;
@@ -20,22 +21,12 @@ interface ShippingMethodTaxesProps {
   onFetchMore: FetchMoreProps;
 }
 
-const useStyles = makeStyles(
-  {
-    root: {
-      overflow: "visible",
-    },
-  },
-  { name: "ShippingMethodTaxes" },
-);
-
 export const ShippingMethodTaxes = (props: ShippingMethodTaxesProps) => {
   const { value, disabled, taxClasses, taxClassDisplayName, onChange, onFetchMore } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
 
   return (
-    <DashboardCard className={classes.root}>
+    <DashboardCard className={styles.root}>
       <DashboardCard.Header>
         <DashboardCard.Title>{intl.formatMessage(sectionNames.taxes)}</DashboardCard.Title>
       </DashboardCard.Header>

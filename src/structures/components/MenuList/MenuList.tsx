@@ -18,32 +18,17 @@ import { maybe, renderCollection } from "@dashboard/misc";
 import { MenuListUrlSortField, menuUrl } from "@dashboard/structures/urls";
 import { type ListActions, type ListProps, type SortPage } from "@dashboard/types";
 import { getArrowDirection } from "@dashboard/utils/sort";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import { Trash2 } from "lucide-react";
 import { FormattedMessage } from "react-intl";
+
+import styles from "./MenuList.module.css";
 
 interface MenuListProps extends ListProps, ListActions, SortPage<MenuListUrlSortField> {
   menus: MenuFragment[];
   onDelete: (id: string) => void;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    [theme.breakpoints.up("lg")]: {
-      colItems: {
-        width: 200,
-      },
-    },
-    colItems: {
-      textAlign: "right",
-    },
-    row: {
-      cursor: "pointer",
-    },
-  }),
-  { name: "MenuList" },
-);
 const numberOfColumns = 4;
 const MenuList = (props: MenuListProps) => {
   const {
@@ -60,7 +45,6 @@ const MenuList = (props: MenuListProps) => {
     toggleAll,
     toolbar,
   } = props;
-  const classes = useStyles(props);
 
   return (
     <DashboardCard>
@@ -96,7 +80,7 @@ const MenuList = (props: MenuListProps) => {
               }
               textAlign="right"
               onClick={() => onSort(MenuListUrlSortField.items)}
-              className={classes.colItems}
+              className={styles.colItems}
             >
               <FormattedMessage
                 id="U86VKF"
@@ -118,7 +102,7 @@ const MenuList = (props: MenuListProps) => {
                     hover={!!menu}
                     key={menu ? menu.id : "skeleton"}
                     href={menu && menuUrl(menu.id)}
-                    className={classes.row}
+                    className={styles.row}
                     selected={isSelected}
                   >
                     <TableCell padding="checkbox">
@@ -132,7 +116,7 @@ const MenuList = (props: MenuListProps) => {
                     <TableCell data-test-id="menu-name">
                       {maybe<React.ReactNode>(() => menu.name, <Skeleton />)}
                     </TableCell>
-                    <TableCell className={classes.colItems}>
+                    <TableCell className={styles.colItems}>
                       {maybe<React.ReactNode>(() => menu.items.length, <Skeleton />)}
                     </TableCell>
                     <TableButtonWrapper>

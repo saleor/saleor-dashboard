@@ -1,0 +1,33 @@
+/* Only width/padding-left: the legacy padding-right lost to Table.module.css `.cell`.
+ * `first-child` (no colon) matches every element; kept as-is for the 0,1,1 specificity. */
+.root {
+  width: 1%;
+}
+
+.root:not(first-child) {
+  padding-left: 0;
+}
+
+.content {
+  align-items: center;
+  display: flex;
+}
+
+.alignRight {
+  justify-content: flex-end;
+}
+
+.children {
+  align-self: center;
+  margin-left: var(--mu-spacing-3);
+  width: 100%;
+}
+
+.avatar {
+  background: none;
+  border: 1px solid var(--mu-colors-border-default1);
+  border-radius: 2px;
+  color: var(--mu-colors-text-default2);
+  display: inline-flex;
+  padding: var(--mu-spacing-1);
+}

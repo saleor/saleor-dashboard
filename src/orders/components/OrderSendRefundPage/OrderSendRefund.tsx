@@ -21,7 +21,7 @@ import { DataLineSettled } from "./components/DataLineSettled";
 import { ManualRefundCard } from "./components/ManualRefundCard";
 import { TransactionCard } from "./components/TransactionCard";
 import { refundPageMessages } from "./messages";
-import { useStyles } from "./styles";
+import styles from "./OrderSendRefund.module.css";
 
 interface OrderSendRefundPageProps {
   order: OrderDetailsFragment;
@@ -39,8 +39,6 @@ const OrderSendRefundPage = ({
   addManualRefundError,
 }: OrderSendRefundPageProps) => {
   const intl = useIntl();
-
-  const classes = useStyles();
   const currency = order?.totalBalance?.currency || "";
   const transactions = order?.transactions ?? [];
 
@@ -92,7 +90,7 @@ const OrderSendRefundPage = ({
             </DashboardCard.Title>
           </DashboardCard.Header>
           <DashboardCard.Content>
-            <ul className={classes.dataList}>
+            <ul className={styles.dataList}>
               <DataLine label={<FormattedMessage {...refundPageMessages.totalCaptured} />}>
                 <DataLineMoney money={order?.totalCharged} />
               </DataLine>
@@ -112,7 +110,7 @@ const OrderSendRefundPage = ({
           </DashboardCard.Header>
           <DashboardCard.Content>
             {loading && <Skeleton />}
-            <ul className={classes.dataList}>
+            <ul className={styles.dataList}>
               {order?.transactions.map(transaction => (
                 <DataLine label={transaction.name} key={transaction.id}>
                   <DataLineMoney money={transaction.refundedAmount} />

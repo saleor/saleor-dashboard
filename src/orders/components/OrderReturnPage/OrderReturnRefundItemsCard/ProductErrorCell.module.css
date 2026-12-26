@@ -1,0 +1,30 @@
+.container {
+  position: relative;
+}
+
+.errorBox {
+  background-color: var(--mu-colors-text-critical1);
+  border-radius: 8px;
+  margin-right: var(--mu-spacing-5);
+  padding: var(--mu-spacing-3) var(--mu-spacing-5);
+  width: 280px;
+  z-index: 1000;
+}
+
+.errorText {
+  color: white;
+  font-size: 14px;
+}
+
+.errorTextHighlighted {
+  color: var(--mu-colors-text-critical1);
+  font-size: 12px;
+  margin-right: var(--mu-spacing-1-5);
+}
+
+.titleContainer {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}

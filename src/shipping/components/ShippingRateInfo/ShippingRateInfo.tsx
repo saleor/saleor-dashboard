@@ -10,10 +10,11 @@ import { getFormErrors } from "@dashboard/utils/errors";
 import getShippingErrorMessage from "@dashboard/utils/errors/shipping";
 import { useRichTextContext } from "@dashboard/utils/richText/context";
 import { type OutputData } from "@editorjs/editorjs";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Input } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 import { defineMessages, useIntl } from "react-intl";
+
+import styles from "./ShippingRateInfo.module.css";
 
 const messages = defineMessages({
   maxDays: {
@@ -37,23 +38,6 @@ const messages = defineMessages({
     description: "label",
   },
 });
-const useStyles = makeStyles(
-  theme => ({
-    deliveryTimeFields: {
-      display: "grid",
-      gridColumnGap: theme.spacing(1),
-      gridRowGap: theme.spacing(1),
-      gridTemplateColumns: "1fr 1fr 1fr",
-      [theme.breakpoints.down("md")]: {
-        gridTemplateColumns: "1fr 1fr",
-      },
-      [theme.breakpoints.down("xs")]: {
-        gridTemplateColumns: "1fr",
-      },
-    },
-  }),
-  { name: "ShippingRateInfo" },
-);
 
 interface ShippingRateInfoProps {
   data: {
@@ -70,7 +54,6 @@ interface ShippingRateInfoProps {
 const ShippingRateInfo = (props: ShippingRateInfoProps) => {
   const { data, disabled, errors, onChange } = props;
   const intl = useIntl();
-  const classes = useStyles(props);
   const { defaultValue, editorRef, isReadyForMount, handleChange } = useRichTextContext();
   const formErrors = getFormErrors(["name", "description", "minDays", "maxDays"], errors);
 
@@ -114,7 +97,7 @@ const ShippingRateInfo = (props: ShippingRateInfoProps) => {
           />
         )}
         <CardSpacer />
-        <div className={classes.deliveryTimeFields}>
+        <div className={styles.deliveryTimeFields}>
           <Input
             data-test-id="min-delivery-time-input"
             disabled={disabled}

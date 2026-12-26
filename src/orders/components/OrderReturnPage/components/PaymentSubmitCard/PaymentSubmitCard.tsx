@@ -11,7 +11,6 @@ import {
   type OrderRefundDataQuery,
 } from "@dashboard/graphql";
 import { type ChangeEvent } from "@dashboard/hooks/useForm";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Checkbox, Divider, Text } from "@saleor/macaw-ui-next";
 import type * as React from "react";
 import { defineMessages, FormattedMessage, type IntlShape, useIntl } from "react-intl";
@@ -22,40 +21,13 @@ import {
   OrderRefundType,
 } from "../../../OrderRefundPage/form";
 import { type OrderReturnFormData } from "../../form";
+import styles from "./PaymentSubmitCard.module.css";
 import {
   PaymentSubmitCardValues,
   type PaymentSubmitCardValuesProps,
 } from "./PaymentSubmitCardValues";
 import RefundAmountInput from "./RefundAmountInput";
 
-const useStyles = makeStyles(
-  theme => ({
-    content: {
-      paddingTop: theme.spacing(1.5),
-    },
-    hr: {
-      margin: theme.spacing(1, 0),
-    },
-    maxRefundRow: {
-      fontWeight: 600,
-    },
-    priceField: {
-      marginTop: theme.spacing(2),
-    },
-    refundButton: {
-      marginTop: theme.spacing(2),
-    },
-    root: {
-      ...theme.typography.body1,
-      lineHeight: 1.9,
-      width: "100%",
-    },
-    textRight: {
-      textAlign: "right",
-    },
-  }),
-  { name: "PaymentSubmitCard" },
-);
 const messages = defineMessages({
   refundButton: {
     id: "QkFeOa",
@@ -147,7 +119,6 @@ export const PaymentSubmitCard: React.FC<PaymentSubmitCardProps> = props => {
     disableSubmitButton,
     allowNoRefund = false,
   } = props;
-  const classes = useStyles(props);
   const intl = useIntl();
   const { type = OrderRefundType.PRODUCTS } = data as OrderRefundFormData;
   const amountCurrency = order?.total?.gross?.currency;
@@ -205,7 +176,7 @@ export const PaymentSubmitCard: React.FC<PaymentSubmitCardProps> = props => {
           })}
         </DashboardCard.Title>
       </DashboardCard.Header>
-      <DashboardCard.Content className={classes.content}>
+      <DashboardCard.Content className={styles.content}>
         <SimpleRadioGroupField
           choices={getAmountCalculationModeOptions({
             type,
@@ -241,7 +212,7 @@ export const PaymentSubmitCard: React.FC<PaymentSubmitCardProps> = props => {
                 />
               </Text>
             </Checkbox>
-            <Divider className={classes.hr} />
+            <Divider className={styles.hr} />
           </>
         )}
 
@@ -318,7 +289,7 @@ export const PaymentSubmitCard: React.FC<PaymentSubmitCardProps> = props => {
           variant="primary"
           width="100%"
           onClick={onRefund}
-          className={classes.refundButton}
+          className={styles.refundButton}
           disabled={disableRefundButton || disabled}
           data-test-id="submit"
           transitionState={loading ? "loading" : "default"}

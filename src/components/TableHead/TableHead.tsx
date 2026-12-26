@@ -5,7 +5,6 @@ import {
   type TableSectionProps as BaseTableHeadProps,
 } from "@dashboard/components/Table/Table";
 import TableRowLink from "@dashboard/components/TableRowLink/TableRowLink";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Box, Checkbox as MacawCheckbox, Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import type * as React from "react";
@@ -28,39 +27,6 @@ interface TableHeadProps extends BaseTableHeadProps {
   /** Keep column labels visible while rows are selected (bulk actions live elsewhere). */
   keepColumnHeaders?: boolean;
 }
-
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      alignItems: "center",
-      display: "flex",
-      gap: theme.spacing(1),
-    },
-    dragRows: {
-      padding: 0,
-      width: 52,
-    },
-    compactDrag: {
-      padding: 0,
-      width: 40,
-    },
-    compactCheckbox: {
-      padding: 0,
-      width: 20,
-      height: "100%",
-      lineHeight: 0,
-      verticalAlign: "middle",
-    },
-    spacer: {
-      flex: 1,
-    },
-    toolbar: {
-      display: "flex",
-      gap: theme.spacing(1),
-    },
-  }),
-  { name: "TableHead" },
-);
 
 function getColSpan(colSpan: number, dragRows: boolean): number {
   if (dragRows) {
@@ -95,18 +61,13 @@ const TableHead = (props: TableHeadProps) => {
     toolbar,
     ...baseTableHeadProps
   } = props;
-  const classes = useStyles(props);
   const selectAllChecked = getSelectAllChecked(items, selected);
 
   return (
     <BaseTableHead {...baseTableHeadProps}>
       <TableRowLink>
         {dragRows && (items === undefined || items.length > 0) && (
-          <TableCell
-            className={clsx(compact && classes.compactDrag, styles.dragSpacer)}
-            aria-hidden
-            data-test-id="drag-column-spacer"
-          >
+          <TableCell className={styles.dragSpacer} aria-hidden data-test-id="drag-column-spacer">
             <span className={styles.dragSpacerFill} />
           </TableCell>
         )}
@@ -114,8 +75,8 @@ const TableHead = (props: TableHeadProps) => {
           <TableCell
             padding={compact ? "none" : "checkbox"}
             className={clsx({
-              [classes.dragRows]: dragRows && !compact,
-              [classes.compactCheckbox]: compact,
+              [styles.dragRows]: dragRows && !compact,
+              [styles.compactCheckbox]: compact,
             })}
           >
             {compact ? (
@@ -140,7 +101,7 @@ const TableHead = (props: TableHeadProps) => {
         )}
         {selected && !keepColumnHeaders ? (
           <TableCell colSpan={getColSpan(colSpan, dragRows)}>
-            <div className={classes.container}>
+            <div className={styles.container}>
               <Text
                 data-test-id="SelectedText"
                 size={compact ? 2 : undefined}
@@ -154,9 +115,9 @@ const TableHead = (props: TableHeadProps) => {
                   }}
                 />
               </Text>
-              <div className={classes.spacer} />
+              <div className={styles.spacer} />
               {toolbar && (
-                <div data-test-id="bulk-delete-button" className={classes.toolbar}>
+                <div data-test-id="bulk-delete-button" className={styles.toolbar}>
                   {toolbar}
                 </div>
               )}

@@ -10,34 +10,13 @@ import { type ProductTypeFragment } from "@dashboard/graphql";
 import { getPrevLocationState } from "@dashboard/hooks/useBackLinkWithState";
 import { ProductTypeListUrlSortField, productTypePath } from "@dashboard/productTypes/urls";
 import { getArrowDirection } from "@dashboard/utils/sort";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import { FormattedMessage } from "react-intl";
 import { useLocation } from "react-router";
 
 import { maybe, renderCollection } from "../../../misc";
 import { type ListActions, type ListProps, type SortPage } from "../../../types";
-
-const useStyles = makeStyles(
-  theme => ({
-    [theme.breakpoints.up("lg")]: {
-      colName: {},
-      colTax: {
-        width: 300,
-      },
-      colType: {
-        width: 300,
-      },
-    },
-    colName: {},
-    colTax: {},
-    colType: {},
-    link: {
-      cursor: "pointer",
-    },
-  }),
-  { name: "ProductTypeList" },
-);
+import styles from "./ProductTypeList.module.css";
 
 interface ProductTypeListProps
   extends ListProps, ListActions, SortPage<ProductTypeListUrlSortField> {
@@ -56,7 +35,6 @@ const ProductTypeList = ({
   toggleAll,
   toolbar,
 }: ProductTypeListProps) => {
-  const classes = useStyles();
   const location = useLocation();
 
   return (
@@ -75,7 +53,6 @@ const ProductTypeList = ({
           }
           arrowPosition="right"
           onClick={() => onSort(ProductTypeListUrlSortField.name)}
-          className={classes.colName}
         >
           <FormattedMessage
             id="hHOI7D"
@@ -90,7 +67,7 @@ const ProductTypeList = ({
               : undefined
           }
           onClick={() => onSort(ProductTypeListUrlSortField.digital)}
-          className={classes.colType}
+          className={styles.colType}
         >
           <FormattedMessage
             id="9QtKvB"
@@ -98,7 +75,7 @@ const ProductTypeList = ({
             description="Product type is shippable"
           />
         </TableCellHeader>
-        <TableCell className={classes.colTax}>
+        <TableCell className={styles.colTax}>
           <FormattedMessage
             id="+Jgot0"
             defaultMessage="Tax class"
@@ -114,7 +91,7 @@ const ProductTypeList = ({
 
             return (
               <TableRowLink
-                className={productType ? classes.link : undefined}
+                className={productType ? styles.link : undefined}
                 hover={!!productType}
                 key={productType ? productType.id : "skeleton"}
                 href={
@@ -136,10 +113,10 @@ const ProductTypeList = ({
                     onChange={() => toggle(productType.id)}
                   />
                 </TableCell>
-                <TableCell className={classes.colName}>
+                <TableCell>
                   {productType ? <span data-test-id="name">{productType.name}</span> : <Skeleton />}
                 </TableCell>
-                <TableCell className={classes.colType}>
+                <TableCell className={styles.colType}>
                   {maybe(() => productType.isShippingRequired) !== undefined ? (
                     productType.isShippingRequired ? (
                       <>
@@ -162,7 +139,7 @@ const ProductTypeList = ({
                     <Skeleton />
                   )}
                 </TableCell>
-                <TableCell className={classes.colTax}>
+                <TableCell className={styles.colTax}>
                   {productType?.taxClass?.name ?? "-"}
                 </TableCell>
               </TableRowLink>

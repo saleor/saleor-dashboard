@@ -1,32 +1,12 @@
 // @ts-strict-ignore
 import Money from "@dashboard/components/Money";
 import { type IMoney } from "@dashboard/utils/intl";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Skeleton } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import reduce from "lodash/reduce";
 import { defineMessages, useIntl } from "react-intl";
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      ...theme.typography.body1,
-      lineHeight: 1.9,
-      width: "100%",
-    },
-    highlightedRow: {
-      fontWeight: 600,
-    },
-    row: {
-      display: "flex",
-      flexDirection: "row",
-      justifyContent: "space-between",
-      marginBottom: theme.spacing(2),
-      textAlign: "right",
-    },
-  }),
-  { name: "PaymentSubmitCardValues" },
-);
+import styles from "./PaymentSubmitCardValues.module.css";
 
 export interface PaymentSubmitCardValuesProps {
   authorizedAmount: IMoney;
@@ -84,7 +64,6 @@ const messages = defineMessages({
 
 export const PaymentSubmitCardValues = (props: PaymentSubmitCardValuesProps) => {
   const intl = useIntl();
-  const classes = useStyles({});
   const orderedKeys: Array<keyof PaymentSubmitCardValuesProps> = [
     "authorizedAmount",
     "shipmentCost",
@@ -113,11 +92,11 @@ export const PaymentSubmitCardValues = (props: PaymentSubmitCardValuesProps) => 
   );
 
   return (
-    <div className={classes.container}>
+    <div className={styles.container}>
       {items.map(({ key, data, highlighted }) => (
         <div
-          className={clsx(classes.row, {
-            [classes.highlightedRow]: highlighted,
+          className={clsx(styles.row, {
+            [styles.highlightedRow]: highlighted,
           })}
           key={key}
         >

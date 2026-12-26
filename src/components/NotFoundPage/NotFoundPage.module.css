@@ -1,0 +1,40 @@
+.root {
+  align-items: center;
+  display: flex;
+  height: calc(100vh - var(--connection-banner-height, 0px));
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 487px;
+  margin: 0 auto;
+  width: 830px;
+}
+
+.innerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 1279.95px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: var(--mu-spacing-5);
+    width: 100%;
+  }
+
+  .innerContainer {
+    order: 1;
+    text-align: center;
+  }
+}
+
+.button {
+  margin-top: var(--mu-spacing-3);
+  padding: 20px;
+}
+
+.notFoundImage svg {
+  width: 100%;
+}

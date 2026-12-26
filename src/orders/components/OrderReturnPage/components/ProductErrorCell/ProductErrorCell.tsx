@@ -6,14 +6,13 @@ import { useRef, useState } from "react";
 import { useIntl } from "react-intl";
 
 import { productErrorCellMessages } from "./messages";
-import { useProductErrorCellStyles } from "./styles";
+import styles from "./ProductErrorCell.module.css";
 
 interface ProductErrorCellProps {
   hasVariant: boolean;
 }
 
 export const ProductErrorCell = ({ hasVariant }: ProductErrorCellProps) => {
-  const classes = useProductErrorCellStyles({});
   const intl = useIntl();
   const popperAnchorRef = useRef<HTMLTableCellElement | null>(null);
   const [showErrorBox, setShowErrorBox] = useState<boolean>(false);
@@ -23,14 +22,14 @@ export const ProductErrorCell = ({ hasVariant }: ProductErrorCellProps) => {
   }
 
   return (
-    <TableCell align="right" className={classes.container} ref={popperAnchorRef}>
+    <TableCell align="right" className={styles.container} ref={popperAnchorRef}>
       <div
         data-test-id="product-error-message"
-        className={classes.titleContainer}
+        className={styles.titleContainer}
         onMouseEnter={() => setShowErrorBox(true)}
         onMouseLeave={() => setShowErrorBox(false)}
       >
-        <Text className={classes.errorTextHighlighted}>
+        <Text className={styles.errorTextHighlighted}>
           {intl.formatMessage(productErrorCellMessages.title)}
         </Text>
         <ErrorExclamationCircleIcon />
@@ -41,8 +40,8 @@ export const ProductErrorCell = ({ hasVariant }: ProductErrorCellProps) => {
         open={showErrorBox}
         anchorEl={popperAnchorRef.current}
       >
-        <div className={classes.errorBox}>
-          <Text className={classes.errorText}>
+        <div className={styles.errorBox}>
+          <Text className={styles.errorText}>
             {intl.formatMessage(productErrorCellMessages.description)}
           </Text>
         </div>

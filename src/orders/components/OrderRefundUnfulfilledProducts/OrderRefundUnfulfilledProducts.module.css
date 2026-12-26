@@ -1,0 +1,13 @@
+.colQuantity {
+  text-align: right;
+  width: 210px;
+}
+
+.colProduct {
+  width: 400px;
+}
+
+.colTotal {
+  text-align: right;
+  width: 210px;
+}

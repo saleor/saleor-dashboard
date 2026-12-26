@@ -1,42 +1,12 @@
 import { TableCell } from "@dashboard/components/Table/Table";
 import { ErrorExclamationCircleIcon } from "@dashboard/icons/ErrorExclamationCircle";
 import { Popper } from "@material-ui/core";
-import { makeStyles } from "@saleor/macaw-ui";
 import { Text } from "@saleor/macaw-ui-next";
 import { useRef, useState } from "react";
 import { defineMessages, useIntl } from "react-intl";
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      position: "relative",
-    },
-    errorBox: {
-      backgroundColor: theme.palette.error.main,
-      borderRadius: 8,
-      marginRight: theme.spacing(3),
-      padding: theme.spacing(2, 3),
-      width: 280,
-      zIndex: 1000,
-    },
-    errorText: {
-      color: "white",
-      fontSize: 14,
-    },
-    errorTextHighlighted: {
-      color: theme.palette.error.main,
-      fontSize: 12,
-      marginRight: theme.spacing(1),
-    },
-    titleContainer: {
-      alignItems: "center",
-      display: "flex",
-      flexDirection: "row",
-      justifyContent: "flex-end",
-    },
-  }),
-  { name: "ProductErrorCell" },
-);
+import styles from "./ProductErrorCell.module.css";
+
 const messages = defineMessages({
   description: {
     id: "RlbhwF",
@@ -55,7 +25,6 @@ interface ProductErrorCellProps {
 }
 
 const ProductErrorCell = ({ hasVariant }: ProductErrorCellProps) => {
-  const classes = useStyles({});
   const intl = useIntl();
   const popperAnchorRef = useRef<HTMLTableCellElement | null>(null);
   const [showErrorBox, setShowErrorBox] = useState<boolean>(false);
@@ -65,18 +34,18 @@ const ProductErrorCell = ({ hasVariant }: ProductErrorCellProps) => {
   }
 
   return (
-    <TableCell align="right" className={classes.container} ref={popperAnchorRef}>
+    <TableCell align="right" className={styles.container} ref={popperAnchorRef}>
       <div
-        className={classes.titleContainer}
+        className={styles.titleContainer}
         onMouseEnter={() => setShowErrorBox(true)}
         onMouseLeave={() => setShowErrorBox(false)}
       >
-        <Text className={classes.errorTextHighlighted}>{intl.formatMessage(messages.title)}</Text>
+        <Text className={styles.errorTextHighlighted}>{intl.formatMessage(messages.title)}</Text>
         <ErrorExclamationCircleIcon />
       </div>
       <Popper placement="bottom-end" open={showErrorBox} anchorEl={popperAnchorRef.current}>
-        <div className={classes.errorBox}>
-          <Text className={classes.errorText}>{intl.formatMessage(messages.description)}</Text>
+        <div className={styles.errorBox}>
+          <Text className={styles.errorText}>{intl.formatMessage(messages.description)}</Text>
         </div>
       </Popper>
     </TableCell>

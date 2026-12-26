@@ -1,0 +1,9 @@
+.confirmButton {
+  margin-left: var(--mu-spacing-1-5);
+}
+
+.root {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-top: var(--mu-spacing-1-5);
+}

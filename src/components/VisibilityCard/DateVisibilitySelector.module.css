@@ -1,0 +1,20 @@
+.buttonText {
+  color: var(--mu-colors-background-accent1);
+  cursor: pointer;
+  font-size: 14px;
+  margin: var(--mu-spacing-1-5) 0;
+  padding-bottom: 10px;
+  padding-top: 0;
+}
+
+.container {
+  align-items: baseline;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.icon {
+  cursor: pointer;
+  margin-left: var(--mu-spacing-3);
+}

@@ -2,7 +2,7 @@
 import { iconSize, iconStrokeWidthBySize } from "@dashboard/components/icons";
 import { SaleorThrobber } from "@dashboard/components/Throbber/SaleorThrobber";
 import { ClickAwayListener, Grow, MenuItem, MenuList, Paper, Popper } from "@material-ui/core";
-import { type IconButtonProps, makeStyles } from "@saleor/macaw-ui";
+import { type IconButtonProps } from "@saleor/macaw-ui";
 import { Text } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { EllipsisVertical } from "lucide-react";
@@ -11,9 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { IconButton } from "../IconButton/IconButton";
+import styles from "./CardMenu.module.css";
 import { cardMenuMessages as messages } from "./messages";
-
-const ITEM_HEIGHT = 48;
 
 export interface CardMenuItem {
   disabled?: boolean;
@@ -37,52 +36,6 @@ interface CardMenuProps {
   showMenuIcon?: boolean;
 }
 
-const useStyles = makeStyles(
-  theme => ({
-    container: {
-      zIndex: 1,
-    },
-    iconButton: {
-      background: theme.palette.background.paper,
-      borderRadius: "100%",
-      height: 32,
-      padding: 0,
-      width: 32,
-    },
-    paper: {
-      marginTop: theme.spacing(2),
-      maxHeight: ITEM_HEIGHT * 4.5,
-      overflowY: "scroll",
-    },
-    loadingContent: {
-      width: "100%",
-      display: "grid",
-      gridTemplateColumns: "1fr 24px",
-      gap: theme.spacing(2),
-      alignItems: "center",
-      justifyContent: "flex-end",
-    },
-    menuItemContent: {
-      width: "100%",
-      display: "flex",
-      alignItems: "center",
-      gap: theme.spacing(2),
-    },
-    menuItemIconSlot: {
-      width: 24,
-      minWidth: 24,
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0,
-      lineHeight: 0,
-    },
-    menuItemLabel: {
-      lineHeight: "24px",
-    },
-  }),
-  { name: "CardMenu" },
-);
 /**
  * @deprecated use [`TopNav.Menu`](https://github.com/saleor/saleor-dashboard/blob/main/src/components/AppLayout/TopNav/Menu.tsx) instead
  */
@@ -100,7 +53,6 @@ const CardMenu = (props: CardMenuProps) => {
     showMenuIcon = false,
     ...rest
   } = props;
-  const classes = useStyles(props);
   const anchorRef = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);
   const handleToggle = () => setOpen(prevOpen => !prevOpen);
@@ -178,7 +130,7 @@ const CardMenu = (props: CardMenuProps) => {
       </IconButton>
       <Popper
         placement="bottom-end"
-        className={classes.container}
+        className={styles.container}
         open={open}
         anchorEl={anchorRef.current}
         transition
@@ -191,7 +143,7 @@ const CardMenu = (props: CardMenuProps) => {
               overflowY: "auto",
             }}
           >
-            <Paper className={classes.paper} elevation={8}>
+            <Paper className={styles.paper} elevation={8}>
               <ClickAwayListener onClickAway={handleClose}>
                 <MenuList
                   autoFocusItem={autoFocusItem && open}
@@ -208,7 +160,7 @@ const CardMenu = (props: CardMenuProps) => {
                     >
                       <div
                         className={clsx(className, {
-                          [classes.loadingContent]: isWithLoading,
+                          [styles.loadingContent]: isWithLoading,
                         })}
                       >
                         {menuItem.loading ? (
@@ -219,13 +171,13 @@ const CardMenu = (props: CardMenuProps) => {
                             <SaleorThrobber size={24} />
                           </>
                         ) : (
-                          <div className={classes.menuItemContent}>
+                          <div className={styles.menuItemContent}>
                             {showMenuIcon && (
-                              <span className={classes.menuItemIconSlot}>
+                              <span className={styles.menuItemIconSlot}>
                                 {menuItem.Icon ?? null}
                               </span>
                             )}
-                            <Text className={classes.menuItemLabel}>{menuItem.label}</Text>
+                            <Text className={styles.menuItemLabel}>{menuItem.label}</Text>
                           </div>
                         )}
                       </div>

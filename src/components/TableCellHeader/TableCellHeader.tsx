@@ -1,57 +1,9 @@
 import { TableCell, type TableCellProps } from "@dashboard/components/Table/Table";
-import { makeStyles } from "@saleor/macaw-ui";
-import { vars } from "@saleor/macaw-ui-next";
 import clsx from "clsx";
 import { ArrowDown } from "lucide-react";
 import { forwardRef } from "react";
 
-const useStyles = makeStyles(
-  theme => ({
-    arrow: {
-      transition: theme.transitions.duration.short + "ms",
-      marginBottom: vars.spacing[1],
-    },
-    arrowLeft: {
-      marginLeft: -24,
-    },
-    arrowUp: {
-      transform: "rotate(180deg)",
-    },
-    disabled: {
-      opacity: 0.7,
-      "&&": {
-        cursor: "unset",
-      },
-    },
-    label: {
-      alignSelf: "center",
-      display: "inline-block",
-      userSelect: "none",
-    },
-    labelContainer: {
-      "&:hover": {
-        color: theme.palette.text.primary,
-      },
-      display: "flex",
-    },
-    labelContainerActive: {
-      color: theme.palette.text.primary,
-    },
-    labelContainerCenter: {
-      justifyContent: "center",
-    },
-    labelContainerRight: {
-      justifyContent: "flex-end",
-    },
-    root: {
-      cursor: "pointer",
-    },
-    notSortable: {
-      cursor: "unset",
-    },
-  }),
-  { name: "TableCellHeader" },
-);
+import styles from "./TableCellHeader.module.css";
 
 export type TableCellHeaderArrowDirection = "asc" | "desc";
 type TableCellHeaderArrowPosition = "left" | "right";
@@ -63,7 +15,6 @@ interface TableCellHeaderProps extends TableCellProps {
 }
 
 const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderProps>((props, ref) => {
-  const classes = useStyles(props);
   const {
     arrowPosition,
     children,
@@ -86,32 +37,32 @@ const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderProps>((
           onClick(e);
         }
       }}
-      className={clsx(classes.root, className, {
-        [classes.disabled]: disabled,
-        [classes.notSortable]: !onClick,
+      className={clsx(styles.root, className, {
+        [styles.disabled]: disabled,
+        [styles.notSortable]: !onClick,
       })}
     >
       <div
-        className={clsx(classes.labelContainer, {
-          [classes.labelContainerActive]: !!direction && !!arrowPosition,
-          [classes.labelContainerCenter]: textAlign === "center",
-          [classes.labelContainerRight]: textAlign === "right",
+        className={clsx(styles.labelContainer, {
+          [styles.labelContainerActive]: !!direction && !!arrowPosition,
+          [styles.labelContainerCenter]: textAlign === "center",
+          [styles.labelContainerRight]: textAlign === "right",
         })}
       >
         {!!direction && arrowPosition === "left" && (
           <ArrowDown
             size={20}
-            className={clsx(classes.arrow, classes.arrowLeft, {
-              [classes.arrowUp]: direction === "asc",
+            className={clsx(styles.arrow, styles.arrowLeft, {
+              [styles.arrowUp]: direction === "asc",
             })}
           />
         )}
-        <div className={classes.label}>{children}</div>
+        <div className={styles.label}>{children}</div>
         {!!direction && arrowPosition === "right" && (
           <ArrowDown
             size={20}
-            className={clsx(classes.arrow, {
-              [classes.arrowUp]: direction === "asc",
+            className={clsx(styles.arrow, {
+              [styles.arrowUp]: direction === "asc",
             })}
           />
         )}

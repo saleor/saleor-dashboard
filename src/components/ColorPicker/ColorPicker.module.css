@@ -1,0 +1,19 @@
+.picker {
+  display: flex;
+}
+
+.saturation {
+  width: 220px !important;
+  height: 220px !important;
+}
+
+.colorInput {
+  white-space: nowrap;
+  width: 170px;
+  margin-bottom: var(--mu-spacing-1-5);
+}
+
+.colorInput input {
+  text-align: right;
+  padding: 15px;
+}

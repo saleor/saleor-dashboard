@@ -1,0 +1,7 @@
+.capitalize {
+  text-transform: capitalize;
+}
+
+.link {
+  cursor: pointer;
+}

@@ -1,0 +1,18 @@
+.deliveryTimeFields {
+  display: grid;
+  column-gap: var(--mu-spacing-1-5);
+  row-gap: var(--mu-spacing-1-5);
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 1679.95px) {
+  .deliveryTimeFields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 599.95px) {
+  .deliveryTimeFields {
+    grid-template-columns: 1fr;
+  }
+}

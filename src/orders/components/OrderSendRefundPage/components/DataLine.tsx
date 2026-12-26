@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-import { useDataLineStyles } from "../styles";
+import styles from "./DataLine.module.css";
 
 interface DataLineProps {
   label: React.ReactNode;
@@ -8,11 +8,9 @@ interface DataLineProps {
 }
 
 export const DataLine = ({ label, children }: DataLineProps) => {
-  const classes = useDataLineStyles();
-
   return (
     <li>
-      <dl className={classes.wrapper}>
+      <dl className={styles.wrapper}>
         <dt>{label}</dt>
         <dd>{children}</dd>
       </dl>

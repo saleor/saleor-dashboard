@@ -1,0 +1,24 @@
+.root {
+  border-bottom: 1px solid transparent;
+  color: color-mix(in srgb, var(--mu-colors-text-default2) 60%, transparent);
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 400;
+  margin-right: var(--mu-spacing-3);
+  min-width: 40px;
+  padding: var(--mu-spacing-1-5);
+  transition: 250ms;
+}
+
+.root.active {
+  border-bottom-color: var(--mu-colors-background-accent1);
+  color: var(--mu-colors-text-default1);
+}
+
+.root:focus {
+  color: var(--mu-colors-background-accent1);
+}
+
+.root:hover {
+  color: var(--mu-colors-background-accent1);
+}

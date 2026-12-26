@@ -1,0 +1,13 @@
+.link {
+  cursor: pointer;
+}
+
+@media (min-width: 1680px) {
+  .colTax {
+    width: 300px;
+  }
+
+  .colType {
+    width: 300px;
+  }
+}

@@ -1,0 +1,67 @@
+.grid {
+  align-items: start;
+}
+
+.mediaViewColumn {
+  align-self: start;
+  position: sticky;
+  top: var(--mu-spacing-5);
+}
+
+/* height and max-height are set inline from AppLayout layout constants */
+.previewStage {
+  align-items: center;
+  border: 1px solid var(--mu-colors-border-default1);
+  border-radius: var(--mu-spacing-1-5);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+  padding: var(--mu-spacing-3);
+  width: 100%;
+}
+
+.previewMedia {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.previewVideo {
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 1;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* Provider oembed HTML (e.g. YouTube) uses a padding-bottom responsive wrapper. */
+.previewVideo > div {
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 0 !important;
+  position: relative;
+  width: 100%;
+}
+
+.previewVideo iframe {
+  border: 0;
+  display: block;
+  height: 100%;
+  left: 0;
+  max-height: none;
+  max-width: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.previewSkeleton {
+  height: 100%;
+  width: 100%;
+}

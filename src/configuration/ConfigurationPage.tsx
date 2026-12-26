@@ -13,13 +13,13 @@ import { useIntl } from "react-intl";
 import { Link } from "react-router-dom";
 
 import VersionInfo from "../components/VersionInfo/VersionInfo";
+import styles from "./ConfigurationPage.module.css";
 import {
   ConfigurationSettingsSearchResults,
   ConfigurationSettingsSearchToolbar,
   getConfigurationSettingsOptionId,
 } from "./ConfigurationSettingsSearch";
 import navigationCardStyles from "./navigation-card.module.css";
-import { useStyles } from "./styles";
 import { type MenuSection } from "./types";
 import { useConfigurationSearchAnalytics } from "./useConfigurationSearchAnalytics";
 import { useConfigurationSettingsSearchKeyboard } from "./useConfigurationSettingsSearchKeyboard";
@@ -42,7 +42,6 @@ export const ConfigurationPage = (props: ConfigurationPageProps) => {
     user,
     versionInfo: { dashboardVersion, coreVersion },
   } = props;
-  const classes = useStyles(props);
   const theme = useTheme();
   const isSmUp = useMediaQuery(theme.breakpoints.up("sm"));
   const renderVersionInfo = (
@@ -80,18 +79,18 @@ export const ConfigurationPage = (props: ConfigurationPageProps) => {
                 menu.menuItems.some(menuItem => hasUserMenuItemPermissions(menuItem, user)),
               )
               .map((menu, menuIndex) => (
-                <div className={classes.configurationCategory} key={menuIndex}>
-                  <div className={classes.configurationLabel}>
+                <div className={styles.configurationCategory} key={menuIndex}>
+                  <div className={styles.configurationLabel}>
                     <Text>{menu.label}</Text>
                   </div>
-                  <div className={classes.configurationItem}>
+                  <div className={styles.configurationItem}>
                     {menu.menuItems
                       .filter(
                         menuItem => hasUserMenuItemPermissions(menuItem, user) && !menuItem?.hidden,
                       )
                       .map((item, itemIndex) => (
                         <Link
-                          className={classes.link}
+                          className={styles.link}
                           to={item.url}
                           key={`${item.title}-${itemIndex}`}
                         >
